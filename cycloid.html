@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,"><link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/showcase.css"><link rel="stylesheet" href="assets/hero.css">
+<title>Zykloidgetriebe · Sovereign Factory</title><link rel="canonical" href="https://h-factory.github.io/cycloid.html"><link rel="alternate" hreflang="de" href="https://h-factory.github.io/cycloid.html"><link rel="alternate" hreflang="en" href="https://h-factory.github.io/en/cycloid.html"><link rel="alternate" hreflang="x-default" href="https://h-factory.github.io/cycloid.html"><meta property="og:url" content="https://h-factory.github.io/cycloid.html"><!--i18n--><link rel="stylesheet" href="assets/i18n.css"><!--/i18n--><!--vorschau--><meta name="description" content="Beweg das Getriebe im Robotergelenk und sieh, wie aus schnellen Motordrehungen langsame, kräftige werden.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sovereign Factory">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Zykloidgetriebe">
+<meta property="og:description" content="Beweg das Getriebe im Robotergelenk und sieh, wie aus schnellen Motordrehungen langsame, kräftige werden.">
+<meta property="og:image" content="https://h-factory.github.io/assets/vorschau/cycloid-de.jpg" data-datei="assets/vorschau/cycloid-de.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Auseinandergezogenes Robotergelenk: Motor, helles Gehäuse, grüne Kurvenscheiben, Bolzen und Abtriebsscheibe.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zykloidgetriebe">
+<meta name="twitter:description" content="Beweg das Getriebe im Robotergelenk und sieh, wie aus schnellen Motordrehungen langsame, kräftige werden.">
+<meta name="twitter:image" content="https://h-factory.github.io/assets/vorschau/cycloid-de.jpg">
+<meta name="twitter:image:alt" content="Auseinandergezogenes Robotergelenk: Motor, helles Gehäuse, grüne Kurvenscheiben, Bolzen und Abtriebsscheibe."><!--/vorschau--></head><body data-dusk>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" title="Zur Startseite"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 11 6.5v13L16 29 5 22.5v-13z M5 9.5 16 16l11-6.5 M16 16v13 M10.5 6.2l11 6.6v6.5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>Sovereign Factory</a>
+<nav aria-label="Hauptnavigation"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menü<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><ul class="nav-list" id="site-nav"><li><a href="lernen.html">Lernen</a></li><li class="nav-branch"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-factory">Fabrik<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-panel" id="site-nav-factory"><p class="nav-label">Fabrik</p><ul><li><a href="container.html">Container</a></li><li><a href="tour.html">Rundgang</a></li><li><a href="twin.html">Zellen live</a></li><li><a href="metafabrik.html">Meta-Fabrik</a></li></ul></div></li><li class="nav-branch"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-products">Roboter<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-panel" id="site-nav-products"><p class="nav-label">Roboter</p><ul><li><a href="robots.html">Alle Roboter</a></li><li><a href="viewer.html" aria-current="true">3D-Viewer</a></li></ul></div></li><li><a href="build.html">Selbst bauen</a></li><li><a href="vision.html">Vision</a></li><li><a href="projekt.html#kontakt">Mitmachen</a></li></ul></nav></div></header>
+<main id="inhalt"><!--i18n--><div class="lang-switch" role="group" aria-label="Sprache"><span lang="de" aria-current="true">DE</span><a href="en/cycloid.html" lang="en" hreflang="en" aria-label="EN, English">EN</a></div><!--/i18n--><div class="wrap page">
+<header class="page-hero"><div class="compact-head"><p class="kicker">3D-Viewer</p><h1>Zykloidgetriebe</h1><p class="lede">Nach 10 Motorumdrehungen hat sich der Abtrieb einmal in die Gegenrichtung gedreht.</p><p class="state-line"><span class="state-chip" data-state="simulated">Konstruiert und simuliert</span> <span>Noch nicht gebaut.</span></p></div></header>
+<div class="viewer-layout">
+<section class="viewer-main" aria-label="Getriebe in Zeitlupe">
+<div class="model-toolbar tabular">
+<span>Antrieb <strong id="drive-angle"></strong></span>
+<span>Abtrieb <strong id="output-angle"></strong></span></div>
+<div class="viewer-stage"><canvas id="viewer-canvas" aria-label="Drehbares Schnittmodell des Aktuators"></canvas>
+<p id="stage-status" role="status">Getriebe wird geladen …</p></div>
+<div class="tools">
+<button id="play" type="button" disabled>Start</button>
+<label for="angle">Antriebswinkel</label>
+<input id="angle" class="angle-range" type="range" min="0" max="3600" value="0" step="1" disabled></div>
+<div class="tools">
+<button id="btn-section" type="button" aria-pressed="true">Schnitt</button>
+<button id="btn-explode" type="button" aria-pressed="false">Explosion</button>
+<button id="btn-case" type="button" aria-pressed="true">Gehäuse transparent</button>
+<button id="btn-reset" type="button">Zurücksetzen</button></div></section>
+<aside class="inspector">
+<p class="eyebrow">Übersetzung</p><h2 class="ratio">10 : 1</h2>
+<h3>Vom Motor zum Abtrieb</h3>
+<p>Der rote Exzenter versetzt die beiden Scheiben um je 2,5 mm in entgegengesetzte Richtungen.</p>
+<p>Jede Scheibe hat 10 Zähne und wälzt sich an 11 festen Stiften ab.
+Die blauen Bolzen nehmen die langsame Drehung auf und treiben den Flansch an.</p>
+<h3>Bauteile</h3><div id="gear-legend" class="material-legend"></div>
+<h3>Drehmoment am Abtrieb</h3>
+<dl class="fact-list">
+<dt>Spitzenmoment</dt><dd><strong>6,42 Nm</strong></dd>
+<dt>Haltemoment</dt><dd><strong>7,92 Nm</strong></dd></dl>
+<p class="micro note-below">Berechnet für 10 A Phasenspitzenstrom
+und 90 % Wirkungsgrad. Das Haltemoment ist eine Annahme für den Rücktrieb bei vollem Strom.
+Messung und Dauerfreigabe stehen aus.</p>
+<p class="download"><a id="download" href="models/zykloid.glb" download data-webfassung title="Für die Ansicht vereinfacht, Abweichung höchstens 0,05 mm">Animiertes Modell laden (GLB) (Webfassung)</a></p>
+</aside></div>
+<p class="micro note-below">Ziehen oder Pfeiltasten drehen, Plus und Minus zoomen. Nach einem Klick zoomt auch das Mausrad.
+Der Winkelregler hält die Bewegung an. Die Explosion zeigt die Baugruppen mit vergrößerten Abständen.</p></div></main>
+<footer><div class="wrap footer-inner"><div><span class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 11 6.5v13L16 29 5 22.5v-13z M5 9.5 16 16l11-6.5 M16 16v13 M10.5 6.2l11 6.6v6.5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>Sovereign Factory</span>
+<p>Eine offene Roboterfabrik in Seecontainern. Jeder Container soll ein fertiges, geprüftes Teil bauen, alle zusammen ganze Roboter.</p></div>
+<nav aria-label="Seiten"><div><h2>Erkunden</h2><ul><li><a href="lernen.html">Lernen</a></li><li><a href="build.html">Selbst bauen</a></li><li><a href="vision.html">Vision</a></li></ul></div><div class="nav-branch"><h2>Fabrik</h2><ul><li><a href="container.html">Container</a></li><li><a href="tour.html">Rundgang</a></li><li><a href="twin.html">Zellen live</a></li><li><a href="metafabrik.html">Meta-Fabrik</a></li></ul></div><div class="nav-branch"><h2>Roboter</h2><ul><li><a href="robots.html">Alle Roboter</a></li><li><a href="viewer.html" aria-current="true">3D-Viewer</a></li></ul></div><div><a href="projekt.html#kontakt">Mitmachen</a></div></nav>
+<div><h2>Lizenzen</h2><ul><li><a href="projekt.html#lizenzen">Über dieses Projekt und Lizenzen</a></li></ul></div></div>
+<div class="wrap footer-base"><span class="footer-licence">Lizenz: <a href="projekt.html#lizenzen" style="color:inherit">CERN-OHL-S · MIT · CC BY-SA</a></span>
+<span>Alle Kennzahlen sind berechnet oder simuliert.</span><span class="build-stamp" data-built="2026-12-24T22:38+01:00">Gebaut 24.12.2026 22:38</span></div><div class="wrap footer-base footer-legal"><span><a href="projekt.html" style="color:inherit">Über dieses Projekt und Lizenzen</a> · <a href="datenschutz.html" style="color:inherit">Datenschutz</a></span></div></footer>
+<script src="assets/nav.js" defer></script><script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/"}}</script><script type="module" src="assets/cycloid.js"></script><script src="assets/publish-guard.js" defer></script></body></html>

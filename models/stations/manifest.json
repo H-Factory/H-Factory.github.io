@@ -1,0 +1,424 @@
+{
+  "unit": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "origin": "floor_center",
+  "size_mm_order": [
+    "width",
+    "depth",
+    "height"
+  ],
+  "materials": {
+    "frame": {
+      "color": "#6b6a63",
+      "role": "structure",
+      "label": "Gestell"
+    },
+    "pegboard": {
+      "color": "#6b6a63",
+      "role": "structure",
+      "label": "Werkzeugwand"
+    },
+    "machine_accent": {
+      "color": "#6b6a63",
+      "role": "structure",
+      "label": "Maschinenteile"
+    },
+    "bin_blue": {
+      "color": "#6b6a63",
+      "role": "structure",
+      "label": "Behälter"
+    },
+    "container_floor": {
+      "color": "#6b6a63",
+      "role": "structure",
+      "label": "Containerboden"
+    },
+    "petg": {
+      "color": "#8db98a",
+      "role": "shell",
+      "label": "Druckteil"
+    },
+    "enclosure": {
+      "color": "#8db98a",
+      "role": "shell",
+      "label": "Einhausung"
+    },
+    "panel": {
+      "color": "#8db98a",
+      "role": "shell",
+      "label": "Verkleidung"
+    },
+    "machine": {
+      "color": "#8db98a",
+      "role": "shell",
+      "label": "Gehäuse"
+    },
+    "hood": {
+      "color": "#8db98a",
+      "role": "shell",
+      "label": "Abluft"
+    },
+    "container_wall": {
+      "color": "#8db98a",
+      "role": "shell",
+      "alpha": 0.32,
+      "label": "Containerwand"
+    },
+    "container_skin": {
+      "color": "#8db98a",
+      "role": "shell",
+      "label": "Containerhaut"
+    },
+    "petg_alt": {
+      "color": "#eae4d3",
+      "role": "shell_accent",
+      "label": "Druckteil hell"
+    },
+    "frame_light": {
+      "color": "#eae4d3",
+      "role": "shell_accent",
+      "label": "Regalboden"
+    },
+    "fascia": {
+      "color": "#eae4d3",
+      "role": "shell_accent",
+      "label": "Bedienfeld und Blende"
+    },
+    "container_liner": {
+      "color": "#eae4d3",
+      "role": "shell_accent",
+      "alpha": 0.32,
+      "label": "Innenwand"
+    },
+    "flow": {
+      "color": "#eae4d3",
+      "role": "shell_accent",
+      "label": "Markierung"
+    },
+    "steel_dark": {
+      "color": "#3a3c3a",
+      "role": "actuator",
+      "label": "Stahl dunkel"
+    },
+    "electronics": {
+      "color": "#3a3c3a",
+      "role": "actuator",
+      "label": "Elektronik"
+    },
+    "instrument": {
+      "color": "#3a3c3a",
+      "role": "actuator",
+      "label": "Messgerät"
+    },
+    "screen": {
+      "color": "#3a3c3a",
+      "role": "actuator",
+      "label": "Anzeige"
+    },
+    "drive": {
+      "color": "#3a3c3a",
+      "role": "actuator",
+      "label": "Antrieb"
+    },
+    "rubber": {
+      "color": "#2a2a28",
+      "role": "rubber",
+      "label": "Gummi"
+    },
+    "esd": {
+      "color": "#2a2a28",
+      "role": "rubber",
+      "label": "ESD-Fläche"
+    },
+    "safety_orange": {
+      "color": "#2a2a28",
+      "role": "rubber",
+      "label": "Griff"
+    },
+    "light": {
+      "color": "#ffd69a",
+      "role": "light",
+      "label": "Leuchte"
+    },
+    "steel": {
+      "color": "#8a97a2",
+      "label": "Stahl",
+      "visible": "blanke Spann- und Passflächen dürfen keinen Lack tragen"
+    },
+    "aluminium": {
+      "color": "#c3ccd2",
+      "label": "Aluminium",
+      "visible": "eloxiertes Halbzeug, Passflächen bleiben lackfrei"
+    },
+    "copper": {
+      "color": "#c57a3c",
+      "label": "Kupfer",
+      "visible": "Kupferdraht ist das Werkstück der Wickelstation"
+    },
+    "magnet": {
+      "color": "#5b6670",
+      "label": "Magnet",
+      "visible": "Klebeflächen der Magnete bleiben unbeschichtet"
+    },
+    "brass": {
+      "color": "#c7a361",
+      "label": "Messing",
+      "visible": "Buchsen und Kontaktstifte leiten oder gleiten"
+    },
+    "bronze": {
+      "color": "#b48250",
+      "label": "Bronze",
+      "visible": "Gleitlager laufen auf dem blanken Werkstoff"
+    },
+    "rotor": {
+      "color": "#596674",
+      "label": "Rotor",
+      "visible": "Prüfling, kein Teil der Anlage"
+    },
+    "pcb": {
+      "color": "#257854",
+      "label": "Leiterplatte",
+      "visible": "Werkstück und Elektronik, Lötstopplack des Herstellers"
+    },
+    "print_job": {
+      "color": "#e5c55e",
+      "label": "Druckauftrag",
+      "visible": "Werkstück, die Farbe folgt dem Auftrag"
+    },
+    "polycarbonate": {
+      "color": "#b8dce2",
+      "alpha": 0.35,
+      "label": "Polycarbonat",
+      "visible": "klare Haube zeigt die Prozesszone, Lack kann Spannungsrisse auslösen"
+    },
+    "glass": {
+      "color": "#a9d4e6",
+      "alpha": 0.3,
+      "label": "Glas",
+      "visible": "Sichtfenster zur Prozesszone"
+    },
+    "polyamide": {
+      "color": "#9ba6ac",
+      "label": "Polyamid",
+      "visible": "Gleit- und Isolierteile bleiben durchgefärbt"
+    },
+    "ptfe": {
+      "color": "#e8ede7",
+      "label": "PTFE",
+      "visible": "Drahtführung, Lack haftet nicht und stört"
+    },
+    "pei": {
+      "color": "#c49a53",
+      "label": "PEI",
+      "visible": "Druckplatte, die Oberfläche hält das Druckteil"
+    },
+    "silicone": {
+      "color": "#a85c4e",
+      "label": "Silikon",
+      "visible": "Lötmatte, wärmefest nur unlackiert"
+    },
+    "vermiculite": {
+      "color": "#d5b68f",
+      "label": "Vermiculit",
+      "visible": "Hitzeschutz am Lötplatz bleibt unbeschichtet"
+    },
+    "adhesive": {
+      "color": "#ebbd79",
+      "label": "Klebstoff",
+      "visible": "Prozessstoff, die Dosierung muss sichtbar sein"
+    },
+    "wood": {
+      "color": "#c8a46e",
+      "label": "Holz",
+      "visible": "geölte Multiplexplatte, warme Arbeitsfläche"
+    },
+    "mdf": {
+      "color": "#b49a74",
+      "label": "MDF",
+      "visible": "Ablageboden unter dem Tisch, roh versiegelt"
+    },
+    "asphalt": {
+      "color": "#8b8f89",
+      "label": "Fahrweg",
+      "visible": "Asphalt des Hofs"
+    },
+    "pv_glass": {
+      "color": "#214779",
+      "label": "PV-Glas",
+      "visible": "Solarzellen unter Glas"
+    },
+    "safety_red": {
+      "color": "#a02128",
+      "label": "Not-Halt und Brandschutz",
+      "norm": "RAL 3001 · EN ISO 13850, ISO 7010"
+    },
+    "safety_yellow": {
+      "color": "#f7ba0b",
+      "label": "Not-Halt-Grund und Warnung",
+      "norm": "RAL 1003 · EN ISO 13850, ASR A1.3"
+    },
+    "safety_green": {
+      "color": "#0f8558",
+      "label": "Rettungs- und Fluchtweg",
+      "norm": "RAL 6032 · ISO 7010, ASR A1.3"
+    },
+    "safety_blue": {
+      "color": "#154889",
+      "label": "Handlung erforderlich",
+      "norm": "RAL 5005 · EN 60204-1, ASR A1.3"
+    },
+    "safety_white": {
+      "color": "#f4f4f4",
+      "label": "Zeichen auf Rot und Grün",
+      "norm": "RAL 9003 · ISO 3864-4"
+    },
+    "safety_black": {
+      "color": "#282828",
+      "label": "Warnstreifen und Zeichen auf Gelb",
+      "norm": "RAL 9004 · ISO 3864-4"
+    }
+  },
+  "stations": {
+    "aktuator-pruefstand": {
+      "title": "Aktuatorprüfstand",
+      "glb": "aktuator-pruefstand.glb",
+      "size_mm": [
+        1200.0,
+        800.0,
+        1500.0
+      ],
+      "nodes": 104,
+      "triangles": 27508,
+      "bytes": 612052,
+      "source_hash": "aa5023bd8b1497c4b7e7bc18aef3a05c7be1fb4b4d28298f6b3bca7837042208",
+      "sha256": "fb3a63cadc2eefb3590292be879033510f52bae4c55d3d42e3b877ca22621a77"
+    },
+    "cnc-drehen-fraesen": {
+      "title": "CNC Drehen/Fräsen",
+      "glb": "cnc-drehen-fraesen.glb",
+      "size_mm": [
+        1500.0,
+        800.0,
+        1700.0
+      ],
+      "nodes": 29,
+      "triangles": 1168,
+      "bytes": 40312,
+      "source_hash": "9be9d46f5aae3263a0929aada8809408d34090ca53bff7ae7ae097a1859f0c5a",
+      "sha256": "4527d609ed91860e8b1ef3993ad03b06a5fe43799bc93919964f96b5cb688262"
+    },
+    "druckstation": {
+      "title": "Druckstation",
+      "glb": "druckstation.glb",
+      "size_mm": [
+        620.0,
+        650.0,
+        1900.0
+      ],
+      "nodes": 19,
+      "triangles": 1410,
+      "bytes": 42984,
+      "source_hash": "c5e4b51466ea02b2d7ffb8e527ff41fa3b36ecebd85fc960f7462f4425e03c32",
+      "sha256": "be721fc0ba517a6b91ddf0ddda6e37e6e0652ea51da2552007dbec0e937dfe71"
+    },
+    "flash-kalibrierplatz": {
+      "title": "Flash- und Kalibrierplatz",
+      "glb": "flash-kalibrierplatz.glb",
+      "size_mm": [
+        1000.0,
+        700.0,
+        1200.0
+      ],
+      "nodes": 56,
+      "triangles": 11168,
+      "bytes": 251912,
+      "source_hash": "a19c92b9b1cc69fb61b8357f4589d87a2fcfce7a6253213ea10cbc2d2924360f",
+      "sha256": "d2d7c008395a2717cbe25834b27322e4f93147f2655dabc4f2d623c304d6b175"
+    },
+    "montageplatz": {
+      "title": "Montageplatz",
+      "glb": "montageplatz.glb",
+      "size_mm": [
+        1600.0,
+        750.0,
+        900.0
+      ],
+      "nodes": 46,
+      "triangles": 7838,
+      "bytes": 199932,
+      "source_hash": "90320d0e0f5329b388681e7e9c4d41055c4b65c5afb41763b88a4a9cadcac84f",
+      "sha256": "10641571056ef8f2698c297be26f0c24aed179e3426b14310eb07d74b33fff2e"
+    },
+    "motor-pruefstand": {
+      "title": "Motorprüfstand",
+      "glb": "motor-pruefstand.glb",
+      "size_mm": [
+        1200.0,
+        800.0,
+        1400.0
+      ],
+      "nodes": 102,
+      "triangles": 21600,
+      "bytes": 511360,
+      "source_hash": "2d6f3beaf1f3388160b4e4fca933b91f0cfbb5d3db6b411a37e7d18c06d976eb",
+      "sha256": "8b088bfffd4f87fa4c3ac361630e1c513087bc847b2f44e6ea7d89da33d7e25c"
+    },
+    "rotor-magnet-station": {
+      "title": "Rotor-Magnet-Station",
+      "glb": "rotor-magnet-station.glb",
+      "size_mm": [
+        800.0,
+        600.0,
+        1200.0
+      ],
+      "nodes": 104,
+      "triangles": 18026,
+      "bytes": 449276,
+      "source_hash": "c25ffb8a5cbc1a10f508c21ebd0a94713f4d03549d410807609ec82d9d180e7a",
+      "sha256": "0d85d474f347688e95f2da9438563b44a75c896b6553d1178193ada411f3fe7c"
+    },
+    "smt-linie": {
+      "title": "SMT-Linie",
+      "glb": "smt-linie.glb",
+      "size_mm": [
+        4660.0,
+        820.0,
+        1700.0
+      ],
+      "nodes": 145,
+      "triangles": 16338,
+      "bytes": 342276,
+      "source_hash": "321576ae72d602b8d871500684195da2437dfd308095bd0900ae8078f3fd1799",
+      "sha256": "f56d82276427f9d545d31d771a3a179dadbb84576dcd250b58bbfd68a2a821e2"
+    },
+    "verschalten-loeten": {
+      "title": "Verschalten + Löten",
+      "glb": "verschalten-loeten.glb",
+      "size_mm": [
+        1400.0,
+        700.0,
+        1600.0
+      ],
+      "nodes": 45,
+      "triangles": 8146,
+      "bytes": 214520,
+      "source_hash": "c3d10523a9a418fae3073f9b94110740a59ad3239cbfc1609733cfe3bd0b6ad5",
+      "sha256": "b28df667e3682156d9d8df62b9e81b6a91ac02dfa71a834cbaae8a86babaa6f9"
+    },
+    "wickelstation": {
+      "title": "Wickelstation",
+      "glb": "wickelstation.glb",
+      "size_mm": [
+        700.0,
+        600.0,
+        1100.0
+      ],
+      "nodes": 64,
+      "triangles": 23834,
+      "bytes": 515536,
+      "source_hash": "09730920b2e4aa42d5afaefbe1a5d67fc0205c9a42ecc8dfd3a8449b24e81bd4",
+      "sha256": "c7132a6c50ecc77ee5b01f82750dbe1d1b958ad360463e38493429eb8aaa1ede"
+    }
+  }
+}

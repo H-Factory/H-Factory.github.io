@@ -1,0 +1,181 @@
+{
+  "box": "montageplatz__parts_box_1",
+  "rack": "druckstation",
+  "glb": "models/z2_display.glb",
+  "labels": [
+    {
+      "name": "montageplatz",
+      "title": "Montageplatz",
+      "pos_mm": [
+        1780.0,
+        418.0,
+        1059.0
+      ]
+    },
+    {
+      "name": "flash-kalibrierplatz",
+      "title": "Flash- und Kalibrierplatz",
+      "pos_mm": [
+        3180.0,
+        393.0,
+        1519.0
+      ]
+    },
+    {
+      "name": "aktuator-pruefstand",
+      "title": "Aktuatorprüfstand",
+      "pos_mm": [
+        4380.0,
+        443.0,
+        1659.0
+      ]
+    },
+    {
+      "name": "druckstation",
+      "title": "Druckstation",
+      "pos_mm": [
+        2170.0,
+        2070.0,
+        2219.0
+      ]
+    },
+    {
+      "name": "cnc-drehen-fraesen",
+      "title": "CNC Drehen/Fräsen",
+      "pos_mm": [
+        4280.0,
+        1995.0,
+        1859.0
+      ]
+    }
+  ],
+  "offset_mm": [
+    80.0,
+    43.0,
+    99.0
+  ],
+  "aisle_mm": [
+    800.0,
+    1552.0
+  ],
+  "routes": {
+    "motor": [
+      [
+        150.0,
+        1176.0
+      ],
+      [
+        700.0,
+        1176.0
+      ],
+      [
+        1600.0,
+        1176.0
+      ],
+      [
+        1600.0,
+        760.0
+      ]
+    ],
+    "druck_teile": [
+      [
+        2050.0,
+        1690.0
+      ],
+      [
+        2050.0,
+        760.0
+      ]
+    ],
+    "exzenter": [
+      [
+        3800.0,
+        1540.0
+      ],
+      [
+        3800.0,
+        1000.0
+      ],
+      [
+        2150.0,
+        1000.0
+      ],
+      [
+        2150.0,
+        760.0
+      ]
+    ],
+    "montiert": [
+      [
+        1600.0,
+        760.0
+      ],
+      [
+        1600.0,
+        900.0
+      ],
+      [
+        2950.0,
+        900.0
+      ],
+      [
+        2950.0,
+        710.0
+      ]
+    ],
+    "geflasht": [
+      [
+        3050.0,
+        710.0
+      ],
+      [
+        3050.0,
+        900.0
+      ],
+      [
+        4150.0,
+        900.0
+      ],
+      [
+        4150.0,
+        810.0
+      ]
+    ],
+    "fertig": [
+      [
+        4250.0,
+        810.0
+      ],
+      [
+        4250.0,
+        1050.0
+      ],
+      [
+        700.0,
+        1050.0
+      ],
+      [
+        700.0,
+        1176.0
+      ],
+      [
+        300.0,
+        1176.0
+      ]
+    ]
+  },
+  "playback": {
+    "box_scale": 0.38,
+    "approach_min": 6,
+    "speeds": [
+      1,
+      10,
+      30,
+      60,
+      120,
+      300,
+      600
+    ],
+    "initial_speed": 300
+  }
+}

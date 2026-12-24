@@ -1,0 +1,261 @@
+.learn {
+  --rail: 9.5rem;
+  --inset: clamp(2rem, 3.8vw, 4rem);
+  --space: clamp(2.5rem, 4vw, 4rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  font-size: 1.0625rem;
+}
+.learn-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.learn-intro > div:first-child { padding-block: var(--sp-7); }
+.learn-intro h1 {
+  font-size: clamp(2.55rem, 4.65vw, 4.5rem);
+  font-weight: 790;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -.042em;
+  max-width: 17ch;
+  hyphens: auto;
+}
+.learn-intro .lede { max-width: 43ch; font-size: var(--fs-lg); margin-block: var(--sp-5); line-height: 1.4; }
+.learn-intro .state-line { max-width: 60ch; }
+.learn-spool { position: relative; align-self: end; }
+.learn-spool svg, .learn-chapter :is(img, picture, svg) { display: block; width: 100%; height: auto; }
+.reel { fill: var(--c-deep-2); stroke: var(--c-deep-accent); stroke-width: 2; }
+.reel-top { fill: var(--c-on-deep-2); stroke: var(--c-pearl); stroke-width: 3; }
+.reel-hole, .wire-base { fill: var(--c-dusk); }
+.reel-groove { fill: none; stroke: var(--c-sage); stroke-width: 3; }
+.wire-turns, .wire-shine { fill: none; stroke: var(--c-copper); stroke-width: 5; }
+.wire-shine { stroke: var(--c-ivory); opacity: .46; }
+
+.learn-flow { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); align-items: start; }
+.learn-rail {
+  position: sticky;
+  z-index: 3;
+  top: max(1rem, (100vh - 16rem) / 2);
+  margin-top: var(--sp-7);
+  font-size: var(--fs-sm);
+}
+.learn-rail details { display: none; }
+.learn-rail ol { list-style: none; margin: 0; padding: 0; }
+.learn-rail a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 46px;
+  padding-right: var(--sp-5);
+  color: var(--c-ink-2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.learn-rail a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  transform: translateX(50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--c-copper);
+  background: var(--c-paper);
+}
+.learn-rail [aria-current], .learn-rail a:hover { color: var(--c-ink); font-weight: 720; }
+.learn-rail [aria-current]::after { background: var(--c-copper); outline: 2px solid var(--c-ink); outline-offset: 3px; }
+.learn-rail a:hover { text-decoration: underline; }
+
+.learn-chapters { position: relative; padding-left: var(--inset); }
+.learn-chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-areas: "plot heading" "plot copy" "plot links";
+  grid-template-rows: 1fr auto 1fr;
+  gap: var(--sp-5) var(--inset);
+  padding-block: var(--space);
+}
+.learn-chapter h2 {
+  grid-area: heading;
+  align-self: end;
+  font-size: clamp(1.95rem, 3vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -.03em;
+  line-height: 1.07;
+  hyphens: auto;
+  max-width: 24ch;
+}
+.learn-copy { grid-area: copy; max-width: 62ch; line-height: 1.6; text-wrap: pretty; }
+.learn-copy p + :is(p, video) { margin-top: var(--sp-4); }
+.learn-links { grid-area: links; align-self: start; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+.learn-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 680; }
+.learn-links a + a { font-weight: 460; }
+.learn-chapter figure { grid-area: plot; align-self: center; min-width: 0; }
+.learn-plot { position: relative; }
+.learn-chapter img { border-radius: var(--radius); }
+.learn-chapter figcaption {
+  max-width: 62ch;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.learn #aktuator {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "heading plot" "copy plot" "links plot";
+}
+.learn #wickelstation { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.learn :is(#zellen, #vision) {
+  grid-template-rows: auto;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+}
+.learn #zellen { grid-template-areas: "heading heading" "plot plot" "concept copy" "concept links"; }
+.learn #zellen h2 { max-width: none; }
+.learn #zellen .concept { grid-area: concept; align-self: start; }
+.learn #zellen .concept figcaption { padding: 0; }
+.learn #vision { grid-template-areas: "heading copy" "plot plot" "links links"; }
+.learn #vision h2 { align-self: start; font-size: clamp(2.1rem, 3.5vw, 3.5rem); }
+.learn-next { grid-area: links; position: relative; }
+
+/* Iron and the two sides of each tooth winding. Keep the signs upright. */
+.learn-motor .iron, .tooth { fill: var(--c-dusk); }
+.slot-bed { fill: none; stroke: var(--c-umbra); }
+.coil text {
+  fill: var(--c-on-deep);
+  font: 650 3.4px var(--font-sans);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.slot { fill: var(--c-copper); stroke: var(--c-dusk); stroke-width: .16; }
+.coil[data-sign="minus"] .slot { fill-opacity: .42; }
+.coil[data-sign="off"] .slot { fill: var(--c-quartz); }
+.sense { stroke: var(--c-on-deep); stroke-linecap: round; stroke-width: .6; fill: none; }
+.coil:not([data-sign="plus"]) .sense path + path,
+.coil:not([data-sign="off"]) .sense circle,
+.coil[data-sign="off"] .sense path { display: none; }
+.bell { fill: none; stroke: var(--c-umbra); }
+.pole:nth-child(odd) { stroke: var(--c-deep-2); }
+.pole:nth-child(even) { stroke: var(--c-sage); }
+.witness { stroke: var(--c-ivory); stroke-width: 1.6; }
+.rotor-axis { stroke: var(--c-ink-2); stroke-width: .32; stroke-dasharray: .7 .5; }
+.learn-plot .hub { fill: var(--c-surface-2); }
+.field { fill: none; stroke: var(--c-accent-ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.shaft { fill: var(--c-sage); stroke: var(--c-dusk); stroke-width: .5; }
+.gear-case, .cam, .pin, .bolt { fill: var(--c-dusk); }
+.disc { fill: var(--c-sage); stroke: var(--c-dusk); stroke-width: .35; }
+.bushing { fill: var(--c-umbra); }
+.pointer, .marker { stroke: var(--c-copper); stroke-width: 1.4; fill: var(--c-copper); }
+.axis { fill: var(--c-on-deep); }
+.learn-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 620;
+}
+.learn-controls label { display: flex; align-items: center; min-height: 44px; }
+.learn-controls :is(.learn-angle, .learn-output) { font-family: var(--font-mono); }
+.learn-angle { margin-right: auto; }
+.learn-controls input { flex: 1 0 100%; min-width: 0; height: 44px; margin: 0; cursor: ew-resize; accent-color: var(--c-accent); }
+.learn-stop { background: transparent; padding: var(--sp-2) var(--sp-4); border: var(--border-strong); min-height: 44px; border-radius: var(--radius-pill); }
+.learn-stop:hover { background: var(--c-surface-2); }
+
+/* The local runs and their CSS joins are the complete, static wire until measurement. */
+.learn .learn-route, .learn-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.learn-wire { z-index: 2; }
+.learn-route path, .learn-wire path {
+  stroke: var(--c-copper);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  filter: drop-shadow(0 1px 1px var(--c-shade));
+}
+.learn-wire circle { fill: var(--c-ivory); stroke: var(--c-copper); stroke-width: 2; filter: drop-shadow(0 0 4px var(--c-ivory)); }
+.learn:not(.wired) .learn-wire circle { display: none; }
+.learn:not(.wired) :where(.learn-intro, #motor .learn-plot)::before {
+  content: "";
+  position: absolute;
+  border: 0 solid var(--c-copper);
+}
+.learn:not(.wired) .learn-intro::before { inset: auto 50% 0 var(--rail); border-bottom-width: 3px; }
+.learn:not(.wired) .learn-chapter::after, .learn:not(.wired) .learn-next::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--inset) - 1px);
+  inset-block: 0;
+  border-left: 3px solid var(--c-copper);
+}
+.learn:not(.wired) #motor .learn-plot::before { inset: 40% 100% 40% calc(-1 * var(--inset)); border-block-width: 3px; }
+.learn:not(.wired) #vision::after { grid-row-end: links-start; }
+.learn:not(.wired) .learn-next::before {
+  inset-block: calc(-1 * var(--sp-5)) 50%;
+  right: 100%;
+  border-bottom: 3px solid var(--c-copper);
+  border-bottom-left-radius: var(--radius);
+}
+.learn.wired .learn-route { visibility: hidden; }
+
+@media (max-width: 67.999em) {
+  .learn { --rail: 0px; --inset: clamp(1rem, 3.5vw, 2rem); }
+  .learn-flow { display: block; }
+  .learn-rail {
+    top: 0;
+    margin: 0;
+    background: var(--c-paper);
+    border-bottom: var(--border);
+    font-size: var(--fs-base);
+  }
+  .learn-rail > ol { display: none; }
+  .learn:not(.wired) .learn-rail { border-left: 3px solid var(--c-copper); }
+  .learn-rail details { display: block; }
+  .learn-rail summary { padding: var(--sp-3) var(--inset); font-weight: 650; }
+  .learn-rail details ol { position: absolute; width: 100%; background: var(--c-paper); box-shadow: var(--shadow); max-height: 60vh; overflow-y: auto; }
+  .learn-rail a { justify-content: flex-start; padding-left: var(--sp-6); }
+  .learn-rail a::after { right: auto; left: 3px; }
+  .learn-chapter, .learn-controls > *, .learn-chapter a { scroll-margin-top: 4rem; }
+}
+@media (max-width: 53em) {
+  .learn { font-size: var(--fs-base); --space: var(--sp-6); }
+  .learn-flow { max-width: 65ch; }
+  .learn-intro { --rail: max(0px, (100% - 65ch) / 2); }
+  .learn :is(.learn-chapter, #aktuator, #wickelstation, #zellen, #vision) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "plot" "copy" "links";
+    grid-template-rows: auto;
+    gap: var(--sp-4);
+  }
+  .learn #zellen { grid-template-areas: "heading" "plot" "copy" "concept" "links"; }
+  .learn #zellen .concept { width: 82%; }
+  .learn #vision { grid-template-areas: "heading" "copy" "plot" "links"; }
+  .learn-plot:has(.learn-gear) { max-width: 25rem; }
+  .learn-controls { margin-top: var(--sp-1); }
+  .learn-intro h1 { font-size: clamp(2.25rem, 5vw, 2.65rem); }
+}
+@media (max-width: 41em) {
+  .learn-intro { display: block; }
+  .learn-intro > div:first-child { padding-block: var(--sp-6) var(--sp-1); }
+  .learn-intro .lede { margin-block: var(--sp-4); font-size: var(--fs-md); }
+  .learn-spool { width: min(100%, 22rem); margin-left: auto; }
+  .learn:not(.wired) .learn-intro::before { right: min(100%, 22rem); }
+  .learn-next a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-wire path { stroke-dasharray: none !important; }
+}

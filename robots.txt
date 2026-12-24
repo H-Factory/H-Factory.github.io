@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://h-factory.github.io/sitemap.xml

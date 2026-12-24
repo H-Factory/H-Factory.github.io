@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,"><link rel="preload" href="../assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/showcase.css"><link rel="stylesheet" href="../assets/hero.css">
+<title>Cycloidal gearbox · Sovereign Factory</title><link rel="canonical" href="https://h-factory.github.io/en/cycloid.html"><link rel="alternate" hreflang="de" href="https://h-factory.github.io/cycloid.html"><link rel="alternate" hreflang="en" href="https://h-factory.github.io/en/cycloid.html"><link rel="alternate" hreflang="x-default" href="https://h-factory.github.io/cycloid.html"><meta property="og:url" content="https://h-factory.github.io/en/cycloid.html"><!--i18n--><link rel="stylesheet" href="../assets/i18n.css"><script src="../assets/i18n-en.js"></script><script src="../assets/i18n.js"></script><!--/i18n--><!--vorschau--><meta name="description" content="Move the gearbox inside the robot joint and see how fast motor turns become slow, strong ones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sovereign Factory">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Cycloidal gearbox">
+<meta property="og:description" content="Move the gearbox inside the robot joint and see how fast motor turns become slow, strong ones.">
+<meta property="og:image" content="https://h-factory.github.io/assets/vorschau/cycloid-en.jpg" data-datei="../assets/vorschau/cycloid-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exploded robot joint: motor, light housing, green cycloidal discs, pins and output disc.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cycloidal gearbox">
+<meta name="twitter:description" content="Move the gearbox inside the robot joint and see how fast motor turns become slow, strong ones.">
+<meta name="twitter:image" content="https://h-factory.github.io/assets/vorschau/cycloid-en.jpg">
+<meta name="twitter:image:alt" content="Exploded robot joint: motor, light housing, green cycloidal discs, pins and output disc."><!--/vorschau--></head><body data-dusk>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" title="To the home page"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 11 6.5v13L16 29 5 22.5v-13z M5 9.5 16 16l11-6.5 M16 16v13 M10.5 6.2l11 6.6v6.5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>Sovereign Factory</a>
+<nav aria-label="Main navigation"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><ul class="nav-list" id="site-nav"><li><a href="lernen.html">Learn</a></li><li class="nav-branch"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-factory">Factory<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-panel" id="site-nav-factory"><p class="nav-label">Factory</p><ul><li><a href="container.html">Containers</a></li><li><a href="tour.html">Tour</a></li><li><a href="twin.html">Live cells</a></li><li><a href="metafabrik.html">Meta-factory</a></li></ul></div></li><li class="nav-branch"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-products">Robots<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-panel" id="site-nav-products"><p class="nav-label">Robots</p><ul><li><a href="robots.html">All robots</a></li><li><a href="viewer.html" aria-current="true">3D viewer</a></li></ul></div></li><li><a href="build.html">Build it yourself</a></li><li><a href="vision.html">Vision</a></li><li><a href="projekt.html#kontakt">Get involved</a></li></ul></nav></div></header>
+<main id="inhalt"><!--i18n--><div class="lang-switch" role="group" aria-label="Language"><a href="../cycloid.html" lang="de" hreflang="de" aria-label="DE, Deutsch">DE</a><span lang="en" aria-current="true">EN</span></div><!--/i18n--><div class="wrap page">
+<header class="page-hero"><div class="compact-head"><p class="kicker">3D viewer</p><h1>Cycloidal gearbox</h1><p class="lede">After 10 motor revolutions the output has turned once in the opposite direction.</p><p class="state-line"><span class="state-chip" data-state="simulated">Designed and simulated</span> <span>Not built yet.</span></p></div></header>
+<div class="viewer-layout">
+<section class="viewer-main" aria-label="Gearbox in slow motion">
+<div class="model-toolbar tabular">
+<span>Input <strong id="drive-angle"></strong></span>
+<span>Output <strong id="output-angle"></strong></span></div>
+<div class="viewer-stage"><canvas id="viewer-canvas" aria-label="Rotatable section model of the actuator"></canvas>
+<p id="stage-status" role="status">Loading gearbox …</p></div>
+<div class="tools">
+<button id="play" type="button" disabled>Start</button>
+<label for="angle">Input angle</label>
+<input id="angle" class="angle-range" type="range" min="0" max="3600" value="0" step="1" disabled></div>
+<div class="tools">
+<button id="btn-section" type="button" aria-pressed="true">Section</button>
+<button id="btn-explode" type="button" aria-pressed="false">Exploded view</button>
+<button id="btn-case" type="button" aria-pressed="true">Transparent housing</button>
+<button id="btn-reset" type="button">Reset</button></div></section>
+<aside class="inspector">
+<p class="eyebrow">Gear ratio</p><h2 class="ratio">10 : 1</h2>
+<h3>From motor to output</h3>
+<p>The red eccentric offsets the two discs by 2.5 mm each, in opposite directions.</p>
+<p>Each disc has 10 lobes and rolls against 11 fixed pins. The blue output pins transfer the slow rotation of the discs to the flange.</p>
+<h3>Parts</h3><div id="gear-legend" class="material-legend"></div>
+<h3>Torque at the output</h3>
+<dl class="fact-list">
+<dt>Peak torque</dt><dd><strong>6.42 Nm</strong></dd>
+<dt>Holding torque</dt><dd><strong>7.92 Nm</strong></dd></dl>
+<p class="micro note-below">Calculated for 10 A peak phase current and 90% efficiency. The holding torque is an assumption for back-driving at full current. Measurement and approval for continuous operation are still pending.</p>
+<p class="download"><a id="download" href="../models/zykloid.glb" download data-webfassung title="Simplified for display, deviation at most 0.05 mm">Download animated model (GLB, web version)</a></p>
+</aside></div>
+<p class="micro note-below">Drag or use the arrow keys to rotate, plus and minus to zoom. After a click the mouse wheel zooms too. The angle slider stops the motion. The exploded view shows the assemblies with enlarged gaps.</p></div></main>
+<footer><div class="wrap footer-inner"><div><span class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 11 6.5v13L16 29 5 22.5v-13z M5 9.5 16 16l11-6.5 M16 16v13 M10.5 6.2l11 6.6v6.5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>Sovereign Factory</span>
+<p>An open robot factory in shipping containers. Each container is designed to make one finished, tested part, all of them together whole robots.</p></div>
+<nav aria-label="Pages"><div><h2>Explore</h2><ul><li><a href="lernen.html">Learn</a></li><li><a href="build.html">Build it yourself</a></li><li><a href="vision.html">Vision</a></li></ul></div><div class="nav-branch"><h2>Factory</h2><ul><li><a href="container.html">Containers</a></li><li><a href="tour.html">Tour</a></li><li><a href="twin.html">Live cells</a></li><li><a href="metafabrik.html">Meta-factory</a></li></ul></div><div class="nav-branch"><h2>Robots</h2><ul><li><a href="robots.html">All robots</a></li><li><a href="viewer.html" aria-current="true">3D viewer</a></li></ul></div><div><a href="projekt.html#kontakt">Get involved</a></div></nav>
+<div><h2>Licences</h2><ul><li><a href="projekt.html#lizenzen">About this project and licences</a></li></ul></div></div>
+<div class="wrap footer-base"><span class="footer-licence">Licence: <a href="projekt.html#lizenzen" style="color:inherit">CERN-OHL-S · MIT · CC BY-SA</a></span>
+<span>All key figures are calculated or simulated.</span><span class="build-stamp" data-built="2026-12-24T22:38+01:00">Site built 24 Dec 2026 22:38</span></div><div class="wrap footer-base footer-legal"><span><a href="projekt.html" style="color:inherit">About this project and licences</a> · <a href="datenschutz.html" style="color:inherit">Privacy</a></span></div></footer>
+<script src="../assets/nav.js" defer></script><script type="importmap">{"imports": {"three": "../vendor/three/three.module.min.js", "three/addons/": "../vendor/three/addons/"}}</script><script type="module" src="../assets/cycloid.js"></script><script src="../assets/publish-guard.js" defer></script></body></html>

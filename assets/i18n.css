@@ -1,0 +1,56 @@
+/* The first stop in main shares the header's right edge. Only the bilingual
+   layout sets aside this space, including on German-only document pages. */
+:root { --lang-width: max(56px, min(4.25rem, 20vw)); }
+.header-inner { padding-inline-end: calc(var(--lang-width) + min(var(--sp-3), 2.5vw)); gap: var(--sp-4); }
+@media (min-width: 85em) {
+  /* Allow for a three-digit feedback counter, including at the breakpoint. */
+  .nav-list { column-gap: clamp(.55rem, 4vw - 2.9rem, 1rem); }
+}
+.lang-switch {
+  position: absolute; z-index: 10; top: calc(var(--header-height) / 2); translate: 0 -50%;
+  inset-inline-end: max(var(--gutter), (100% - var(--header-width)) / 2);
+  width: var(--lang-width); display: flex; align-items: center;
+  font-size: min(var(--fs-xs), 5.5vw); font-weight: 520; line-height: 1;
+  background: var(--c-surface); color: var(--c-ink);
+}
+.lang-switch > * { display: grid; place-items: center; flex: 1; min-height: 32px; }
+.lang-switch::before {
+  content: ""; position: absolute; left: 50%; height: 1em;
+  border-inline-start: 1px solid var(--c-line-strong); pointer-events: none;
+}
+.lang-switch [aria-current] { font-weight: 800; }
+.lang-switch a { color: var(--c-link); text-decoration: underline; text-underline-offset: .22em; }
+.lang-switch a:hover { color: var(--c-ink); }
+.lang-switch a:focus-visible { outline: 3px solid var(--c-accent-ink); outline-offset: -2px; }
+.lang-note {
+  display: none; padding: var(--sp-3) max(var(--gutter), (100% - var(--max-width)) / 2);
+  border-bottom: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink);
+}
+.lang-note.is-shown, .lang-note:target { display: block; }
+.lang-note a { color: var(--c-link); }
+
+@media (pointer: coarse) {
+  .lang-switch > * { min-height: 44px; }
+}
+@media (max-width: 30em) {
+  .header-inner { gap: min(var(--sp-2), 2vw); }
+  .header-inner .brand { white-space: normal; gap: 4px; line-height: 1.15; }
+  nav > .nav-toggle { padding-inline: 6px; gap: 4px; }
+}
+@media (max-width: 22em) {
+  .header-inner .brand { font-stretch: 90%; }
+  nav > .nav-toggle:has(.fb-count:not([hidden])) .icon { display: none; }
+}
+@media (scripting: none) and (max-width: 84.99em) {
+  /* The permanent link list starts below the brand and gets the full width. */
+  .header-inner { padding: 0; }
+  .header-inner .brand { min-height: var(--header-height); max-width: calc(100% - var(--lang-width)); }
+}
+@media (forced-colors: active) {
+  .lang-switch [aria-current] { border-block: 2px solid currentColor; }
+  .lang-switch a:focus-visible { outline-color: currentColor; }
+}
+@media print {
+  .header-inner { padding-inline-end: 0; }
+  .lang-switch, .lang-note { display: none; }
+}
