@@ -14,7 +14,7 @@
     },
     {
       "name": "flash-kalibrierplatz",
-      "title": "Flash- und Kalibrierplatz",
+      "title": "Platz zum Programmieren und Einmessen",
       "pos_mm": [
         3180.0,
         393.0,
@@ -23,7 +23,7 @@
     },
     {
       "name": "aktuator-pruefstand",
-      "title": "Aktuatorprüfstand",
+      "title": "Prüfstand für Gelenke",
       "pos_mm": [
         4380.0,
         443.0,
@@ -41,7 +41,7 @@
     },
     {
       "name": "cnc-drehen-fraesen",
-      "title": "CNC Drehen/Fräsen",
+      "title": "Drehen und Fräsen (CNC)",
       "pos_mm": [
         4280.0,
         1995.0,

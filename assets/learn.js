@@ -89,7 +89,6 @@
       const input = slider.valueAsNumber;
       const spin = turn * input / Number(slider.max);
       eccentric.setAttribute('transform', `rotate(${input})`);
-      // Undo the orbit inherited from the eccentric before applying the disc spin.
       disc.setAttribute('transform', `rotate(${spin - input})`);
       output.setAttribute('transform', `rotate(${spin})`);
       figure.querySelector('.learn-angle').textContent = degrees(input);
@@ -138,7 +137,6 @@
   const stops = [];
   let starts = [];
 
-  // The local paths use absolute coordinate pairs. Keep the same bends at every image size.
   function run(svg, origin) {
     const matrix = svg.getScreenCTM();
     const points = [];

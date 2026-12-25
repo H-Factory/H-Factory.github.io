@@ -1,5 +1,3 @@
-// Z1 at dusk. All dimensions in the scene are metres, Y up. The title image,
-// WebGL canvas and projected station labels share one fixed 16:10 frame.
 const view = document.querySelector('.hero .cell-view');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 821px)');
@@ -45,7 +43,6 @@ function mount() {
   }
   buttons.forEach((button, i) => {
     button.disabled = false;
-    // Scrolling the strip under a stationary mouse must not finish the film.
     on(button, 'pointermove', e => {
       if (e.pointerType === 'mouse' && (e.movementX || e.movementY) && active !== i) select(i);
     });
@@ -115,7 +112,6 @@ function mount() {
       ]);
       if (cancelled) return;
       model = (await new GLTFLoader().loadAsync(view.dataset.model)).scene;
-      // Let input and paint run between mesh decoding and GPU setup.
       await new Promise(resolve => setTimeout(resolve, 0));
       if (cancelled) return release(model);
       renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
@@ -159,8 +155,6 @@ function release(scene) {
   resources.forEach(item => item.dispose());
 }
 
-// Load the optional passes only on wide screens. The two capture frames always
-// use the same path, even if the live animation dropped it to meet its budget.
 async function loadPasses() {
   const [{ GTAOPass }, { RenderPass }, { OutputPass }] = await Promise.all([
     import('three/addons/postprocessing/GTAOPass.js'),
@@ -175,8 +169,6 @@ function occlusion(T, { GTAOPass, RenderPass, OutputPass }, renderer, scene, cam
   const beauty = new RenderPass(scene, camera);
   const output = new OutputPass();
   output.renderToScreen = true;
-  // Resolve MSAA in linear space. Convert straight RGB, then restore the
-  // premultiplied coverage expected by the composited WebGL canvas.
   output.material.fragmentShader = output.material.fragmentShader
     .replace('// tone mapping', 'gl_FragColor.rgb /= max(gl_FragColor.a, 0.00001);')
     .replace(/}\s*$/, 'gl_FragColor.rgb *= gl_FragColor.a; }');
@@ -185,8 +177,6 @@ function occlusion(T, { GTAOPass, RenderPass, OutputPass }, renderer, scene, cam
     { radius: .34, thickness: .28, distanceFallOff: .72, scale: 1.65, samples: 15 },
     { radius: 5, samples: 12 });
   ao.output = GTAOPass.OUTPUT.Off;
-  // Supply the pass's own target explicitly. A single overrideMaterial would
-  // put the cut roof back into the depth map and shade the transparent floor.
   const buffer = ao.normalRenderTarget;
   ao.setGBuffer(buffer.depthTexture, buffer.texture);
   const normals = new Map(), surfaces = [], excluded = [], paints = new Set();
@@ -202,8 +192,6 @@ function occlusion(T, { GTAOPass, RenderPass, OutputPass }, renderer, scene, cam
     surfaces.push({ mesh, original: m, normal: normals.get(key) });
     paints.add(m);
   });
-  // Apply AO only to solid surfaces, before the transparent and emissive
-  // details are drawn. No screen-space multiply across the silhouette.
   for (const paint of paints) {
     paint.onBeforeCompile = shader => {
       shader.uniforms.contactMap = { value: ao.gtaoMap };
@@ -214,7 +202,6 @@ function occlusion(T, { GTAOPass, RenderPass, OutputPass }, renderer, scene, cam
     paint.needsUpdate = true;
   }
   let clear = false;
-  // A slow computer keeps this path without the contact shade: same colours, same blending, half the work.
   function render(width, height, shade = true) {
     if (color.width !== width || color.height !== height) {
       color.setSize(width, height);
@@ -251,7 +238,6 @@ function occlusion(T, { GTAOPass, RenderPass, OutputPass }, renderer, scene, cam
   function dispose() {
     renderer.setRenderTarget(null);
     for (const paint of paints) {
-      // Drop the compiled variant and its reference to the old AO texture.
       paint.dispose();
       delete paint.onBeforeCompile;
       paint.needsUpdate = true;
@@ -266,7 +252,6 @@ function occlusion(T, { GTAOPass, RenderPass, OutputPass }, renderer, scene, cam
   return { render, dispose };
 }
 
-// The closed leaves, their hinges and the clearances come from the same model.
 function rig(T, model) {
   const box = object => new T.Box3().setFromObject(object);
   const corners = ({ min, max }) => [min.x, max.x].flatMap(x => [min.y, max.y].flatMap(y =>
@@ -315,15 +300,12 @@ function rig(T, model) {
       top = Math.max(top, p.y);
     }
     for (const p of body) include(point.copy(p));
-    // The near leaf ends edge-on to the camera. Beyond that it covers the winder.
     const swing = ease(swept * 2);
     doors.forEach(({ pivot, corners }, index) => {
       pivot.rotation.y = radians((index ? -100 : 100) * opened + (index ? -65 : 47) * swing);
       pivot.updateMatrixWorld();
       for (const p of corners) include(point.copy(p).applyMatrix4(pivot.matrixWorld));
     });
-    // The doors stay in [.145, .935]. Below the headline the reel can move
-    // a little farther left as the camera moves in.
     const door = left;
     for (const p of spool) include(point.copy(p));
     left = Math.min(door, left + .095 * swept * (right - left));
@@ -336,7 +318,6 @@ function rig(T, model) {
   return { length, width, height, floor, reel, radius, camera, compose, projected };
 }
 
-// Shared linear light profile for the strips and their reflections.
 function lightProfile(T) {
   const data = new Uint8Array(128 * 4);
   for (let i = 0; i < 128; i++) {
@@ -351,8 +332,6 @@ function lightProfile(T) {
 }
 
 function glaze(T, geometry, profile, warm, material) {
-  // Use the glass itself for the bounce from the chamber lights, including
-  // the raised hatch. A rectangle would also light the cutout for the box.
   const { position } = geometry.attributes;
   const { min, max } = geometry.boundingBox;
   const uv = new T.BufferAttribute(new Float32Array(position.count * 2), 2);
@@ -367,8 +346,6 @@ function glaze(T, geometry, profile, warm, material) {
   material.opacity = .24;
 }
 
-// Project the actual chamfered light gate onto the wall once. Only the rim
-// casts a halo, leaving the cell ID legible against the dark centre.
 function portalGlow(T, lamp, color, white) {
   const box = new T.Box3().setFromObject(lamp);
   const pad = (box.max.z - box.min.z) * .24;
@@ -468,7 +445,7 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
     const station = stations.find(s => s.point.station === group || s.point.station + '_2' === group);
     const panel = role === 'licht' || role === 'kammerlicht';
     mesh.castShadow = mesh.receiveShadow = !m.transparent && !panel;
-    m.shadowSide = T.DoubleSide; // The export omits the backs of fixed parts.
+    m.shadowSide = T.DoubleSide;
     if (['front', 'roof', 'rail'].includes(group)) {
       sliced.push(mesh);
       m.clippingPlanes = [cut];
@@ -492,7 +469,6 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
         m.emissiveIntensity = 2.7;
       }
     } else if (role === 'container_skin') {
-      // The Z1 lettering follows the pressed folds of the actual steel skin.
       m.color.set(token('sage')).multiplyScalar(group === 'roof' ? .64 : .86);
     } else if (role === 'copper') {
       m.color.copy(copperTone).multiply(copperTone);
@@ -536,7 +512,6 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
   cap.position.set(0, height, -width / 2);
   edge.add(cap);
 
-  // Feather the shadow catcher and warm spill to zero before the edge of the frame.
   const mask = document.createElement('canvas');
   mask.width = mask.height = 256;
   const pen = mask.getContext('2d');
@@ -562,12 +537,9 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
       shader.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.a *= texture2D(fadeMap, floorUV).a;\n#include <tonemapping_fragment>');
   };
   ground(length * 1.4, width * 2, length / 2, -width / 2, shadow).receiveShadow = true;
-  // Contact shade beneath the rails, including the side facing away from the key.
   const contact = new T.MeshBasicMaterial({ map: soft, color: 0x051510, transparent: true, opacity: .8, depthWrite: false });
   for (const z of [-.78, -.22]) ground(length * 1.28, width * 1.2, length / 2, z * width, contact);
   ground(width, width * 1.45, width * .22, -width / 2, contact);
-  // Light through the glass widens into a trapezoid. Penumbra and falloff
-  // increase with distance. Keep the floor transparent beyond the beam.
   const spill = new T.ShaderMaterial({
     transparent: true, depthWrite: false,
     uniforms: { aperture: { value: 0 }, warm: { value: new T.Color(0xffbd62) } },
@@ -701,7 +673,6 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
     sliced.forEach(o => { o.visible = swept < 1; });
     edge.visible = swept > 0 && swept < 1;
     edge.position.x = -cut.constant;
-    // Keep the exterior studio lighting until the cut reveals the workshop.
     scene.environmentIntensity = .16 - .09 * swept;
     sky.intensity = .46 - .16 * swept;
     key.intensity = 1.25 - .52 * swept;
@@ -756,7 +727,6 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
       pin.hidden = i > current;
       pin.classList.toggle('active', i === active);
       project.copy(center).project(camera);
-      // Transform-only motion keeps the labels out of the layout shift score.
       const left = (project.x + 1) * 50, top = (1 - project.y) * 50;
       pin.style.translate = left + 'cqw ' + (top * 5 / 8) + 'cqw';
       if (recording) stations[i].anchor = { left: +left.toFixed(4), top: +top.toFixed(4) };
@@ -779,7 +749,6 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
     frame = 0;
     if (disposed || document.hidden || !visible || recording) return;
     const dt = last ? Math.min((now - last) / 1000, .15) : 0;
-    // Ignore initial shader compilation and the first frame after a pause. One hiccup is no slow computer.
     if (effects && slow < 12 && dt && --warmup <= 0) slow = Math.max(0, slow + (dt > .04 ? 1 : -1));
     last = now;
     if (!paused && time < duration) {
@@ -787,7 +756,6 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
       if (time === duration) updateControl();
     }
     let changing = false;
-    // Keep the poster camera until the closed image has dissolved.
     if (!paused && time > .32) for (const axis of Object.keys(target)) {
       const diff = target[axis] - movement[axis];
       if (Math.abs(diff) < .0005) movement[axis] = target[axis];
@@ -866,7 +834,6 @@ function makeStage(T, RoomEnvironment, renderer, model, ui) {
     if (active === index) return;
     active = index;
     if (active >= 0) {
-      // Direct navigation takes precedence over the introduction.
       time = duration;
       paused = false;
       showStep(stations.length - 1, 1);

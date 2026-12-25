@@ -4,7 +4,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { stageInput } from './stage-controls.js';
 
-// Texts and numbers in the language of the page (assets/i18n.js). The checks in site/tests load this file without that script.
 const { t, number } = globalThis.siteI18n ?? {
   t: (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]),
   number: (value, options) => new Intl.NumberFormat([], options).format(value),
@@ -12,7 +11,6 @@ const { t, number } = globalThis.siteI18n ?? {
 const byId = id => document.getElementById(id);
 const degrees = value => number(value, { maximumFractionDigits: 1 }) + '°';
 
-// Keep the mixer's animated parent transforms independent of inspection offsets.
 function layer(mesh) {
   const name = mesh.name;
   if (name === 'cover' || name === 'output_bearing' || name.startsWith('tie_nut_output')) return 4;
@@ -48,7 +46,6 @@ export function mechanism({ scene, animations }) {
   return {
     duration: clip.duration,
     seek(fraction) {
-      // Reset also releases clampWhenFinished when scrubbing backwards from the last key.
       action.reset();
       mixer.setTime(fraction * clip.duration);
     },

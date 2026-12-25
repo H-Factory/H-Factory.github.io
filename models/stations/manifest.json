@@ -281,7 +281,7 @@
   },
   "stations": {
     "aktuator-pruefstand": {
-      "title": "Aktuatorprüfstand",
+      "title": "Prüfstand für Gelenke",
       "glb": "aktuator-pruefstand.glb",
       "size_mm": [
         1200.0,
@@ -295,7 +295,7 @@
       "sha256": "fb3a63cadc2eefb3590292be879033510f52bae4c55d3d42e3b877ca22621a77"
     },
     "cnc-drehen-fraesen": {
-      "title": "CNC Drehen/Fräsen",
+      "title": "Drehen und Fräsen (CNC)",
       "glb": "cnc-drehen-fraesen.glb",
       "size_mm": [
         1500.0,
@@ -323,7 +323,7 @@
       "sha256": "be721fc0ba517a6b91ddf0ddda6e37e6e0652ea51da2552007dbec0e937dfe71"
     },
     "flash-kalibrierplatz": {
-      "title": "Flash- und Kalibrierplatz",
+      "title": "Platz zum Programmieren und Einmessen",
       "glb": "flash-kalibrierplatz.glb",
       "size_mm": [
         1000.0,
@@ -379,7 +379,7 @@
       "sha256": "0d85d474f347688e95f2da9438563b44a75c896b6553d1178193ada411f3fe7c"
     },
     "smt-linie": {
-      "title": "SMT-Linie",
+      "title": "Bestückungslinie für Platinen",
       "glb": "smt-linie.glb",
       "size_mm": [
         4660.0,
@@ -393,7 +393,7 @@
       "sha256": "f56d82276427f9d545d31d771a3a179dadbb84576dcd250b58bbfd68a2a821e2"
     },
     "verschalten-loeten": {
-      "title": "Verschalten + Löten",
+      "title": "Verschalten und Löten",
       "glb": "verschalten-loeten.glb",
       "size_mm": [
         1400.0,

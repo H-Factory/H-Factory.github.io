@@ -184,7 +184,7 @@
   "note": "Die Zahlen gelten für den Rahmen aus PETG ohne Verkleidung und ohne Nutzlast, bei Windstille. Mit Verkleidung wiegt die Drohne rechnerisch 3,64 kg und schwebt 14,3 Minuten. Das Ziel von 15 Minuten verfehlt sie damit.",
   "metrics": [
    {
-    "label": "Abflugmasse (PETG)",
+    "label": "Abflugmasse mit Rahmen aus PETG-Kunststoff",
     "display": "3.372,3 g",
     "value": 3372.3
    },
@@ -214,7 +214,7 @@
     "value": "6S1P P60C"
    },
    {
-    "label": "Schwebezeit (PETG)",
+    "label": "Schwebezeit mit Rahmen aus PETG-Kunststoff",
     "display": "15,82 min",
     "value": 15.82
    },
@@ -500,8 +500,8 @@
    },
    {
     "label": "Akku",
-    "display": "12S-Schutzpack mit BMS",
-    "value": "12S-Schutzpack mit BMS"
+    "display": "Akku aus zwölf Zellen in Reihe mit Schutzelektronik",
+    "value": "Akku aus zwölf Zellen in Reihe mit Schutzelektronik"
    },
    {
     "label": "Laufzeit",
@@ -578,7 +578,7 @@
     "version": "1.1.1",
     "date": "2026-12-20",
     "tag": "P03-v1.1.1",
-    "sentence": "Rechnung zum Transport nachgeführt, Modell unverändert.",
+    "sentence": "Kleine Änderungen an den Unterlagen, Modell unverändert.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -637,7 +637,7 @@
     "tag": "P03-v0.5.0",
     "sentence": "Antrieb mit derselben Wicklung gerechnet wie beim Roboterarm.",
     "picture": {
-     "src": "versions/P03-v0.5.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "src": "versions/P03-v0.5.0/p03_views.png",
      "label": "Technische Ansichten"
     },
     "newest": false,
@@ -718,7 +718,7 @@
     "tag": "P03-v0.2.0",
     "sentence": "Bewegungsmodell für die Simulation ergänzt.",
     "picture": {
-     "src": "versions/P03-v0.2.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "src": "versions/P03-v0.2.0/p03_views.png",
      "label": "Technische Ansichten"
     },
     "newest": false,
@@ -867,7 +867,7 @@
     "version": "1.1.1",
     "date": "2026-12-20",
     "tag": "P04-v1.1.1",
-    "sentence": "Prüfung der Rechnung angepasst, Auslegung unverändert.",
+    "sentence": "Kleine Änderungen an den Unterlagen, Modell unverändert.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -943,7 +943,7 @@
     "version": "0.7.1",
     "date": "2026-12-19",
     "tag": "P04-v0.7.1",
-    "sentence": "Berichte nachgeführt.",
+    "sentence": "Kleine Änderungen an den Unterlagen, Modell unverändert.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -981,7 +981,7 @@
     "version": "0.6.1",
     "date": "2026-12-18",
     "tag": "P04-v0.6.1",
-    "sentence": "Auslegung liest gemeinsame Daten, Zahlen unverändert.",
+    "sentence": "Kleine Änderungen an den Unterlagen, Modell unverändert.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -1007,7 +1007,7 @@
     "version": "0.5.0",
     "date": "2026-12-16",
     "tag": "P04-v0.5.0",
-    "sentence": "Kosten je Stück geschätzt.",
+    "sentence": "Erste Kostenschätzung, inzwischen überholt.",
     "picture": null,
     "newest": false,
     "corrected": null,

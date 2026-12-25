@@ -23,7 +23,7 @@
     },
     {
       "name": "cnc-drehen-fraesen",
-      "title": "CNC Drehen/Fräsen",
+      "title": "Drehen und Fräsen (CNC)",
       "pos_mm": [
         4630.0,
         443.0,
@@ -41,7 +41,7 @@
     },
     {
       "name": "verschalten-loeten",
-      "title": "Verschalten + Löten",
+      "title": "Verschalten und Löten",
       "pos_mm": [
         2380.0,
         2045.0,

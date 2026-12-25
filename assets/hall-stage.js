@@ -1,5 +1,3 @@
-// Interactive fitting hall of the Meta-Fabrik page (site/PRD.md, section 18).
-// The animation, the chapters and the process clock all come from metafabrik/cad via data on the page.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -8,12 +6,10 @@ import { stageInput } from './stage-controls.js';
 
 const byId = id => document.getElementById(id);
 
-// Texts in the language of the page (assets/i18n.js). The checks in site/tests load this file without that script.
 const { t } = globalThis.siteI18n ?? {
   t: (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]),
 };
 
-// Process seconds of a film second: linear between the key frames of the model.
 export function processSeconds(keys, time) {
   const last = keys[keys.length - 1];
   if (time >= last[0]) return last[1];
@@ -31,7 +27,6 @@ export function clock(seconds) {
   return Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0');
 }
 
-// 'shelf' before the module is picked up, 'now' while it is set, 'done' once it is in the container.
 export function moduleState(steps, module, time) {
   const step = steps.find(s => s.module === module);
   return time < step.start ? 'shelf' : time < step.end ? 'now' : 'done';
@@ -75,7 +70,6 @@ async function start() {
   stageInput(controls, canvas);
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The film tells the story from the empty container on; without motion the picture of the poster stays.
   let time = calm ? data.poster_s : 0, playing = false, frame = 0, previous = 0, current = -1;
 
   function draw() {
@@ -136,11 +130,9 @@ async function start() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    // The bay in work stays in the middle; narrow screens step back until the container fits.
     const [x, z] = data.focus_m;
-    controls.target.set(x, 1, 1.5 - z); // a little towards the lane: the caption covers the lower edge
+    controls.target.set(x, 1, 1.5 - z);
     const distance = 23 * Math.max(1, 1.35 / camera.aspect);
-    // Steep enough to look over the front crane rail into the open container.
     camera.position.copy(controls.target).add(new THREE.Vector3(-.3, 1, .56).setLength(distance));
     controls.update();
     draw();
@@ -167,7 +159,6 @@ async function start() {
   canvas.dataset.model = 'hall';
   canvas.dataset.modules = module.filter(Boolean).length;
 
-  // Starts by itself once, only while it is in view and only if the visitor allows motion.
   if (!calm) {
     let begun = false;
     new IntersectionObserver(([entry]) => {

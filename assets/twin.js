@@ -4,7 +4,6 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { stageInput } from './stage-controls.js';
 
-// Texts and numbers in the language of the page (assets/i18n.js). The checks in site/tests load this file without that script.
 const { t, number } = globalThis.siteI18n ?? {
   t: (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]),
   number: (value, options) => new Intl.NumberFormat([], options).format(value),
@@ -16,7 +15,6 @@ const clock = minutes => new Date(Math.floor(minutes * 60) * 1000).toISOString()
 const lot = part => t('Los {n}', {n: part.replace('lot-', '')});
 const position = ([x, y, z]) => new THREE.Vector3(x, z, -y).multiplyScalar(.001);
 
-// Reconstruct a snapshot from the same clock for playback and arbitrary seeks.
 export function snapshot(trace, time) {
   const stations = Object.fromEntries(Object.keys(trace.slots).map(id =>
     [id, {active: new Map(), jobs: new Map(), waiting: [], minutes: 0}]));
@@ -38,10 +36,8 @@ export function snapshot(trace, time) {
     } else if (e.event === 'start') {
       s.active.set(e.slot, e.part);
       s.minutes += time - e.time_min;
-      // Traces with job progress: minutes done so far, over the edges of the window and repairs.
       if (e.total_min) s.jobs.set(e.slot, {part: e.part, total: e.total_min, done: e.done_min + time - e.time_min});
     } else {
-      // The final frame still shows work interrupted by the recording boundary.
       if (!e.cut) s.active.delete(e.slot);
       s.minutes -= time - e.time_min;
       if (s.jobs.has(e.slot)) s.jobs.get(e.slot).done -= time - e.time_min;
@@ -61,9 +57,6 @@ export function snapshot(trace, time) {
   return {stations, finished, delivered, utilization: capacity ? minutes / capacity : 0, bottleneck};
 }
 
-// Reuse the hollow CAD Eurobox as a scaled symbol on the floor markings.
-// DES transfers are instantaneous. Stagger symbols on shared paths during
-// the receiving operation, without shifting any machine event or completion.
 function transfers(model, layout, trace) {
   const {box_scale: scale, approach_min: duration} = layout.playback;
   const geometry = model.getObjectByName(layout.box).geometry.clone().center();
@@ -91,14 +84,11 @@ function transfers(model, layout, trace) {
     box.scale.setScalar(scale);
     box.add(new THREE.LineSegments(edges, rim));
     model.add(box);
-    // Bound a step by its midpoint plus the maximum distance travelled
-    // either way. This includes bends between sample points.
     const padding = half.clone().addScalar(path.getLength() / (2 * steps));
     const bounds = Array.from({length: steps}, (_, i) =>
       new THREE.Box3().setFromPoints([path.getPoint((i + .5) / steps)]).expandByVector(padding));
     routes[key] = {path, box, bounds, moves: []};
   }
-  // Reserve each stretch of the aisle for a single symbol at a time.
   function intersects(route, start, end, other) {
     if (other.start >= end || start >= other.end) return false;
     const step = (end - start) / steps;
@@ -109,8 +99,6 @@ function transfers(model, layout, trace) {
       return other.bounds.slice(first, last).some(b => b.intersectsBox(bounds));
     });
   }
-  // Retry only the overlapping set of requests. A very short final
-  // operation may need several inputs before the recording cuts off.
   function reserve(group, factor) {
     const scheduled = [];
     for (const {route, part, first, last} of group) {
@@ -162,8 +150,6 @@ function transfers(model, layout, trace) {
   };
 }
 
-// Places of the print rack as seen from the aisle: upper deck first, then from left to right.
-// The printed part grows from its plate with the progress of the job.
 function rackPlaces(model, station) {
   const places = [];
   model.traverse(mesh => {
@@ -175,14 +161,12 @@ function rackPlaces(model, station) {
   return places.sort((a, b) => Math.abs(a.floor - b.floor) > .1 ? b.floor - a.floor : a.x - b.x);
 }
 
-// What a printer does at this moment. Between two jobs the only remaining step is the unloading.
 export function placeState(station, slot) {
   if (station.active.has(slot)) return t('druckt');
   const wait = station.waiting.find(e => e.slot === slot);
   return wait?.reason === 'repair' ? t('Reparatur') : wait ? t('Puffer voll') : t('Entnahme');
 }
 
-// Title, state, share and text of each print place, in the order of the cards. `busy` says without words whether it prints.
 export function rackCards(station, places) {
   return places.map(({slot}) => {
     const job = station.jobs.get(slot), state = placeState(station, slot), busy = station.active.has(slot);
@@ -239,8 +223,6 @@ export function prepare(model, layout, trace) {
 }
 
 export function frameCamera(camera, target, model, width, height) {
-  // Look along the aisle on narrow displays. Fit the projected corners of
-  // the cutaway, including the end wall, without changing its proportions.
   const bounds = new THREE.Box3();
   model.traverseVisible(mesh => {
     if (mesh.isMesh && !mesh.name.startsWith('transfer__')) bounds.expandByObject(mesh);
@@ -295,7 +277,7 @@ async function start() {
   const end = trace.duration_min;
   let time = 0, selected = null, playing = false, previous;
   const source = {einkauf: t('Motoren aus Zukauf'), z1: t('Motoren aus Z1')}[trace.motor_source];
-  byId('run').textContent = [t('Eine Schicht'), ...(source ? [source] : [])].join(' · ');
+  byId('run').textContent = [t('Aufzeichnung einer simulierten Schicht'), ...(source ? [source] : [])].join(' · ');
   for (const rate of layout.playback.speeds) speed.add(new Option(rate + '×', String(rate)));
   speed.value = String(layout.playback.initial_speed);
   timeline.max = end;

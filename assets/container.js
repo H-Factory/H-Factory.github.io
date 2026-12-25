@@ -34,7 +34,6 @@ function selectCell(node) {
   detail.hidden = !node;
   if (!node) return;
 
-  // Reuse the translated table, including routes to external suppliers and customers.
   const row = [...table.tBodies[0].rows].find(row => row.dataset.key === key);
   detail.querySelector('h3').textContent = row.cells[0].textContent;
   const list = detail.querySelector('dl');

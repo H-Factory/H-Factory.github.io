@@ -1,14 +1,4 @@
-// Build mode: full-screen 3D assembly guide, one part or part group per step (site/PRD.md, section 15).
-// One module for every guide. The page brings the launch card, the dialog and the data (pages.build_mode);
-// the 3D stage is loaded when the mode is opened. Progress stays in this browser, one key per guide.
-// Check items of the text guide (input[data-key][data-step]) stay where they are: the build mode mirrors
-// them at the end of a chapter, and a chapter ticked there counts as built here.
-// A reset on either side sends `guide-reset`, both sides clear their part.
-// Labels, numbers and dates follow the language of the page (site/i18n/PRD.md, section 4). Progress and ticks are stored
-// under the same keys in both languages, so they survive the switch.
 const { t, number, date } = window.siteI18n;
-/** The programs of the winder and the configuration of its controller have German comments. Their label is the file name,
-    which no dictionary holds: on pages in another language the link says so. */
 const named = (label, href) => (window.siteI18n.lang === 'en' && /\.(ya?ml|gcode)$/.test(href) && !label.includes('(') ? t('{name} (Kommentare deutsch)', { name: label }) : label);
 const card = document.getElementById('build-mode');
 if (card) buildMode(card);
@@ -27,8 +17,7 @@ function buildMode(root) {
   };
   const seconds = (value) => number(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-  // ------------------------------------------------------------ progress
-  let memory = null;                       // only while the browser refuses localStorage: progress of this page view
+  let memory = null;
   function load() {
     if (memory) return memory;
     try { return JSON.parse(localStorage.getItem(data.speicher)) || {}; } catch { return {}; }
@@ -38,7 +27,6 @@ function buildMode(root) {
   }
   const ticks = (chapter) => [...document.querySelectorAll('input[data-key][data-step]')].filter((box) => box.dataset.step === chapter);
 
-  /** Stored progress plus the chapters that are completely ticked in the text guide. */
   function progress() {
     const state = load(), done = {};
     for (const s of steps) if (state.erledigt?.[s.id]) done[s.id] = state.erledigt[s.id];
@@ -50,7 +38,7 @@ function buildMode(root) {
     const open = steps.findIndex((s) => !done[s.id]);
     let at = steps.findIndex((s) => s.id === state.schritt);
     if (at < 0 && open < 0) at = steps.length - 1;
-    else if (at < 0 || (done[steps[at].id] === true && open >= 0)) at = open; // after the chapters ticked in the text guide
+    else if (at < 0 || (done[steps[at].id] === true && open >= 0)) at = open;
     const count = Object.keys(done).length;
     return { at, open, done, count, last: date(state.zuletzt), started: at > 0 || count > 0, complete: open < 0 };
   }
@@ -78,7 +66,6 @@ function buildMode(root) {
     return p;
   }
 
-  // ------------------------------------------------------------ stage
   let stage = null, loading = null, index = 0, dragging = false, byTab = false;
   const pictures = new Map();
   const say = (text) => { part('message').textContent = text; part('message').hidden = !text; };
@@ -123,7 +110,6 @@ function buildMode(root) {
     for (const canvas of shown) canvas.getContext('2d').drawImage(pictures.get(canvas.dataset.nodes), 0, 0);
   }
 
-  // ------------------------------------------------------------ one step
   function partRow(row) {
     const picture = row.bild.length
       ? make('canvas', { className: 'bm-thumb', width: 160, height: 160 })
@@ -140,7 +126,7 @@ function buildMode(root) {
     part('checks-section').hidden = !boxes.length;
     list.replaceChildren(...boxes.map((box) => {
       const copy = make('input', { type: 'checkbox', checked: box.checked });
-      copy.addEventListener('change', () => {            // the text guide stores the tick
+      copy.addEventListener('change', () => {
         box.checked = copy.checked;
         box.dispatchEvent(new Event('change', { bubbles: true }));
         showProgress();
@@ -183,7 +169,7 @@ function buildMode(root) {
     part('scroll').scrollTop = 0;
     askReset(false);
     showProgress();
-    const focus = document.activeElement;                // a button that is gone now must not take the keys with it
+    const focus = document.activeElement;
     if (dialog.open && (!dialog.contains(focus) || focus.disabled || !focus.getClientRects().length)) part('next').focus({ preventScroll: true });
     if (stage && dialog.open) { stage.show(index); drawPictures(); }
   }
@@ -194,26 +180,25 @@ function buildMode(root) {
     show(to);
   }
   function next() {
-    if (!dialog.open) return;                            // Enter right after Esc: the button has kept the focus for a moment
+    if (!dialog.open) return;
     if (index < steps.length - 1) { go(index + 1, true); return; }
     store({ schritt: steps[index].id, erledigt: { [steps[index].id]: new Date().toISOString() } });
     const { open: left } = progress();
-    if (left >= 0) store({ schritt: steps[left].id });    // steps were skipped: go on there
+    if (left >= 0) store({ schritt: steps[left].id });
     close();
   }
   const back = () => go(index - 1, false);
 
-  // ------------------------------------------------------------ open and close
-  let awake = null, away = false;                        // away: a link leads to the text guide, the page stays there
-  const wake = () => navigator.wakeLock?.request('screen').then((lock) => {      // one lock at most, also when requests overlap
+  let awake = null, away = false;
+  const wake = () => navigator.wakeLock?.request('screen').then((lock) => {
     if (dialog.open && (!awake || awake.released)) awake = lock;
     else lock.release();
   }).catch(() => {});
-  let tapped = null;                                    // the click that opened the mode
+  let tapped = null;
   function open(event) {
     if (dialog.open) return;
     tapped = event;
-    away = byTab = dragging = false;                     // Esc may have come while the timeline was held
+    away = byTab = dragging = false;
     performance.mark('build-mode-open');
     dialog.showModal();
     document.documentElement.classList.add('bm-open');
@@ -227,13 +212,12 @@ function buildMode(root) {
   }
   function close() { if (dialog.open) dialog.close(); }
   function leave() { away = true; close(); }
-  /** Back on the page: at the start button, after a link at its target (leaving the full screen moves the page). */
   function arrive() {
     if (!away) part('start', root).focus();
     else document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }
   dialog.addEventListener('close', () => {
-    if (dialog.open) return;                             // the event comes one task later, the mode may be open again
+    if (dialog.open) return;
     stage?.close();
     awake?.release().catch(() => {});
     awake = null;
@@ -242,16 +226,13 @@ function buildMode(root) {
     showProgress();
     arrive();
   });
-  document.addEventListener('visibilitychange', () => { if (dialog.open && !document.hidden) wake(); });      // the lock ends with the tab
-  // Without the Fullscreen API (iPhone) the dialog still covers the whole window.
-  // The browser switches with a delay, the mode may be closed or opened again in between: `wanted` is what counts.
-  // Esc ends the full screen in the browser itself and closes the mode. A link in a new tab ends it too, the mode then waits.
+  document.addEventListener('visibilitychange', () => { if (dialog.open && !document.hidden) wake(); });
   let wanted = false, leaving = false, wasFull = false, newTab = false;
   function fullscreen(on) {
     wanted = on;
     if (document.fullscreenElement !== frame) {
       if (on) frame.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
-    } else if (!leaving) {                               // opened again at once: the dialog now covers the old full screen, so it ends too
+    } else if (!leaving) {
       leaving = true;
       document.exitFullscreen().catch(() => { leaving = false; });
     }
@@ -261,22 +242,21 @@ function buildMode(root) {
     part('full').setAttribute('aria-pressed', full);
     part('full').setAttribute('aria-label', full ? t('Vollbild verlassen') : t('Vollbild'));
     leaving = false;
-    if (full && !wanted) fullscreen(false);              // closed before the full screen was there
+    if (full && !wanted) fullscreen(false);
     else if (wasFull && !full) {
-      if (ours && wanted) fullscreen(true);              // opened again before the old full screen was gone
+      if (ours && wanted) fullscreen(true);
       else if (!ours && !newTab && !document.hidden) close();
-      if (!dialog.open) arrive();                        // the browser drops the focus with the full screen
+      if (!dialog.open) arrive();
     }
     wasFull = full;
     newTab = false;
   });
 
-  // ------------------------------------------------------------ controls
   part('start', root).addEventListener('click', open);
-  for (const type of ['pointerenter', 'focus']) {        // fetch the 3D code early, the click then opens at once
+  for (const type of ['pointerenter', 'focus']) {
     part('start', root).addEventListener(type, () => import('./build-mode-stage.js').catch(() => {}), { once: true });
   }
-  dialog.addEventListener('click', (event) => {          // on a small phone the second tap of a double tap on the start button lands on a button here
+  dialog.addEventListener('click', (event) => {
     const twice = event.detail && event.timeStamp - tapped.timeStamp < 500 && Math.hypot(event.screenX - tapped.screenX, event.screenY - tapped.screenY) < 40;
     if (twice) { event.preventDefault(); event.stopPropagation(); }
   }, true);
@@ -307,29 +287,28 @@ function buildMode(root) {
   part('chapter-link').addEventListener('click', leave);
   part('text').addEventListener('click', (event) => {
     const link = event.target.closest('a');
-    if (link?.matches('[href^="#"]')) leave();            // to the text guide
-    else if (link) newTab = !(event.ctrlKey || event.metaKey || event.shiftKey);      // a tab in the background leaves the full screen as it is
+    if (link?.matches('[href^="#"]')) leave();
+    else if (link) newTab = !(event.ctrlKey || event.metaKey || event.shiftKey);
   });
 
-  // Keys. An element reached with Tab keeps its own keys; after a click, arrows and Space belong to the film.
   document.addEventListener('keydown', (event) => { if (event.key === 'Tab') byTab = true; }, true);
   dialog.addEventListener('pointerdown', () => { byTab = newTab = false; }, true);
   const busy = (event) => byTab && event.target !== slider && event.target.matches('button, a, input, select, summary');
   let swallow = false;
-  document.addEventListener('keydown', (event) => {      // on the document: the keys work without a focused element too
+  document.addEventListener('keydown', (event) => {
     newTab = false;
-    if (event.key === 'Enter' && event.repeat && (dialog.open || event.target === part('start', root))) { event.preventDefault(); return; }      // held down it would press one button after the other
+    if (event.key === 'Enter' && event.repeat && (dialog.open || event.target === part('start', root))) { event.preventDefault(); return; }
     if (!dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
     const { key } = event;
     if (key === 'Escape') { event.preventDefault(); close(); return; }
     if (key === ' ') {
       if (busy(event)) return;
       event.preventDefault();
-      swallow = true;                                    // the button under the focus must not click on keyup
+      swallow = true;
       if (!event.repeat) toggle();
       return;
     }
-    if (key.startsWith('Arrow') && event.target === slider && byTab) {     // a quarter second instead of a thousandth of the film
+    if (key.startsWith('Arrow') && event.target === slider && byTab) {
       event.preventDefault();
       stage?.seek(stage.status.time + (key === 'ArrowRight' || key === 'ArrowUp' ? .25 : -.25));
     } else if (key.startsWith('Arrow') && event.shiftKey) {
@@ -340,19 +319,16 @@ function buildMode(root) {
       event.preventDefault();
       if (event.repeat) return;
       if (key === 'ArrowLeft') back();
-      else if (index < steps.length - 1) next();         // the last step is finished with the button only
+      else if (index < steps.length - 1) next();
     }
   });
   document.addEventListener('keyup', (event) => { if (event.key === ' ' && swallow) { event.preventDefault(); swallow = false; } });
 
-  // ------------------------------------------------------------ reset
   function askReset(open) { part('reset').hidden = open; part('reset-ask').hidden = !open; }
   part('reset').addEventListener('click', () => { askReset(true); part('reset-no').focus(); });
   part('reset-no').addEventListener('click', () => { askReset(false); part('reset').focus(); });
   part('reset-yes').addEventListener('click', () => document.dispatchEvent(new CustomEvent('guide-reset')));
   for (const name of document.querySelectorAll('main a[download] span')) name.textContent = named(name.textContent, name.closest('a').href);
-  // The question of the text guide stands in GUIDE_SCRIPT (site/pages.py), in German only. Asked here first, it comes in the
-  // language of the page. German pages keep their own question.
   if (window.siteI18n.lang === 'en') document.addEventListener('click', (event) => {
     if (!event.target.closest?.('[data-guide-reset]')) return;
     event.stopPropagation();
@@ -360,19 +336,18 @@ function buildMode(root) {
   }, true);
   document.addEventListener('guide-reset', () => {
     memory = null;
-    try { localStorage.removeItem(data.speicher); } catch { /* nothing stored */ }
+    try { localStorage.removeItem(data.speicher); } catch { }
     if (dialog.open) show(0); else showProgress();
   });
   document.addEventListener('change', (event) => { if (event.target.matches?.('input[data-key]')) showProgress(); });
-  window.addEventListener('storage', (event) => {        // another tab; the text guide has refreshed its ticks before
-    if (event.key === null || (event.key === data.speicher && event.newValue === null)) memory = null;      // reset there
+  window.addEventListener('storage', (event) => {
+    if (event.key === null || (event.key === data.speicher && event.newValue === null)) memory = null;
     showProgress();
     if (dialog.open) checks(steps[index]);
   });
 
   part('start', root).hidden = false;
   showProgress();
-  /** Read access for browser tests and the console. */
   root.buildMode = {
     get step() { return index + 1; },
     get steps() { return steps.length; },

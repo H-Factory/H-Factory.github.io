@@ -1,4 +1,3 @@
-// Rundgang: yard overview, container interiors on demand, product flow and robots.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -7,7 +6,6 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { stageInput } from './stage-controls.js';
 import { polyline, pointAt, partsInTransit, capacityOf, shiftClock } from './tour/flow.js';
 
-// Texts and numbers in the language of the page (assets/i18n.js). The checks in site/tests load this file without that script.
 const { t, number } = globalThis.siteI18n ?? {
   t: (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]),
   number: (value, options) => new Intl.NumberFormat([], options).format(value),
@@ -21,8 +19,6 @@ const element = (tag, props = {}, ...children) => {
   return node;
 };
 
-// Fewer draw calls for the robot models: merge mesh siblings with the same
-// parent and surface finish. Preserve base colours per vertex. Animated nodes, skinned meshes and meshes with children stay.
 export function mergeStatic(root, animations) {
   const animated = new Set(animations.flatMap(clip => clip.tracks.map(track =>
     THREE.PropertyBinding.parseTrackName(track.name).nodeName)));
@@ -48,7 +44,7 @@ export function mergeStatic(root, animations) {
       part.setAttribute('color', new THREE.BufferAttribute(colors, 3));
       return part;
     }), false);
-    if (!geometry) continue;  // differing attribute sets: keep the meshes as they are
+    if (!geometry) continue;
     const parent = meshes[0].parent;
     const material = meshes[0].material.clone();
     material.color.set(0xffffff);
@@ -65,8 +61,6 @@ export function mergeStatic(root, animations) {
   return merged;
 }
 
-// Information panel. Works without WebGL, so keyboard and screen reader users
-// always get the container data even if the 3D stage fails.
 function describe(data, id) {
   const cell = data.containers[id];
   const capacity = cell.capacity.length
@@ -131,12 +125,10 @@ function start() {
   byId('tour-flow-rows').replaceChildren(...flowTable(data.flow));
   let state = '', running = !reduced.matches;
 
-  // ----------------------------------------------------------------- panel and keyboard
   const buttons = new Map([...list.querySelectorAll('button[data-cell]')].map(b => [b.dataset.cell, b]));
   function showInfo(id) {
     panel.replaceChildren(...(id === 'HOF' ? describeYard(data) : describe(data, id)));
     const nav = element('div', {className: 'tour-nav'});
-    // The yard follows the last container in the row.
     const index = id === 'HOF' ? order.length : order.indexOf(id);
     const back = element('button', {type: 'button', id: 'tour-back'}, t('Übersicht (Esc)'));
     back.addEventListener('click', () => leave());
@@ -171,7 +163,6 @@ function start() {
     }
   });
 
-  // ----------------------------------------------------------------- 3D stage
   let renderer, yard;
   try {
     renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
@@ -222,7 +213,6 @@ function start() {
   home.min.y = 0;
   home.max.y = 3;
 
-  // Distance at which all eight box corners fit both field-of-view angles.
   function view(box, direction) {
     const dir = direction.clone().normalize();
     const center = box.getCenter(new THREE.Vector3());
@@ -238,7 +228,6 @@ function start() {
     }
     return {target: center, position: center.clone().addScaledVector(dir, distance)};
   }
-  // Landscape: from the south over the doors. Portrait: along the yard from the east.
   const overview = () => view(home, camera.aspect >= 1 ? new THREE.Vector3(0.05, 0.8, 1) : new THREE.Vector3(1, 1.05, 0.42));
 
   function fly(goal) {
@@ -289,7 +278,6 @@ function start() {
     return interiors.get(id);
   }
 
-  // Look north across the row. The Z4 exit route also frames an empty yard.
   function yardView() {
     const route = data.flow.legs.at(-1).points;
     const center = new THREE.Vector3(...data.hof);
@@ -307,7 +295,6 @@ function start() {
     }
     const halfWidth = Math.max(row.max.x - center.x, center.x - row.min.x);
     const depth = row.max.z - row.min.z;
-    // Keep room above for tags and below for the clock, even on a wide stage.
     const distance = Math.max(halfWidth / (.94 * tan * camera.aspect) + row.max.y * dir.y,
       depth * Math.max(.5, dir.y * 1.3), row.max.y / tan);
     center.z = row.max.z;
@@ -315,7 +302,6 @@ function start() {
     return {target: center, position: center.clone().addScaledVector(dir, distance)};
   }
 
-  // On a phone the list and the details stand below the model: opening a container brings the model back.
   function showStage() {
     const {top} = stage.getBoundingClientRect();
     if (top < 0 || top > innerHeight / 2) stage.scrollIntoView({block: 'start'});
@@ -350,7 +336,6 @@ function start() {
       setOpen(id, true);
       const group = containers.get(id);
       const box = new THREE.Box3().setFromObject(group);
-      // Steep view from the south-east: the open container is not hidden by its neighbours.
       fly(view(box, new THREE.Vector3(0.35, 1.9, 0.6)));
       byId('tour-info-title')?.focus({preventScroll: true});
       if (data.containers[id].glb) {
@@ -416,7 +401,6 @@ function start() {
     redraw();
   }
 
-  // ----------------------------------------------------------------- product flow
   const legs = data.flow.legs.map(leg => {
     const line = polyline(leg.points);
     const geometry = new THREE.BoxGeometry(...data.flow.part_m.map((v, i) => i === 1 ? data.flow.part_m[2] : i === 2 ? data.flow.part_m[1] : v));
@@ -429,7 +413,6 @@ function start() {
     scene.add(mesh, path);
     return {leg, line, mesh};
   });
-  // The CAD arrows follow the eastbound lane. Mark the final turn off it into the yard.
   const delivery = legs.at(-1).leg;
   const [turn, end] = delivery.points.slice(-2).map(p => new THREE.Vector3(...p));
   const arrow = new THREE.Shape();
@@ -451,7 +434,6 @@ function start() {
   scene.add(arrival);
   const dummy = new THREE.Object3D();
   function updateFlow() {
-    // Real Eurobox size up close; enlarged as a symbol in the overview so the parts stay visible.
     const symbol = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) / 30, 1, 3);
     for (const {leg, line, mesh} of legs) {
       const parts = partsInTransit(leg, simTime, data.flow);
@@ -483,8 +465,6 @@ function start() {
     setRunning(!reduced.matches);
   });
 
-  // ----------------------------------------------------------------- robots
-  // Phones fetch the robot models only when the visitor goes to the yard.
   const robots = [], fences = [];
   let robotRequest = null;
   const requestRobots = () => robotRequest ??= loadRobots();
@@ -525,13 +505,11 @@ function start() {
   yardTag.addEventListener('click', () => enter('HOF'));
   labels.append(yardTag);
 
-  // ----------------------------------------------------------------- render loop
   const projected = new THREE.Vector3();
   function screen(point) {
     projected.copy(point).project(camera);
     return [(projected.x + 1) / 2 * canvas.clientWidth, (1 - projected.y) / 2 * canvas.clientHeight, projected.z];
   }
-  // Tags that would cover an earlier tag stay hidden (rows seen end-on on phones).
   function place(anchor, tag, occupied = null) {
     const [x, y, z] = screen(anchor);
     let visible = z < 1 && x > 0 && y > 0 && x < canvas.clientWidth && y < canvas.clientHeight;
@@ -558,7 +536,6 @@ function start() {
       }
       controls.update();
     }
-    // Cut away the perimeter fence when looking in from outside the site.
     for (const fence of fences) fence.visible = state !== 'HOF';
     arrival.visible = state === 'HOF';
     const near = camera.position.distanceTo(hofCenter) < robotRange;
@@ -573,7 +550,6 @@ function start() {
     for (const [id, tag] of tags) {
       const {anchor, roof} = containers.get(id).userData;
       place(anchor, tag, occupied);
-      // Screen position of the roof centre: a reliable click target for tests and tools.
       const [x, y] = screen(roof);
       tag.dataset.x = x.toFixed(1);
       tag.dataset.y = y.toFixed(1);
@@ -623,7 +599,6 @@ function start() {
   controls.addEventListener("start", () => { userMoved = true; flight = null; controls.enabled = true; });
   new ResizeObserver(resize).observe(canvas);
 
-  // Click (not drag) on a container enters it.
   let press = null;
   canvas.addEventListener('pointerdown', event => { press = [event.clientX, event.clientY]; });
   canvas.addEventListener('pointerup', event => {
@@ -640,7 +615,6 @@ function start() {
     if (id && id !== state) enter(id);
   });
 
-  // ----------------------------------------------------------------- loading
   async function load() {
     status.textContent = t('Standort wird geladen …');
     try {

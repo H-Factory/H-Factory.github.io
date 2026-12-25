@@ -1,7 +1,4 @@
-/* Baumodus (site/PRD.md, Abschnitt 15): Startkarte und Vollbild-Bauanleitung, für jede Anleitung gleich.
-   Farben nur über Token aus showcase.css; im Vollbild gilt die helle Studiofläche der Palette Salbei. */
 
-/* Startkarte auf der Anleitungsseite */
 .bm-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-6); align-items: center; margin-bottom: var(--sp-6); padding: var(--sp-5); border: var(--border-strong); border-left: 6px solid var(--c-sage); border-radius: var(--radius); background: var(--c-surface); }
 .bm-card h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); }
 .bm-card p { margin: 0; max-width: var(--measure); color: var(--c-ink-2); }
@@ -14,17 +11,15 @@
 .bm-bar > span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--c-sage); transition: width .3s var(--ease); }
 .bm-open { overflow: hidden; }
 
-/* Vollbild */
 .bm { --c-paper: var(--c-studio-paper); --c-surface: var(--c-studio-card); --c-surface-2: var(--c-studio-tint); --c-ink: var(--c-studio-ink); --c-ink-2: var(--c-studio-ink-2); --c-line: var(--c-studio-line); --c-line-strong: var(--c-studio-line-strong); --c-link: var(--c-sage-ink); --c-focus: var(--c-sage-ink); --c-shade: var(--c-studio-shade); color-scheme: light; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--c-paper); color: var(--c-ink); }
 .bm ::selection { background: var(--c-sage); color: var(--c-ink); }
 .bm :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 .bm :where(button, select) { font: inherit; color: inherit; cursor: pointer; }
-.bm :is(button, input):disabled { cursor: default; opacity: .45; }      /* also inside a disabled fieldset */
+.bm :is(button, input):disabled { cursor: default; opacity: .45; }
 .bm-frame { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 3fr); width: 100%; height: 100%; overflow: hidden; background: var(--c-paper); }
 
-/* links: Bühne mit Zeitleiste */
 .bm-stage { container-type: inline-size; position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 45%, var(--c-studio-glow), var(--c-studio-stage) 75%); }
-.bm-top, .bm-player { position: relative; pointer-events: none; }        /* drag through to the stage */
+.bm-top, .bm-player { position: relative; pointer-events: none; }
 .bm-top > *, .bm-player > * { pointer-events: auto; }
 .bm-top .bm-place { pointer-events: none; }
 .bm-top { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); }
@@ -56,7 +51,6 @@
 .bm-speed button[aria-pressed=true] { background: var(--c-umbra); color: var(--c-pearl); }
 .bm-home { display: inline-flex; align-items: center; gap: var(--sp-2); width: auto; padding: 0 var(--sp-3); font-size: var(--fs-sm); font-weight: 600; }
 
-/* rechts: Text, Teile, Werkzeug, Blättern */
 .bm-panel { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); min-width: 0; min-height: 0; border-left: var(--border); background: var(--c-surface); }
 .bm-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); align-items: center; padding: var(--sp-3) var(--sp-4); border-bottom: var(--border); }
 .bm-counter { margin: 0; font: 700 1.5rem/1 var(--font-mono); letter-spacing: -.03em; white-space: nowrap; }
@@ -100,7 +94,7 @@
 .bm-text ul { list-style: disc; padding-left: 1.3em; }
 .bm-text li + li { margin-top: var(--sp-2); }
 .bm-text table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
-.bm-table { max-width: 100%; overflow-x: auto; }      /* a wide table scrolls in its frame (large text), pages._point_html */
+.bm-table { max-width: 100%; overflow-x: auto; }
 .bm-text th, .bm-text td { padding: var(--sp-1) var(--sp-2); border: var(--border); text-align: left; vertical-align: top; }
 .bm-text pre { overflow-x: auto; padding: var(--sp-2); background: var(--c-studio-stage); }
 .bm a { color: var(--c-link); }
@@ -125,7 +119,6 @@
   .bm-home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* Tablet hochkant und Telefon: Text unter der Bühne. Kleine Fenster im Querformat behalten die Spalten, der Text braucht die Höhe. */
 @media (max-width: 960px) { .bm-frame { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 @media (max-aspect-ratio: 6/5) {
   .bm-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 57fr) minmax(0, 43fr); }
@@ -133,7 +126,7 @@
   .bm-scroll { padding-block: var(--sp-4); }
 }
 @media (max-aspect-ratio: 6/5) and (min-width: 700px) {
-  .bm-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); }      /* text | parts and tools */
+  .bm-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); }
   .bm-flow > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
@@ -144,7 +137,6 @@
   .bm-nav button { font-size: 1rem; }
   .bm-icon { width: 46px; height: 46px; }
 }
-/* Telefon, auch mit Browserleisten, Tablet mit 200 % Zoom oder großer Schrift: Titel und Warnung brauchen die Höhe (em = Schriftgröße des Browsers). */
 @media (max-aspect-ratio: 6/5) and (max-width: 600px), (max-aspect-ratio: 6/5) and (max-height: 47.5em) {
   .bm-frame { grid-template-rows: minmax(0, 1fr) max(43%, min(57%, 19.5rem)); }
   .bm-head { position: relative; padding: 6px var(--sp-3) 10px; }
@@ -159,7 +151,7 @@
   .bm-player { gap: var(--sp-1) var(--sp-2); padding-block: 0 var(--sp-1); }
   .bm-time { height: 32px; }
 }
-@media (min-width: 961px) and (max-width: 1160px) and (min-aspect-ratio: 6/5) { .bm-nav .icon { display: none; } }      /* both buttons in one row */
+@media (min-width: 961px) and (max-width: 1160px) and (min-aspect-ratio: 6/5) { .bm-nav .icon { display: none; } }
 @media (max-height: 560px) and (min-aspect-ratio: 6/5) {
   .bm-top, .bm-player { padding-block: var(--sp-2); }
   .bm-player { gap: var(--sp-2); }
@@ -169,7 +161,6 @@
   .bm-nav .bm-back .icon, .bm-nav .bm-next .icon { display: none; }
   .bm-scroll h2 { font-size: 1.15rem; }
 }
-/* Telefon quer: Titel und Warnung passen ohne Scrollen zwischen Zähler und Knöpfe. */
 @media (max-height: 400px) and (min-aspect-ratio: 6/5) {
   .bm-head { position: relative; padding: 4px var(--sp-3) 9px; }
   .bm-head .bm-bar { position: absolute; inset: auto 0 0; height: 5px; border-radius: 0; }

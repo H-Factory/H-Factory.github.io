@@ -11,8 +11,6 @@ export function robotControls(record, assembly, meshes, clip, labels) {
     const color = mesh.material.color.clone().convertLinearToSRGB().toArray();
     if (!groups.has(label)) groups.set(label, { name: label, label, color, members: [] });
     groups.get(label).members.push(name);
-    // Offset each solid radially in world space, then convert the displacement
-    // to the joint's local frame. Never disassemble the joint hierarchy itself.
     const point = new THREE.Box3().setFromObject(mesh, true).getCenter(new THREE.Vector3());
     mesh.userData.home = mesh.position.clone();
     mesh.userData.offset = mesh.parent.worldToLocal(point)

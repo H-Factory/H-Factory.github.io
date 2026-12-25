@@ -1,5 +1,3 @@
-// Pure timing and path helpers for the factory tour (no DOM, no three.js).
-// Positions are glTF metres. Times are simulated minutes of the chain run.
 
 export function polyline(points) {
   const cumulative = [0];
@@ -10,7 +8,6 @@ export function polyline(points) {
   return {points, cumulative, length: cumulative[cumulative.length - 1]};
 }
 
-// Point and horizontal heading (radians about +Y) at arc length s.
 export function pointAt(line, s) {
   const {points, cumulative} = line;
   const d = Math.min(Math.max(s, 0), line.length);
@@ -25,14 +22,10 @@ export function pointAt(line, s) {
   };
 }
 
-// Simulated minutes a part needs for one leg at the display speed.
 export function travelMinutes(lengthM, view) {
   return lengthM / view.speed_m_per_s * view.minutes_per_second;
 }
 
-// Parts leave a cell every takt_min simulated minutes, the chain result divided
-// by the shift length. Part j leaves at j * takt - travel / 2, so every leg
-// shows a part in transit at t = 0. Returns arc lengths of the visible parts.
 export function partsInTransit(leg, t, view) {
   const travel = travelMinutes(leg.length_m, view);
   const first = Math.ceil((t - travel + travel / 2) / leg.takt_min);
@@ -46,7 +39,6 @@ export function partsInTransit(leg, t, view) {
   return result;
 }
 
-// Upper bound of simultaneous parts on one leg, used to size instanced meshes.
 export function capacityOf(leg, view) {
   return Math.ceil(travelMinutes(leg.length_m, view) / leg.takt_min) + 1;
 }

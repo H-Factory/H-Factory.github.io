@@ -472,7 +472,7 @@
   "total_mass_g": 305.8,
   "glb": "models/bldc_5010.glb",
   "component": "bldc-motor",
-  "label": "BLDC-5010 Motor",
+  "label": "BLDC-5010-Motor",
   "materials": {
    "copper": {
     "label": "Kupfer",

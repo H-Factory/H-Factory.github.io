@@ -123,7 +123,6 @@
 .learn #vision h2 { align-self: start; font-size: clamp(2.1rem, 3.5vw, 3.5rem); }
 .learn-next { grid-area: links; position: relative; }
 
-/* Iron and the two sides of each tooth winding. Keep the signs upright. */
 .learn-motor .iron, .tooth { fill: var(--c-dusk); }
 .slot-bed { fill: none; stroke: var(--c-umbra); }
 .coil text {
@@ -168,7 +167,6 @@
 .learn-stop { background: transparent; padding: var(--sp-2) var(--sp-4); border: var(--border-strong); min-height: 44px; border-radius: var(--radius-pill); }
 .learn-stop:hover { background: var(--c-surface-2); }
 
-/* The local runs and their CSS joins are the complete, static wire until measurement. */
 .learn .learn-route, .learn-wire {
   position: absolute;
   inset: 0;

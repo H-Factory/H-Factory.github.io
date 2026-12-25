@@ -1,4 +1,3 @@
-// Texts and numbers in the language of the page (assets/i18n.js). The checks in site/tests load this file without that script.
 const { t, number } = globalThis.siteI18n ?? {
   t: (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]),
   number: (value, options) => new Intl.NumberFormat([], options).format(value),
@@ -8,8 +7,6 @@ const hero = byId('hero-canvas');
 const canvas = hero || byId('viewer-canvas');
 const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Labels for the CAD exporters' material names (including the colour keys
-// used by the quadruped). Component masses are not available for these groups.
 export const robotLabels = {
   petg_dark: t('PETG dunkel'), steel: t('Stahl'), actuator_housing: t('Aktuatorgehäuse'),
   screws: t('Schrauben'), pcb: t('Platine'), cores: t('Leitungen'), aluminium: t('Aluminium'),
@@ -32,9 +29,6 @@ function mass(value) {
   return value >= 1000 ? number(value / 1000, digits) + ' kg' : number(value, digits) + ' g';
 }
 
-// The generator names most parts of data/models.json in German (PART_LABELS in site/build_site.py). For all others it only
-// turns the English CAD name into words („Motor shell“). They get their names here, by the CAD name without its numbers and
-// with the terms of the parts list of the actuator.
 const PARTS = {
   motor_shell: () => t('Motorhülse'), motor_end_plate: () => t('Stirnplatte Motorseite'),
   motor_screw: n => t('Motorschraube {n}', { n }), motor_nut: n => t('Motormutter {n}', { n }),
@@ -45,12 +39,10 @@ const PARTS = {
   disc_bushing: (disc, n) => t('Gleitbuchse {n} in Zykloidscheibe {disc}', { disc, n }),
   output_bearing: () => t('Abtriebslager'), output_hub: () => t('Abtriebsnabe'), output_circlip: () => t('Sicherungsring am Abtrieb'),
   output_nut: n => t('Abtriebsmutter {n}', { n }),
-  // Revision v0.8 (components/aktuator-zykloid/PRD.md)
   carrier_plate: () => t('Trägerscheibe'), carrier_bearing: () => t('Trägerlager'), carrier_screw: n => t('Senkschraube {n} an der Trägerscheibe', { n }),
   cam_bearing: n => t('Nadellager {n}', { n }), cam_end_bearing: () => t('Wellenlager'), output_screw: n => t('Linsenkopfschraube {n} am Abtrieb', { n }),
   input_spacer_outer: () => t('Abstandsring außen'), input_spacer_inner: () => t('Abstandsring innen'),
 };
-// Groups of a robot carry the name of their material in the GLB if assets/robot-model.js has no label for it.
 const GROUPS = {
   Akkupack: t('Akkupack'), Baugruppe: t('Baugruppe'), Elastomer: t('Elastomer'), Elektronik: t('Elektronik'), Metall: t('Metall'),
 };
@@ -94,7 +86,7 @@ function showControls(model, meshes, redraw) {
   }
   byId('btn-section').textContent = model.station ? t('Ausstattung schneiden') : t('Schnitt');
   byId('legend-title').textContent = grouped ? t('Farbgruppen') : t('Materialien');
-  byId('btn-explode').textContent = model.station ? t('Vorrichtung vorziehen') : t('Explosion');
+  byId('btn-explode').textContent = model.station ? t('Vorrichtung vorziehen') : t('Auseinanderziehen');
   byId('material-legend').replaceChildren(...Object.values(model.materials).map(group => {
     const item = document.createElement('div');
     item.className = 'legend-item';
@@ -145,7 +137,6 @@ function releaseModel(model) {
 }
 
 async function start() {
-  // Keep the entire 3D dependency graph, WebGL context and catalogue off the first screen.
   if (hero) await new Promise(resolve => {
     const near = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
@@ -223,7 +214,6 @@ async function start() {
     frame = 0;
     if (!assembly || !visible || document.hidden) return;
     const delta = Math.min(clock.getDelta(), 0.1);
-    // Gently orbit back and forth so the longitudinal section remains in view.
     if (autoRotate && !interacting) {
       elapsed += delta;
       controls.autoRotate = true;
@@ -245,8 +235,6 @@ async function start() {
     renderer.setSize(width, height, false);
     assembly.updateMatrixWorld(true);
     camera.updateMatrixWorld();
-    // Project the actual vertices. Projecting an already rotated world AABB
-    // overestimates this diagonal assembly and leaves large empty margins.
     const box = new THREE.Box3();
     const transform = new THREE.Matrix4();
     const vertex = new THREE.Vector3();
@@ -326,8 +314,6 @@ async function start() {
       if (!object.isMesh || !object.material.isMeshStandardMaterial) return;
       const name = object.userData.name || object.name;
       objects.set(name, object);
-      // GLTFLoader shares materials across identical parts. Every checkbox and
-      // hover target must act on the named CAD solid alone.
       object.material = object.material.clone();
       if (!object.geometry.attributes.normal) object.material.flatShading = true;
       object.userData.assembledZ = object.position.z;
@@ -349,7 +335,6 @@ async function start() {
       throw new Error(t('Bauteil im GLB fehlt.'));
     }
     caps.forEach(([object, cap]) => object.add(cap));
-    // Two versions of one robot are compared from the same side: the view of the visitor stays.
     const kept = model?.robot && data.robot && modelId.split('-')[0] === id.split('-')[0]
       ? { offset: camera.position.clone().sub(controls.target), zoom: camera.zoom, exploded } : null;
     if (assembly) { scene.remove(assembly); releaseModel(assembly); }
@@ -383,7 +368,6 @@ async function start() {
     const control = byId('hero-motion');
     if (!control) return;
     control.setAttribute('aria-pressed', String(autoRotate));
-    // The label names the function; aria-pressed carries the state (no contradictory announcement).
     control.title = autoRotate ? t('Drehung pausieren') : t('Drehung starten');
     redraw();
   }
@@ -406,7 +390,7 @@ async function start() {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) redraw(); }).observe(canvas);
   document.addEventListener('visibilitychange', redraw);
   const query = new URLSearchParams(location.search).get('model');
-  const first = hero ? '' : byId('model-select').value;       // the entry the page starts with
+  const first = hero ? '' : byId('model-select').value;
   const id = hero ? 'aktuator_s' : [query, first, 'aktuator_s'].find(key => Object.hasOwn(models, key));
   if (!hero) byId('model-select').value = id;
   await loadModel(id);

@@ -3,7 +3,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { stageInput } from './stage-controls.js';
 
-// Texts in the language of the page (assets/i18n.js). The checks in site/tests load this file without that script.
 const { t } = globalThis.siteI18n ?? {
   t: (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]),
 };
@@ -24,8 +23,6 @@ export function applyVisibility(root, layers, selected = '', walking = false) {
   });
 }
 
-// Fit individual mesh bounds against all four frustum planes. A single
-// enclosing box would leave dead space above the open door leaves.
 export function frameCamera(camera, controls, object, selected) {
   new THREE.Box3().setFromObject(object).getCenter(controls.target);
   const direction = selected && camera.aspect > 1.25
@@ -110,7 +107,6 @@ function start() {
   function render() {
     frame = null;
     if (!model) return;
-    // Keep the millimetre-thick route markings distinct even at site scale.
     camera.near = walking ? 0.02 : Math.max(0.02, controls.getDistance() / 100);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);

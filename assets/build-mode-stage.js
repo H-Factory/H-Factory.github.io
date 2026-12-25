@@ -1,20 +1,15 @@
-// 3D stage of the build mode (site/PRD.md, section 15). Loaded by build-mode.js when the mode is opened.
-// The steps arrive resolved (body index, offsets in metres, axis tracks; see bauplan.py), so this file only
-// plays them: everything on the stage is a function of (step, time). Dragging the timeline, playing and
-// repeating use the same function `pose(time)`.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// seconds at speed 1
 const LEAD = .5, TAIL = .5, FLY = 1.15, SCREW = 1.7, GROW = 1.6, FADE = .7, FLIP = 1.4, PULSE = .8, TIGHTEN = 1.1, MOVE = 1.1,
   TURN = 1.5, PREVIEW = 1.8, CAMERA = .9;
-const TAP = 6;                             // px a finger or the mouse may move and still only tap
-const PAUSE = 250;                         // ms without the wheel: the hand begins anew
-const STAGGER = 1.1;                 // equal parts of one entry start within this time
-const THREAD = .42;                  // the last part of the way is driven in with four turns
+const TAP = 6;
+const PAUSE = 250;
+const STAGGER = 1.1;
+const THREAD = .42;
 const TURNS = 4;
-const FOV = 28, MARGIN = .84;        // share of the free stage the step fills
+const FOV = 28, MARGIN = .84;
 const DASHES = 40;
 const Y = new THREE.Vector3(0, 1, 0);
 
@@ -23,7 +18,6 @@ const smooth = (u) => u * u * (3 - 2 * u);
 const land = (u) => 1 - (1 - u) ** 3;
 const vec = (v) => new THREE.Vector3().fromArray(v);
 
-/** `inset()` gives the pixels at the top and bottom of the canvas that controls cover. */
 export async function createStage({ canvas, glb, names, steps, reduced, inset, onFrame }) {
   const css = getComputedStyle(canvas);
   const colour = (token) => new THREE.Color(css.getPropertyValue(token).trim());
@@ -31,10 +25,10 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setClearColor(0, 0);
-  renderer.toneMapping = THREE.NoToneMapping;  // the palette colours arrive as they are
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  const lit = () => {                          // matte light without reflections: a tablet needs no more per pixel
+  const lit = () => {
     const scene = new THREE.Scene();
     scene.add(new THREE.HemisphereLight(0xffffff, 0xc4c9c0, 2));
     const key = new THREE.DirectionalLight(0xffffff, 1.2);
@@ -46,12 +40,12 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
   const { scene, key } = lit();
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  renderer.shadowMap.autoUpdate = false;       // only when a body has moved (pose)
+  renderer.shadowMap.autoUpdate = false;
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShadowMaterial({ opacity: .16 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
-  const model = new THREE.Group();             // turned by `lage`; its children keep the CAD coordinates
-  const lines = new THREE.Group();             // dashed lines from the start to the seat
+  const model = new THREE.Group();
+  const lines = new THREE.Group();
   model.add(lines);
   scene.add(ground, model);
 
@@ -59,9 +53,8 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !reduced;
 
-  // ------------------------------------------------------------ model
   const gltf = await new GLTFLoader().loadAsync(glb);
-  const byName = new Map(), outlines = new Map();          // outlines as in a printed manual: light parts stay readable
+  const byName = new Map(), outlines = new Map();
   const edgeLook = Object.fromEntries(Object.entries({ calm: .3, live: .75, glass: .3, ghost: .1 })
     .map(([kind, opacity]) => [kind, new THREE.LineBasicMaterial({ color: ink, transparent: true, opacity, depthWrite: false })]));
   gltf.scene.traverse((o) => { if (o.isMesh) byName.set(o.userData.name || o.name, o); });
@@ -89,7 +82,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     model.add(b.mesh);
   }
   const derived = new Map();
-  function shared(base, kind) {                // built parts step back, some are seen through, future parts are a hint
+  function shared(base, kind) {
     const id = `${base.uuid}:${kind}`;
     if (!derived.has(id)) {
       const m = base.clone();
@@ -100,11 +93,10 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     return derived.get(id);
   }
 
-  // ------------------------------------------------------------ one step as a timeline
   let step = null, time = 0, playing = false, speed = 1, dirty = true, open = false;
-  let own = [], stale = [];                    // materials and lines of the current step, and of the steps before until the next picture
+  let own = [], stale = [];
 
-  function lively(indices) {                   // full colour, can fade and light up, one set per entry
+  function lively(indices) {
     const set = new Map(), line = edgeLook.live.clone();
     own.push(line);
     for (const i of indices) {
@@ -124,8 +116,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     return { opacity: (v) => { for (const m of all) m.opacity = v; line.opacity = v * edgeLook.live.opacity; }, light: (v) => { for (const m of all) m.emissiveIntensity = v; } };
   }
 
-  /** Dashed line from the start to the seat; the dash length follows the size of the picture (goHome). */
-  const pens = [];                             // kept for all steps, the graphics card translates them once
+  const pens = [];
   function guide(from, offset) {
     const pen = pens[lines.children.length] ??= new THREE.MeshBasicMaterial({ color: ink, transparent: true, toneMapped: false });
     const line = new THREE.InstancedMesh(dash, pen, DASHES);
@@ -153,7 +144,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     const kind = reduced ? 'fade' : { stecken: 'fly', schrauben: 'screw', wachsen: 'grow', erscheinen: 'fade' }[e.art];
     const nodes = e.n.map((i) => bodies[i]);
     const offsets = nodes.map((_, k) => vec(e.v[e.v.length > 1 ? k : 0]));
-    const single = e.v.length === 1 && kind !== 'screw';      // one vector: the bodies move as one part
+    const single = e.v.length === 1 && kind !== 'screw';
     const each = { fly: FLY, screw: SCREW, grow: GROW, fade: FADE }[kind];
     const stagger = single || kind === 'fade' || nodes.length < 2 ? 0 : Math.min(.28, STAGGER / (nodes.length - 1));
     const look = lively(e.n);
@@ -201,7 +192,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
 
   function compile(index) {
     const s = steps[index], before = steps[index - 1];
-    stale.push(...own);                        // given back after the new step is drawn: the programs of the graphics card stay
+    stale.push(...own);
     own = [];
     lines.clear();
     for (const b of bodies) {
@@ -256,7 +247,6 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     for (const p of c.pulses) t = Math.max(t, p.end);
     c.duration = t + (parts.length ? Math.max(TAIL, PULSE) : TAIL);
 
-    // turn the assembly around its own centre, so that it stays in the picture
     const all = [...s.vorher, ...s.teile.flatMap((e) => e.n), ...(s.vorschau || []), ...(s.geist || [])];
     const centre = new THREE.Box3().setFromPoints(all.flatMap((i) => bodies[i].corners)).getCenter(new THREE.Vector3());
     c.place = (q) => { model.quaternion.copy(q); model.position.copy(centre).sub(centre.clone().applyQuaternion(q)); model.updateMatrix(); };
@@ -297,7 +287,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
       c.twist.look.light(.45 * Math.sin(Math.PI * u));
     }
     for (const p of c.pulses) p.look.light(.3 * Math.sin(Math.PI * 2 * clamp((t - p.start) / (p.end - p.start))) ** 2);
-    for (const art of ['drehen', 'schieben']) {           // turn about the own axis first, then shift
+    for (const art of ['drehen', 'schieben']) {
       for (const m of c.motion) {
         const u = clamp((t - m.start) / (m.end - m.start));
         const x = (m.smooth ? smooth(u) : u) * m.stages, at = Math.min(Math.floor(x), m.stages - 1);
@@ -312,8 +302,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     renderer.shadowMap.needsUpdate = dirty = true;
   }
 
-  // ------------------------------------------------------------ camera
-  let home = null, flight = null, moved = false, free = 1;       // free: share of the height without controls
+  let home = null, flight = null, moved = false, free = 1;
 
   function viewOf(s, all, flip) {
     const focus = s.kamera.fokus || (s.vorschau && !s.geist ? s.vorschau : all);
@@ -329,13 +318,13 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
       }
     }
     const turned = points.map((p) => p.clone().applyMatrix4(model.matrix));
-    if (flip) {                                           // both positions fit into the picture
+    if (flip) {
       const size = new THREE.Box3().setFromPoints(turned).getBoundingSphere(new THREE.Sphere());
       for (const y of [-.55, .55]) turned.push(size.center.clone().addScaledVector(Y, y * size.radius));
     }
     const floor = Math.min(...low.map((p) => p.clone().applyMatrix4(model.matrix).y));
     const h = THREE.MathUtils.degToRad(s.kamera.hoehe), a = THREE.MathUtils.degToRad(s.kamera.seite);
-    const dir = new THREE.Vector3(Math.cos(h) * Math.cos(a), Math.sin(h), -Math.cos(h) * Math.sin(a));   // CAD z up -> y up
+    const dir = new THREE.Vector3(Math.cos(h) * Math.cos(a), Math.sin(h), -Math.cos(h) * Math.sin(a));
     return { points: turned, dir, floor, factor: s.kamera.faktor };
   }
 
@@ -345,7 +334,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     const target = new THREE.Box3().setFromPoints(view.points).getCenter(new THREE.Vector3());
     const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * MARGIN, rows = tan * free;
     let distance = 0;
-    for (let round = 0; round < 3; round += 1) {          // centre the projected outline, then take the distance
+    for (let round = 0; round < 3; round += 1) {
       const side = [Infinity, -Infinity], rise = [Infinity, -Infinity];
       distance = 0;
       for (const p of view.points) {
@@ -366,7 +355,6 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     dirty = true;
   }
 
-  /** The swing of the last drag ends here, it must not turn the next view. */
   function still() {
     const at = camera.position.clone(), target = controls.target.clone();
     controls.enableDamping = false;
@@ -411,7 +399,6 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     put({ target: flight.target.clone().lerp(home.target, u), dir: new THREE.Vector3().setFromSpherical(at), distance: flight.distance + (home.distance - flight.distance) * u });
     if (flight.at >= 1) flight = null;
   }
-  // The hand takes the camera over as soon as it moves; a tap alone does not stop the way to the step.
   const takeOver = () => { flight = null; moved = true; }, down = new Map();
   canvas.addEventListener('pointerdown', (event) => { down.set(event.pointerId, event); });
   canvas.addEventListener('pointermove', (event) => {
@@ -419,25 +406,23 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     if (from && Math.hypot(event.clientX - from.clientX, event.clientY - from.clientY) > TAP) takeOver();
   });
   for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, (event) => { down.delete(event.pointerId); });
-  // A trackpad goes on rolling for a while: what began before the new step must not stop the way to its view.
   let rolled = -Infinity, rest = false;
   canvas.addEventListener('wheel', (event) => {
     rest = rest && event.timeStamp - rolled < PAUSE;
     rolled = event.timeStamp;
-    if (rest) { event.preventDefault(); event.stopImmediatePropagation(); } else takeOver();      // else the browser zooms the page
+    if (rest) { event.preventDefault(); event.stopImmediatePropagation(); } else takeOver();
   }, { passive: false, capture: true });
   controls.addEventListener('change', () => { dirty = true; });
 
-  // ------------------------------------------------------------ loop
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));   // it changes with the zoom of the browser
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
     const { top, bottom } = inset();
     camera.aspect = w / h;
     free = clamp((h - top - bottom) / h, .2, 1);
-    camera.setViewOffset(w, h, 0, (bottom - top) / 2, w, h);       // the step stands in the middle of the free part
+    camera.setViewOffset(w, h, 0, (bottom - top) / 2, w, h);
     if (step && !moved) goHome(false);
     dirty = true;
   }
@@ -446,7 +431,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
 
   let last = 0;
   function frame(now) {
-    const dt = clamp((now - last) / 1000, 0, .1);         // a slow frame delays the film, it does not skip it
+    const dt = clamp((now - last) / 1000, 0, .1);
     last = now;
     if (flight) flyOn(dt);
     else if (controls.enabled) controls.update();
@@ -464,7 +449,6 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
   }
   const status = () => ({ time, duration: step?.duration || 0, playing });
 
-  // ------------------------------------------------------------ small pictures for the parts list
   const small = lit();
   const smallCamera = new THREE.PerspectiveCamera(FOV, 1, .001, 20);
   function thumbnail([indices, target]) {
@@ -477,7 +461,6 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     const box = new THREE.Box3().setFromPoints(indices.flatMap((i) => bodies[i].corners));
     const ball = box.getBoundingSphere(new THREE.Sphere());
     const size = box.getSize(new THREE.Vector3());
-    // long parts along z are seen from the side
     const dir = new THREE.Vector3(size.x > size.z * 1.6 ? .35 : .75, .55, size.x > size.z * 1.6 ? .9 : .6).normalize();
     smallCamera.position.copy(ball.center).addScaledVector(dir, ball.radius / Math.sin(THREE.MathUtils.degToRad(FOV / 2)) * .96);
     smallCamera.near = ball.radius * .05;
@@ -504,7 +487,6 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     get status() { return status(); },
     get speed() { return speed; },
     set speed(v) { speed = v; },
-    /** Small pictures for a list of [body indices, 2D canvas]. The stage is drawn again in the same task, so it never shows them. */
     thumbnails(list) {
       list.forEach(thumbnail);
       if (list.length && step) renderer.render(scene, camera);
@@ -546,12 +528,10 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
       flight = null; moved = true;
       put({ target: controls.target.clone(), dir: offset.normalize(), distance: clamp(distance / factor, controls.minDistance, controls.maxDistance) });
     },
-    /** Read access for tests: bodies on the stage, camera, offset of a body from its seat in mm and its turn in degrees. */
     visibleNodes: () => bodies.filter((b) => b.mesh.visible && b.mesh.material.opacity > .2).map((b) => b.name),
     camera: () => [...camera.position.toArray(), ...controls.target.toArray()],
     offsetOf: (name) => { const b = bodies.find((x) => x.name === name); return b.mesh.position.distanceTo(b.seat) * 1000; },
     turnOf: (name) => THREE.MathUtils.radToDeg(bodies.find((x) => x.name === name).mesh.quaternion.angleTo(new THREE.Quaternion())),
-    /** Offset in mm and turn in degrees as vectors (turn: axis times angle up to 180°), opacity and colour (0–255) drawn. */
     stateOf: (name) => {
       const { seat, mesh } = bodies.find((x) => x.name === name), { x, y, z, w } = mesh.quaternion;
       const angle = THREE.MathUtils.radToDeg(2 * Math.atan2(Math.hypot(x, y, z), Math.abs(w))) * (w < 0 ? -1 : 1);

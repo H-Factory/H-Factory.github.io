@@ -1,4 +1,3 @@
-// Texts in the language of the page (assets/i18n.js). The checks in site/tests load this file without that script.
 const { t } = globalThis.siteI18n ?? {
   t: (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]),
 };
@@ -19,7 +18,6 @@ export function stationControls(record, palette, meshes) {
   return { ...record, materials, parts: [...groups.values()] };
 }
 
-// Keep the fixture intact even if it is entirely in front of the mid-plane.
 export function applyStationView(mesh, depthMm, exploded, section, clip) {
   const { fixture, assembledZ } = mesh.userData;
   mesh.position.z = assembledZ + (fixture && exploded ? depthMm / 1000 : 0);

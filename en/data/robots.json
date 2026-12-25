@@ -184,7 +184,7 @@
   "note": "The figures apply to the PETG frame without its shell and without a payload, in still air. With the shell, the calculation gives 3.64 kg and 14.3 minutes of hover time. That misses the target of 15 minutes.",
   "metrics": [
    {
-    "label": "Take-off mass (PETG)",
+    "label": "Take-off mass with a PETG plastic frame",
     "display": "3,372.3 g",
     "value": 3372.3
    },
@@ -214,7 +214,7 @@
     "value": "6S1P P60C"
    },
    {
-    "label": "Hover time (PETG)",
+    "label": "Hover time with a PETG plastic frame",
     "display": "15.82 min",
     "value": 15.82
    },
@@ -500,8 +500,8 @@
    },
    {
     "label": "Battery",
-    "display": "12S protected pack with BMS",
-    "value": "12S protected pack with BMS"
+    "display": "Battery of twelve cells in series with protection electronics",
+    "value": "Battery of twelve cells in series with protection electronics"
    },
    {
     "label": "Runtime",
@@ -578,7 +578,7 @@
     "version": "1.1.1",
     "date": "2026-12-20",
     "tag": "P03-v1.1.1",
-    "sentence": "Updated the transport calculation, model unchanged.",
+    "sentence": "Small changes to the documents, model unchanged.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -637,7 +637,7 @@
     "tag": "P03-v0.5.0",
     "sentence": "Calculated the drive with the same winding as the robot arm.",
     "picture": {
-     "src": "../versions/P03-v0.5.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "src": "../versions/P03-v0.5.0/p03_views.png",
      "label": "Technical views"
     },
     "newest": false,
@@ -718,7 +718,7 @@
     "tag": "P03-v0.2.0",
     "sentence": "Added a motion model for the simulation.",
     "picture": {
-     "src": "../versions/P03-v0.2.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "src": "../versions/P03-v0.2.0/p03_views.png",
      "label": "Technical views"
     },
     "newest": false,
@@ -867,7 +867,7 @@
     "version": "1.1.1",
     "date": "2026-12-20",
     "tag": "P04-v1.1.1",
-    "sentence": "Adjusted the check of the calculation, design unchanged.",
+    "sentence": "Small changes to the documents, model unchanged.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -943,7 +943,7 @@
     "version": "0.7.1",
     "date": "2026-12-19",
     "tag": "P04-v0.7.1",
-    "sentence": "Updated the reports.",
+    "sentence": "Small changes to the documents, model unchanged.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -981,7 +981,7 @@
     "version": "0.6.1",
     "date": "2026-12-18",
     "tag": "P04-v0.6.1",
-    "sentence": "The design calculation reads shared data, figures unchanged.",
+    "sentence": "Small changes to the documents, model unchanged.",
     "picture": null,
     "newest": false,
     "corrected": null,
@@ -1007,7 +1007,7 @@
     "version": "0.5.0",
     "date": "2026-12-16",
     "tag": "P04-v0.5.0",
-    "sentence": "Estimated the cost per robot.",
+    "sentence": "First cost estimate, out of date by now.",
     "picture": null,
     "newest": false,
     "corrected": null,

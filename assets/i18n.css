@@ -1,9 +1,6 @@
-/* The first stop in main shares the header's right edge. Only the bilingual
-   layout sets aside this space, including on German-only document pages. */
 :root { --lang-width: max(56px, min(4.25rem, 20vw)); }
 .header-inner { padding-inline-end: calc(var(--lang-width) + min(var(--sp-3), 2.5vw)); gap: var(--sp-4); }
 @media (min-width: 85em) {
-  /* Allow for a three-digit feedback counter, including at the breakpoint. */
   .nav-list { column-gap: clamp(.55rem, 4vw - 2.9rem, 1rem); }
 }
 .lang-switch {
@@ -42,7 +39,6 @@
   nav > .nav-toggle:has(.fb-count:not([hidden])) .icon { display: none; }
 }
 @media (scripting: none) and (max-width: 84.99em) {
-  /* The permanent link list starts below the brand and gets the full width. */
   .header-inner { padding: 0; }
   .header-inner .brand { min-height: var(--header-height); max-width: calc(100% - var(--lang-width)); }
 }
