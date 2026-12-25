@@ -62,3 +62,9 @@
   #tour-list li { scroll-margin-top: 48rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tour * { scroll-behavior: auto; transition: none; } }
+#tour-info-title:focus { outline: none; }     /* the script moves the reading position there, nobody operates a heading */
+.tour-panel .for-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .tour-panel .for-keys { display: none; }
+  .tour-panel .for-touch { display: inline; }
+}

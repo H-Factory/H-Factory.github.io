@@ -94,7 +94,7 @@ async function start() {
       const state = moduleState(data.steps, Number(row.dataset.module), time);
       if (row.dataset.state !== state) {
         row.dataset.state = state;
-        row.querySelector('.hall-state').textContent = {shelf: t('steht bereit'), now: t('wird eingesetzt'), done: t('eingebaut')}[state];
+        row.querySelector('.hall-state').textContent = {shelf: t('wartet (im Modell)'), now: t('wird eingesetzt'), done: t('eingebaut')}[state];
       }
     }
     byId('hall-clock').textContent = t('Stunde {hour} von {total}', {hour: done, total: clock(total)});

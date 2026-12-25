@@ -10,7 +10,7 @@ const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Labels for the CAD exporters' material names (including the colour keys
 // used by the quadruped). Component masses are not available for these groups.
-const robotLabels = {
+export const robotLabels = {
   petg_dark: t('PETG dunkel'), steel: t('Stahl'), actuator_housing: t('Aktuatorgehäuse'),
   screws: t('Schrauben'), pcb: t('Platine'), cores: t('Leitungen'), aluminium: t('Aluminium'),
   petg_frame: t('Tragstruktur'), gripper: t('Greifer'), hub: t('Mittelplatte'),
@@ -349,6 +349,9 @@ async function start() {
       throw new Error(t('Bauteil im GLB fehlt.'));
     }
     caps.forEach(([object, cap]) => object.add(cap));
+    // Two versions of one robot are compared from the same side: the view of the visitor stays.
+    const kept = model?.robot && data.robot && modelId.split('-')[0] === id.split('-')[0]
+      ? { offset: camera.position.clone().sub(controls.target), zoom: camera.zoom, exploded } : null;
     if (assembly) { scene.remove(assembly); releaseModel(assembly); }
     modelId = id; model = data; meshes = objects; assembly = next;
     if (data.robot) {
@@ -367,6 +370,12 @@ async function start() {
     }
     scene.add(assembly);
     reset();
+    if (kept) {
+      exploded = kept.exploded;
+      camera.zoom = kept.zoom;
+      camera.position.copy(controls.target).add(kept.offset);
+      applyView();
+    }
     status('');
   }
 
@@ -397,7 +406,8 @@ async function start() {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) redraw(); }).observe(canvas);
   document.addEventListener('visibilitychange', redraw);
   const query = new URLSearchParams(location.search).get('model');
-  const id = !hero && Object.hasOwn(models, query) ? query : 'aktuator_s';
+  const first = hero ? '' : byId('model-select').value;       // the entry the page starts with
+  const id = hero ? 'aktuator_s' : [query, first, 'aktuator_s'].find(key => Object.hasOwn(models, key));
   if (!hero) byId('model-select').value = id;
   await loadModel(id);
   if (hero) byId('hero-motion').disabled = false;

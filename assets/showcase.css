@@ -649,6 +649,19 @@ input[type=range] { accent-color: var(--c-accent); }
 .model-downloads .icon, .downloads .icon { color: var(--c-accent-ink); }
 .model-downloads a > span { min-width: 0; overflow-wrap: anywhere; }
 .model-downloads small { margin-left: auto; color: var(--c-ink-2); font: 500 var(--fs-2xs) var(--font-mono); white-space: nowrap; }
+@media (max-width: 560px) {
+  .model-downloads a, .downloads a { flex-wrap: wrap; min-width: 0; }
+  .model-downloads a > span { flex: 1 1 0; }
+  .model-downloads small { flex-basis: 100%; margin-left: 0; white-space: normal; }
+}
+/* On a phone a shadow at the right edge shows that a wide table goes on; it lies under a cover that scrolls with the table. */
+@media (max-width: 900px) {
+  .document table, .table-wrap, .bm-table {
+    background:
+      linear-gradient(to left, var(--table-ground, var(--c-surface)) 45%, transparent) 100% 0 / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, color-mix(in srgb, var(--c-ink) 26%, transparent), transparent) 100% 0 / 1rem 100% no-repeat scroll;
+  }
+}
 .command-title { display: flex; align-items: center; gap: var(--sp-2); }
 .command-title .icon { color: var(--c-accent-ink); }
 .command-title h3 { font-size: var(--fs-md); }
@@ -1404,6 +1417,20 @@ meter::-moz-meter-bar { border-radius: var(--radius-sm); background: var(--c-acc
 }
 
 /* Home page after the opening scene */
+.family-stage { background: var(--c-dusk); color: var(--c-on-deep); padding-block: 0 clamp(var(--sp-6), 4vw, 4rem); }
+.family-stage figure { margin: 0; }
+.family-stage a { display: block; border-radius: var(--radius); }
+.family-stage a:focus-visible { outline-color: var(--c-ivory); }
+.family-stage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; }
+.family-stage figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-6); font-size: var(--fs-base); }
+.family-stage h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.family-stage p { margin: 0; color: var(--c-on-deep-2); }
+.family-stage .picture-date { color: inherit; }
+@media (min-width: 901px) {      /* the words stand in the free space above the small robots */
+  .family-stage figure { position: relative; }
+  .family-stage figcaption { position: absolute; left: 0; top: 14%; display: block; max-width: 60%; pointer-events: none; }
+  .family-stage h2 { font-size: clamp(2rem, 3.75vw, 3.5rem); line-height: 1.05; margin-bottom: var(--sp-3); }
+}
 .chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
 .hero ~ .content-section.wrap { padding-top: clamp(var(--sp-7), 4.5vw, 4rem); }
 .chain-card { position: relative; }

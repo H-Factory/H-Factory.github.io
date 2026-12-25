@@ -295,8 +295,7 @@ async function start() {
   const end = trace.duration_min;
   let time = 0, selected = null, playing = false, previous;
   const source = {einkauf: t('Motoren aus Zukauf'), z1: t('Motoren aus Z1')}[trace.motor_source];
-  byId('run').textContent = [t('Eine Schicht'), t('Seed {seed}', {seed: String(trace.scenario.seed)}), t('Prozess {version}', {version: trace.process_version}),
-    ...(source ? [source] : [])].join(' · ');
+  byId('run').textContent = [t('Eine Schicht'), ...(source ? [source] : [])].join(' · ');
   for (const rate of layout.playback.speeds) speed.add(new Option(rate + '×', String(rate)));
   speed.value = String(layout.playback.initial_speed);
   timeline.max = end;

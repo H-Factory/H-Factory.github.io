@@ -1,1477 +1,1315 @@
 [
-  {
-    "id": "P01",
-    "name": "Roboterarm (3-Achs v1)",
-    "purpose": "3-Achs-Tischarm aus drei eigenen Zykloid-Aktuatoren Aktuator S plus passivem Federgreifer.",
-    "doc": "products/P01-roboterarm/PRD.md",
-    "cells": [
-      "Z1 Motoren",
-      "Z2 Aktuatoren",
-      "Z4 Montage (Plan)",
-      "Z5 Regler"
-    ],
-    "note": "Die Zahlen gelten für den Tischarm mit drei Gelenken. Das Bild zeigt den geplanten Nachfolger mit sechs Gelenken. Der Tischarm soll Teile mit einem Federgreifer greifen und versetzen. Die Stückkosten umfassen das Material des Baupakets einschließlich Prüfzubehör.",
-    "metrics": [
-      {
-        "label": "Modellmasse",
-        "display": "8,69 kg",
-        "value": 8.69,
-        "source": {
-          "file": "products/P01-roboterarm/arm.yaml",
-          "key": "arm_mass_kg"
-        }
-      },
-      {
-        "label": "Nutzlast",
-        "display": "0,3 kg",
-        "value": 0.3,
-        "source": {
-          "file": "products/P01-roboterarm/arm.yaml",
-          "key": "payload_kg"
-        }
-      },
-      {
-        "label": "Aktive Gelenke",
-        "display": "3",
-        "value": 3,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P01 / Z2-Gelenke"
-        }
-      },
-      {
-        "label": "Aktuator je Gelenk",
-        "display": "Aktuator S",
-        "value": "Aktuator S",
-        "source": {
-          "file": "products/P01-roboterarm/arm.yaml",
-          "key": "joints.*.actuator"
-        }
-      },
-      {
-        "label": "Akku",
-        "display": "entfällt (Netzteil)",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Laufzeit",
-        "display": "entfällt (Netzteil)",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Stückkosten (Material)",
-        "display": "2.540,38 €",
-        "value": 2540.38,
-        "source": {
-          "file": "products/P01-roboterarm/release_figures.json",
-          "key": "summary.total_eur"
-        }
-      },
-      {
-        "label": "Sätze/Woche A",
-        "display": "6,74",
-        "value": 6.74,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P01 / Sätze/Woche A"
-        }
-      },
-      {
-        "label": "Ganze Sätze A",
-        "display": "6",
-        "value": 6,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P01 / Ganze Sätze A"
-        }
-      }
-    ],
-    "doc_id": "products-p01-roboterarm-prd",
-    "model": "p01",
+ {
+  "id": "P01",
+  "name": "Roboterarm (3-Achs v1)",
+  "purpose": "3-Achs-Tischarm aus drei eigenen Zykloid-Aktuatoren Aktuator S plus passivem Federgreifer.",
+  "cells": [
+   "Z1 Motoren",
+   "Z2 Aktuatoren",
+   "Z4 Montage (Plan)",
+   "Z5 Regler"
+  ],
+  "note": "Die Zahlen gelten für den Tischarm mit drei Gelenken. Das Bild zeigt den geplanten Nachfolger mit sechs Gelenken. Der Tischarm soll Teile mit einem Federgreifer greifen und versetzen. Die Stückkosten umfassen das Material des Baupakets einschließlich Prüfzubehör.",
+  "metrics": [
+   {
+    "label": "Modellmasse",
+    "display": "8,69 kg",
+    "value": 8.69
+   },
+   {
+    "label": "Nutzlast",
+    "display": "0,3 kg",
+    "value": 0.3
+   },
+   {
+    "label": "Aktive Gelenke",
+    "display": "3",
+    "value": 3
+   },
+   {
+    "label": "Aktuator je Gelenk",
+    "display": "Aktuator S",
+    "value": "Aktuator S"
+   },
+   {
+    "label": "Akku",
+    "display": "entfällt (Netzteil)",
+    "value": null
+   },
+   {
+    "label": "Laufzeit",
+    "display": "entfällt (Netzteil)",
+    "value": null
+   },
+   {
+    "label": "Stückkosten (Material)",
+    "display": "2.540,38 €",
+    "value": 2540.38
+   },
+   {
+    "label": "Sätze/Woche A",
+    "display": "6,74",
+    "value": 6.74
+   },
+   {
+    "label": "Ganze Sätze A",
+    "display": "6",
+    "value": 6
+   }
+  ],
+  "doc_id": "products-p01-roboterarm-prd",
+  "model": "p01",
+  "glb": "models/robots/p01-entwurf.glb",
+  "poster": "models/robots/p01-entwurf.png",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ],
+  "viewer": "viewer.html?model=p01",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P01-v1.2.0",
+    "sentence": "Neues Gesicht, besserer Griff, sauberer Anschluss am Sockel.",
+    "picture": null,
+    "newest": true,
+    "corrected": null,
+    "variant": "P01-B",
     "glb": "models/robots/p01-entwurf.glb",
+    "missing": null,
     "poster": "models/robots/p01-entwurf.png",
     "view": [
-      0.55,
-      0.35,
-      1
+     0.55,
+     0.35,
+     1
     ],
-    "viewer": "viewer.html?model=p01",
-    "stands": [
-      {
-        "version": "1.2.0",
-        "date": "2026-12-21",
-        "tag": "P01-v1.2.0",
-        "sentence": "Neues Gesicht, besserer Griff, sauberer Anschluss am Sockel.",
-        "picture": null,
-        "newest": true,
-        "corrected": null,
-        "variant": "P01-B",
-        "glb": "models/robots/p01-entwurf.glb",
-        "missing": null,
-        "poster": "models/robots/p01-entwurf.png",
-        "view": [
-          0.55,
-          0.35,
-          1
-        ],
-        "id": "p01",
-        "released": true
-      },
-      {
-        "version": "1.1.0",
-        "date": "2026-12-20",
-        "tag": "P01-v1.1.0",
-        "sentence": "Lesbare Gelenknummern und bessere Druckbarkeit.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P01-B",
-        "glb": "models/robots/p01-v1.1.0.glb",
-        "missing": null,
-        "id": "p01-v1.1.0",
-        "poster": "models/robots/p01-v1.1.0.png",
-        "view": [
-          0.55,
-          0.35,
-          1
-        ]
-      },
-      {
-        "version": "1.0.0",
-        "date": "2026-12-19",
-        "tag": "P01-v1.0.0",
-        "sentence": "Erster fertiger Entwurf mit Gesicht am Handgelenk und glatter Hülle.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P01-B",
-        "glb": "models/robots/p01-v1.0.0.glb",
-        "missing": null,
-        "id": "p01-v1.0.0",
-        "poster": "models/robots/p01-v1.0.0.png",
-        "view": [
-          0.55,
-          0.35,
-          1
-        ]
-      },
-      {
-        "version": "0.2.0",
-        "date": "2026-12-18",
-        "tag": "P01-v0.2.0",
-        "sentence": "Designkonzept in drei Varianten A, B und C nach der Designsprache.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P01-B",
-        "glb": "models/robots/p01-v0.2.0.glb",
-        "missing": null,
-        "id": "p01-v0.2.0",
-        "poster": "models/robots/p01-v0.2.0.png",
-        "view": [
-          0.55,
-          0.35,
-          1
-        ]
-      },
-      {
-        "version": "0.1.0",
-        "date": "2026-12-12",
-        "tag": "P01-v0.1.0",
-        "sentence": "Erstes Modell des Tischarms mit drei Gelenken, Lasten gerechnet.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p01-v0.1.0"
-      }
-    ],
-    "construction": {
-      "id": "p01-konstruktion",
-      "glb": "models/robots/p01.glb",
-      "poster": "models/robots/p01.png",
-      "view": [
-        0.55,
-        0.5,
-        -1
-      ]
-    },
-    "design": true
+    "id": "p01",
+    "released": true
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P01-v1.1.0",
+    "sentence": "Lesbare Gelenknummern und bessere Druckbarkeit.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P01-B",
+    "glb": "models/robots/p01-v1.1.0.glb",
+    "missing": null,
+    "id": "p01-v1.1.0",
+    "poster": "models/robots/p01-v1.1.0.png",
+    "view": [
+     0.55,
+     0.35,
+     1
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "tag": "P01-v1.0.0",
+    "sentence": "Erster fertiger Entwurf mit Gesicht am Handgelenk und glatter Hülle.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P01-B",
+    "glb": "models/robots/p01-v1.0.0.glb",
+    "missing": null,
+    "id": "p01-v1.0.0",
+    "poster": "models/robots/p01-v1.0.0.png",
+    "view": [
+     0.55,
+     0.35,
+     1
+    ]
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-18",
+    "tag": "P01-v0.2.0",
+    "sentence": "Designkonzept in drei Varianten A, B und C nach der Designsprache.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P01-B",
+    "glb": "models/robots/p01-v0.2.0.glb",
+    "missing": null,
+    "id": "p01-v0.2.0",
+    "poster": "models/robots/p01-v0.2.0.png",
+    "view": [
+     0.55,
+     0.35,
+     1
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-12",
+    "tag": "P01-v0.1.0",
+    "sentence": "Erstes Modell des Tischarms mit drei Gelenken, Lasten gerechnet.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p01-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p01-konstruktion",
+   "glb": "models/robots/p01.glb",
+   "poster": "models/robots/p01.png",
+   "view": [
+    0.55,
+    0.5,
+    -1
+   ]
   },
-  {
-    "id": "P02",
-    "name": "Inspektionsquadrokopter",
-    "purpose": "Rahmenentwurf für zivile Inspektion und Forschung.",
-    "doc": "products/P02-drohne/PRD.md",
-    "cells": [
-      "Z1 Motoren",
-      "Z3 Montage",
-      "Z5 Elektronik",
-      "Z6 Akku"
-    ],
-    "note": "Die Zahlen gelten für den Rahmen aus PETG ohne Verkleidung und ohne Nutzlast, bei Windstille. Mit Verkleidung wiegt die Drohne rechnerisch 3,64 kg und schwebt 14,3 Minuten. Das Ziel von 15 Minuten verfehlt sie damit.",
-    "metrics": [
-      {
-        "label": "Abflugmasse (PETG)",
-        "display": "3.372,3 g",
-        "value": 3372.3,
-        "source": {
-          "file": "products/P02-drohne/PRD.md",
-          "key": "Abflugmasse / PETG"
-        }
-      },
-      {
-        "label": "Nutzlast",
-        "display": "keine vorgesehen",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Motoren",
-        "display": "4",
-        "value": 4,
-        "source": {
-          "file": "products/P02-drohne/frame.yaml",
-          "key": "layout.rotor_count"
-        }
-      },
-      {
-        "label": "Motortyp",
-        "display": "BLDC-5010",
-        "value": "BLDC-5010",
-        "source": {
-          "file": "products/P02-drohne/sizing.yaml",
-          "key": "items.motor[0]"
-        }
-      },
-      {
-        "label": "Gelenke",
-        "display": "keine",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Akku",
-        "display": "6S1P P60C",
-        "value": "6S1P P60C",
-        "source": {
-          "file": "products/P02-drohne/sizing.yaml",
-          "key": "items.battery[0]"
-        }
-      },
-      {
-        "label": "Schwebezeit (PETG)",
-        "display": "15,82 min",
-        "value": 15.82,
-        "source": {
-          "file": "products/P02-drohne/PRD.md",
-          "key": "Schwebezeit / PETG"
-        }
-      },
-      {
-        "label": "Stückkosten (Plan)",
-        "display": "2.228,27 €",
-        "value": 2228.27,
-        "source": {
-          "file": "docs/stueckliste/STUECKLISTE.md",
-          "key": "P02 / Gesamtkosten"
-        }
-      },
-      {
-        "label": "Sätze/Woche A",
-        "display": "offen",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Ganze Sätze A",
-        "display": "offen",
-        "value": null,
-        "source": null
-      }
-    ],
-    "doc_id": "products-p02-drohne-prd",
-    "model": "p02",
+  "design": true
+ },
+ {
+  "id": "P02",
+  "name": "Inspektionsquadrokopter",
+  "purpose": "Rahmenentwurf für zivile Inspektion und Forschung.",
+  "cells": [
+   "Z1 Motoren",
+   "Z3 Montage",
+   "Z5 Elektronik",
+   "Z6 Akku"
+  ],
+  "note": "Die Zahlen gelten für den Rahmen aus PETG ohne Verkleidung und ohne Nutzlast, bei Windstille. Mit Verkleidung wiegt die Drohne rechnerisch 3,64 kg und schwebt 14,3 Minuten. Das Ziel von 15 Minuten verfehlt sie damit.",
+  "metrics": [
+   {
+    "label": "Abflugmasse (PETG)",
+    "display": "3.372,3 g",
+    "value": 3372.3
+   },
+   {
+    "label": "Nutzlast",
+    "display": "keine vorgesehen",
+    "value": null
+   },
+   {
+    "label": "Motoren",
+    "display": "4",
+    "value": 4
+   },
+   {
+    "label": "Motortyp",
+    "display": "BLDC-5010",
+    "value": "BLDC-5010"
+   },
+   {
+    "label": "Gelenke",
+    "display": "keine",
+    "value": null
+   },
+   {
+    "label": "Akku",
+    "display": "6S1P P60C",
+    "value": "6S1P P60C"
+   },
+   {
+    "label": "Schwebezeit (PETG)",
+    "display": "15,82 min",
+    "value": 15.82
+   },
+   {
+    "label": "Stückkosten (Plan)",
+    "display": "2.228,27 €",
+    "value": 2228.27
+   },
+   {
+    "label": "Sätze/Woche A",
+    "display": "offen",
+    "value": null
+   },
+   {
+    "label": "Ganze Sätze A",
+    "display": "offen",
+    "value": null
+   }
+  ],
+  "doc_id": "products-p02-drohne-prd",
+  "model": "p02",
+  "glb": "models/robots/p02-entwurf.glb",
+  "poster": "models/robots/p02-entwurf.png",
+  "view": [
+   1,
+   0.7,
+   0.6
+  ],
+  "viewer": "viewer.html?model=p02",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P02-v1.2.0",
+    "sentence": "Neue Gondel statt Korb.",
+    "picture": null,
+    "newest": true,
+    "corrected": null,
+    "variant": "P02-A",
     "glb": "models/robots/p02-entwurf.glb",
+    "missing": null,
     "poster": "models/robots/p02-entwurf.png",
     "view": [
-      1,
-      0.7,
-      0.6
+     1,
+     0.7,
+     0.6
     ],
-    "viewer": "viewer.html?model=p02",
-    "stands": [
-      {
-        "version": "1.2.0",
-        "date": "2026-12-21",
-        "tag": "P02-v1.2.0",
-        "sentence": "Neue Gondel statt Korb.",
-        "picture": null,
-        "newest": true,
-        "corrected": null,
-        "variant": "P02-A",
-        "glb": "models/robots/p02-entwurf.glb",
-        "missing": null,
-        "poster": "models/robots/p02-entwurf.png",
-        "view": [
-          1,
-          0.7,
-          0.6
-        ],
-        "id": "p02",
-        "released": true
-      },
-      {
-        "version": "1.1.0",
-        "date": "2026-12-20",
-        "tag": "P02-v1.1.0",
-        "sentence": "Schalen auf der Unterseite und Lichter.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P02-A",
-        "glb": "models/robots/p02-v1.1.0.glb",
-        "missing": null,
-        "id": "p02-v1.1.0",
-        "poster": "models/robots/p02-v1.1.0.png",
-        "view": [
-          1,
-          0.7,
-          0.6
-        ]
-      },
-      {
-        "version": "1.0.1",
-        "date": "2026-12-20",
-        "tag": "P02-v1.0.1",
-        "sentence": "Beschreibung ergänzt, Modell unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P02-A",
-        "glb": "models/robots/p02-v1.0.1.glb",
-        "missing": null,
-        "id": "p02-v1.0.1",
-        "poster": "models/robots/p02-v1.0.1.png",
-        "view": [
-          1,
-          0.7,
-          0.6
-        ]
-      },
-      {
-        "version": "1.0.0",
-        "date": "2026-12-19",
-        "tag": "P02-v1.0.0",
-        "sentence": "Erster Entwurf der Verkleidung als Designstudie, nicht gebaut.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P02-A",
-        "glb": "models/robots/p02-v1.0.0.glb",
-        "missing": null,
-        "id": "p02-v1.0.0",
-        "poster": "models/robots/p02-v1.0.0.png",
-        "view": [
-          1,
-          0.7,
-          0.6
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "date": "2026-12-19",
-        "tag": "P02-v0.7.1",
-        "sentence": "Antriebs- und Energiedaten korrigiert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.7.1"
-      },
-      {
-        "version": "0.7.0",
-        "date": "2026-12-18",
-        "tag": "P02-v0.7.0",
-        "sentence": "Motor mit Aluminiumglocke und Stahlring gewählt, gerechnet und noch nicht gefertigt.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.7.0"
-      },
-      {
-        "version": "0.6.1",
-        "date": "2026-12-17",
-        "tag": "P02-v0.6.1",
-        "sentence": "Mit schwererer Stahlglocke gerechnet.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.6.1"
-      },
-      {
-        "version": "0.6.0",
-        "date": "2026-12-15",
-        "tag": "P02-v0.6.0",
-        "sentence": "Neues Ziel für den Prototyp: Schub mindestens das 1,8-Fache des Gewichts.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.6.0"
-      },
-      {
-        "version": "0.5.0",
-        "date": "2026-12-12",
-        "tag": "P02-v0.5.0",
-        "sentence": "Vergleich der Antriebe als Diagramm.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.5.0"
-      },
-      {
-        "version": "0.4.0",
-        "date": "2026-12-12",
-        "tag": "P02-v0.4.0",
-        "sentence": "Varianten des Motors verglichen.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.4.0"
-      },
-      {
-        "version": "0.3.0",
-        "date": "2026-12-12",
-        "tag": "P02-v0.3.0",
-        "sentence": "Plan für den späteren Ersatz einzelner Zukaufteile.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.3.0"
-      },
-      {
-        "version": "0.2.1",
-        "date": "2026-12-12",
-        "tag": "P02-v0.2.1",
-        "sentence": "Lizenzen der Zukaufteile nachgetragen.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.2.1"
-      },
-      {
-        "version": "0.2.0",
-        "date": "2026-12-12",
-        "tag": "P02-v0.2.0",
-        "sentence": "Motoren und Rechnung zur Auslegung ergänzt.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.2.0"
-      },
-      {
-        "version": "0.1.0",
-        "date": "2026-12-12",
-        "tag": "P02-v0.1.0",
-        "sentence": "Erstes Modell des Rahmens.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p02-v0.1.0"
-      }
-    ],
-    "construction": {
-      "id": "p02-konstruktion",
-      "glb": "models/robots/p02.glb",
-      "poster": "models/robots/p02.png",
-      "view": [
-        0.24,
-        0.82,
-        1
-      ]
-    },
-    "design": true
+    "id": "p02",
+    "released": true
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P02-v1.1.0",
+    "sentence": "Schalen auf der Unterseite und Lichter.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P02-A",
+    "glb": "models/robots/p02-v1.1.0.glb",
+    "missing": null,
+    "id": "p02-v1.1.0",
+    "poster": "models/robots/p02-v1.1.0.png",
+    "view": [
+     1,
+     0.7,
+     0.6
+    ]
+   },
+   {
+    "version": "1.0.1",
+    "date": "2026-12-20",
+    "tag": "P02-v1.0.1",
+    "sentence": "Beschreibung ergänzt, Modell unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P02-A",
+    "glb": "models/robots/p02-v1.0.1.glb",
+    "missing": null,
+    "id": "p02-v1.0.1",
+    "poster": "models/robots/p02-v1.0.1.png",
+    "view": [
+     1,
+     0.7,
+     0.6
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "tag": "P02-v1.0.0",
+    "sentence": "Erster Entwurf der Verkleidung als Designstudie, nicht gebaut.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P02-A",
+    "glb": "models/robots/p02-v1.0.0.glb",
+    "missing": null,
+    "id": "p02-v1.0.0",
+    "poster": "models/robots/p02-v1.0.0.png",
+    "view": [
+     1,
+     0.7,
+     0.6
+    ]
+   },
+   {
+    "version": "0.7.1",
+    "date": "2026-12-19",
+    "tag": "P02-v0.7.1",
+    "sentence": "Antriebs- und Energiedaten korrigiert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.7.1"
+   },
+   {
+    "version": "0.7.0",
+    "date": "2026-12-18",
+    "tag": "P02-v0.7.0",
+    "sentence": "Motor mit Aluminiumglocke und Stahlring gewählt, gerechnet und noch nicht gefertigt.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.7.0"
+   },
+   {
+    "version": "0.6.1",
+    "date": "2026-12-17",
+    "tag": "P02-v0.6.1",
+    "sentence": "Mit schwererer Stahlglocke gerechnet.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.6.1"
+   },
+   {
+    "version": "0.6.0",
+    "date": "2026-12-15",
+    "tag": "P02-v0.6.0",
+    "sentence": "Neues Ziel für den Prototyp: Schub mindestens das 1,8-Fache des Gewichts.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.6.0"
+   },
+   {
+    "version": "0.5.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.5.0",
+    "sentence": "Vergleich der Antriebe als Diagramm.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.5.0"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.4.0",
+    "sentence": "Varianten des Motors verglichen.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.4.0"
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.3.0",
+    "sentence": "Plan für den späteren Ersatz einzelner Zukaufteile.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.3.0"
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-12-12",
+    "tag": "P02-v0.2.1",
+    "sentence": "Lizenzen der Zukaufteile nachgetragen.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.2.1"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.2.0",
+    "sentence": "Motoren und Rechnung zur Auslegung ergänzt.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.1.0",
+    "sentence": "Erstes Modell des Rahmens.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p02-konstruktion",
+   "glb": "models/robots/p02.glb",
+   "poster": "models/robots/p02.png",
+   "view": [
+    0.24,
+    0.82,
+    1
+   ]
   },
-  {
-    "id": "P03",
-    "name": "Mobiler Logistikroboter",
-    "purpose": "R2 ist das druckbare Fahrgestell für eine Transportbox im Innenbetrieb.",
-    "doc": "products/P03-mobiler-roboter/PRD.md",
-    "cells": [
-      "Z1 Motoren",
-      "Z2 Aktuatoren",
-      "Z4 Montage (Annahme)",
-      "Z5 Regler",
-      "Z6 Akku"
-    ],
-    "note": "Die Nutzlast gilt zusätzlich zur Transportbox. Die Stückkosten stammen aus der Stückliste. Die Z4-Montage ist eine Planannahme.",
-    "metrics": [
-      {
-        "label": "Leermasse",
-        "display": "13,360 kg",
-        "value": 13.3597527087,
-        "source": {
-          "file": "products/P03-mobiler-roboter/urdf/p03.urdf",
-          "key": "sum(/robot/link/inertial/mass/@value)"
-        }
-      },
-      {
-        "label": "Nutzlast",
-        "display": "10 kg",
-        "value": 10,
-        "source": {
-          "file": "products/P03-mobiler-roboter/support.yaml",
-          "key": "analysis.payload_kg"
-        }
-      },
-      {
-        "label": "Aktive Gelenke",
-        "display": "2",
-        "value": 2,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P03 / Z2-Gelenke"
-        }
-      },
-      {
-        "label": "Aktuator je Gelenk",
-        "display": "Aktuator S",
-        "value": "Aktuator S",
-        "source": {
-          "file": "products/P03-mobiler-roboter/drive.yaml",
-          "key": "catalog.drive_core.label"
-        }
-      },
-      {
-        "label": "Akku",
-        "display": "12S-Schutzpack mit BMS",
-        "value": "12S-Schutzpack mit BMS",
-        "source": {
-          "file": "products/P03-mobiler-roboter/frame.yaml",
-          "key": "frame.catalog.battery_pack.label"
-        }
-      },
-      {
-        "label": "Laufzeit",
-        "display": "offen",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Stückkosten (Plan)",
-        "display": "1.519,77 €",
-        "value": 1519.77,
-        "source": {
-          "file": "docs/stueckliste/STUECKLISTE.md",
-          "key": "P03 / Gesamtkosten"
-        }
-      },
-      {
-        "label": "Sätze/Woche A",
-        "display": "10,11",
-        "value": 10.11,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P03 / Sätze/Woche A"
-        }
-      },
-      {
-        "label": "Ganze Sätze A",
-        "display": "10",
-        "value": 10,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P03 / Ganze Sätze A"
-        }
-      }
-    ],
-    "doc_id": "products-p03-mobiler-roboter-prd",
-    "model": "p03",
+  "design": true
+ },
+ {
+  "id": "P03",
+  "name": "Mobiler Logistikroboter",
+  "purpose": "R2 ist das druckbare Fahrgestell für eine Transportbox im Innenbetrieb.",
+  "cells": [
+   "Z1 Motoren",
+   "Z2 Aktuatoren",
+   "Z4 Montage (Annahme)",
+   "Z5 Regler",
+   "Z6 Akku"
+  ],
+  "note": "Die Nutzlast gilt zusätzlich zur Transportbox. Die Stückkosten stammen aus der Stückliste. Die Z4-Montage ist eine Planannahme.",
+  "metrics": [
+   {
+    "label": "Leermasse",
+    "display": "13,360 kg",
+    "value": 13.3597527087
+   },
+   {
+    "label": "Nutzlast",
+    "display": "10 kg",
+    "value": 10
+   },
+   {
+    "label": "Aktive Gelenke",
+    "display": "2",
+    "value": 2
+   },
+   {
+    "label": "Aktuator je Gelenk",
+    "display": "Aktuator S",
+    "value": "Aktuator S"
+   },
+   {
+    "label": "Akku",
+    "display": "12S-Schutzpack mit BMS",
+    "value": "12S-Schutzpack mit BMS"
+   },
+   {
+    "label": "Laufzeit",
+    "display": "offen",
+    "value": null
+   },
+   {
+    "label": "Stückkosten (Plan)",
+    "display": "1.519,77 €",
+    "value": 1519.77
+   },
+   {
+    "label": "Sätze/Woche A",
+    "display": "10,11",
+    "value": 10.11
+   },
+   {
+    "label": "Ganze Sätze A",
+    "display": "10",
+    "value": 10
+   }
+  ],
+  "doc_id": "products-p03-mobiler-roboter-prd",
+  "model": "p03",
+  "glb": "models/robots/p03-entwurf.glb",
+  "poster": "models/robots/p03-entwurf.png",
+  "view": [
+   1,
+   0.5,
+   0.8
+  ],
+  "viewer": "viewer.html?model=p03",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P03-v1.2.0",
+    "sentence": "Not-Halt in einer Mulde, schmalere Heckleuchte, Licht als Fuge.",
+    "picture": null,
+    "newest": true,
+    "corrected": "2026-12-23",
+    "variant": "P03-A",
     "glb": "models/robots/p03-entwurf.glb",
+    "missing": null,
     "poster": "models/robots/p03-entwurf.png",
     "view": [
-      1,
-      0.5,
-      0.8
+     1,
+     0.5,
+     0.8
     ],
-    "viewer": "viewer.html?model=p03",
-    "stands": [
-      {
-        "version": "1.2.0",
-        "date": "2026-12-20",
-        "tag": "P03-v1.2.0",
-        "sentence": "Not-Halt in einer Mulde, schmalere Heckleuchte, Licht als Fuge.",
-        "picture": null,
-        "newest": true,
-        "corrected": "2026-12-23",
-        "variant": "P03-A",
-        "glb": "models/robots/p03-entwurf.glb",
-        "missing": null,
-        "poster": "models/robots/p03-entwurf.png",
-        "view": [
-          1,
-          0.5,
-          0.8
-        ],
-        "id": "p03",
-        "released": false
-      },
-      {
-        "version": "1.2.0",
-        "date": "2026-12-20",
-        "tag": "P03-v1.2.0",
-        "sentence": "Not-Halt in einer Mulde, schmalere Heckleuchte, Licht als Fuge.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P03-A",
-        "glb": "models/robots/p03-v1.2.0.glb",
-        "missing": null,
-        "id": "p03-v1.2.0",
-        "poster": "models/robots/p03-v1.2.0.png",
-        "view": [
-          1,
-          0.5,
-          0.8
-        ]
-      },
-      {
-        "version": "1.1.1",
-        "date": "2026-12-20",
-        "tag": "P03-v1.1.1",
-        "sentence": "Rechnung zum Transport nachgeführt, Modell unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P03-A",
-        "glb": "models/robots/p03-v1.1.1.glb",
-        "missing": null,
-        "id": "p03-v1.1.1",
-        "poster": "models/robots/p03-v1.1.1.png",
-        "view": [
-          1,
-          0.5,
-          0.8
-        ]
-      },
-      {
-        "version": "1.1.0",
-        "date": "2026-12-20",
-        "tag": "P03-v1.1.0",
-        "sentence": "Stoßband als Gummi, Bug weniger kantig, Kappen auf den Naben.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P03-A",
-        "glb": "models/robots/p03-v1.1.0.glb",
-        "missing": null,
-        "id": "p03-v1.1.0",
-        "poster": "models/robots/p03-v1.1.0.png",
-        "view": [
-          1,
-          0.5,
-          0.8
-        ]
-      },
-      {
-        "version": "1.0.0",
-        "date": "2026-12-19",
-        "tag": "P03-v1.0.0",
-        "sentence": "Erste Verkleidung über dem unveränderten Fahrgestell.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P03-A",
-        "glb": "models/robots/p03-v1.0.0.glb",
-        "missing": null,
-        "id": "p03-v1.0.0",
-        "poster": "models/robots/p03-v1.0.0.png",
-        "view": [
-          1,
-          0.5,
-          0.8
-        ]
-      },
-      {
-        "version": "0.5.0",
-        "date": "2026-12-17",
-        "tag": "P03-v0.5.0",
-        "sentence": "Antrieb mit derselben Wicklung gerechnet wie beim Roboterarm.",
-        "picture": {
-          "src": "versions/P03-v0.5.0/products/P03-mobiler-roboter/urdf/p03_views.png",
-          "label": "Technische Ansichten"
-        },
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.5.0"
-      },
-      {
-        "version": "0.4.0",
-        "date": "2026-12-17",
-        "tag": "P03-v0.4.0",
-        "sentence": "Phasenleitungen im Radmodul folgen dem Weg des Aktuators S und halten Abstand zur Stahlglocke.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.4.0"
-      },
-      {
-        "version": "0.3.1",
-        "date": "2026-12-16",
-        "tag": "P03-v0.3.1",
-        "sentence": "Modell für die Webseite bereitgestellt, Form unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.3.1"
-      },
-      {
-        "version": "0.3.0",
-        "date": "2026-12-16",
-        "tag": "P03-v0.3.0",
-        "sentence": "Eurobox-Transport zwischen Containern im Zwilling mit Fahrdynamik, Akkubilanz und Materialfluss.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.3.0"
-      },
-      {
-        "version": "0.2.2",
-        "date": "2026-12-15",
-        "tag": "P03-v0.2.2",
-        "sentence": "Auswertung der Fahrt über die Rampe ergänzt, Modell unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.2.2"
-      },
-      {
-        "version": "0.2.1",
-        "date": "2026-12-13",
-        "tag": "P03-v0.2.1",
-        "sentence": "Simulationsmodell bereinigt, Form unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.2.1"
-      },
-      {
-        "version": "0.2.0",
-        "date": "2026-12-12",
-        "tag": "P03-v0.2.0",
-        "sentence": "Bewegungsmodell für die Simulation ergänzt.",
-        "picture": {
-          "src": "versions/P03-v0.2.0/products/P03-mobiler-roboter/urdf/p03_views.png",
-          "label": "Technische Ansichten"
-        },
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.2.0"
-      },
-      {
-        "version": "0.1.0",
-        "date": "2026-12-12",
-        "tag": "P03-v0.1.0",
-        "sentence": "Erstes Fahrgestell mit zwei Antriebsrädern, Lenkrollen und Frontkamera.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p03-v0.1.0"
-      }
-    ],
-    "construction": {
-      "id": "p03-konstruktion",
-      "glb": "models/robots/p03.glb",
-      "poster": "models/robots/p03.png",
-      "view": [
-        0.8,
-        0.58,
-        1
-      ]
+    "id": "p03",
+    "released": false
+   },
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P03-v1.2.0",
+    "sentence": "Not-Halt in einer Mulde, schmalere Heckleuchte, Licht als Fuge.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "models/robots/p03-v1.2.0.glb",
+    "missing": null,
+    "id": "p03-v1.2.0",
+    "poster": "models/robots/p03-v1.2.0.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.1",
+    "date": "2026-12-20",
+    "tag": "P03-v1.1.1",
+    "sentence": "Rechnung zum Transport nachgeführt, Modell unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "models/robots/p03-v1.1.1.glb",
+    "missing": null,
+    "id": "p03-v1.1.1",
+    "poster": "models/robots/p03-v1.1.1.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P03-v1.1.0",
+    "sentence": "Stoßband als Gummi, Bug weniger kantig, Kappen auf den Naben.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "models/robots/p03-v1.1.0.glb",
+    "missing": null,
+    "id": "p03-v1.1.0",
+    "poster": "models/robots/p03-v1.1.0.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "tag": "P03-v1.0.0",
+    "sentence": "Erste Verkleidung über dem unveränderten Fahrgestell.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "models/robots/p03-v1.0.0.glb",
+    "missing": null,
+    "id": "p03-v1.0.0",
+    "poster": "models/robots/p03-v1.0.0.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "0.5.0",
+    "date": "2026-12-17",
+    "tag": "P03-v0.5.0",
+    "sentence": "Antrieb mit derselben Wicklung gerechnet wie beim Roboterarm.",
+    "picture": {
+     "src": "versions/P03-v0.5.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "label": "Technische Ansichten"
     },
-    "design": true
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.5.0"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-17",
+    "tag": "P03-v0.4.0",
+    "sentence": "Phasenleitungen im Radmodul folgen dem Weg des Aktuators S und halten Abstand zur Stahlglocke.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.4.0"
+   },
+   {
+    "version": "0.3.1",
+    "date": "2026-12-16",
+    "tag": "P03-v0.3.1",
+    "sentence": "Modell für die Webseite bereitgestellt, Form unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.3.1"
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-16",
+    "tag": "P03-v0.3.0",
+    "sentence": "Eurobox-Transport zwischen Containern im Zwilling mit Fahrdynamik, Akkubilanz und Materialfluss.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.3.0"
+   },
+   {
+    "version": "0.2.2",
+    "date": "2026-12-15",
+    "tag": "P03-v0.2.2",
+    "sentence": "Auswertung der Fahrt über die Rampe ergänzt, Modell unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.2.2"
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-12-13",
+    "tag": "P03-v0.2.1",
+    "sentence": "Simulationsmodell bereinigt, Form unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.2.1"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-12",
+    "tag": "P03-v0.2.0",
+    "sentence": "Bewegungsmodell für die Simulation ergänzt.",
+    "picture": {
+     "src": "versions/P03-v0.2.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "label": "Technische Ansichten"
+    },
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-12",
+    "tag": "P03-v0.1.0",
+    "sentence": "Erstes Fahrgestell mit zwei Antriebsrädern, Lenkrollen und Frontkamera.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p03-konstruktion",
+   "glb": "models/robots/p03.glb",
+   "poster": "models/robots/p03.png",
+   "view": [
+    0.8,
+    0.58,
+    1
+   ]
   },
-  {
-    "id": "P04",
-    "name": "Vierbeiniger Laufroboter",
-    "purpose": "P04 soll zivile Inspektionen und den Transport fest gesicherter Ausrüstung in unebenem Gelände und auf Treppen ermöglichen.",
-    "doc": "products/P04-laufroboter/PRD.md",
-    "cells": [
-      "Z1 Motoren",
-      "Z2 Aktuatoren",
-      "Z4 Montage (Plan)",
-      "Z5 Regler",
-      "Z6 Akku"
-    ],
-    "note": "Konzept. Der Aktuator S ist selbst im Stand zu schwach. Die Satzrate setzt einen stärkeren Nachfolger bei gleichem Takt voraus.",
-    "metrics": [
-      {
-        "label": "Leermasse (Budget)",
-        "display": "22,984 kg",
-        "value": 22.984000000000005,
-        "source": {
-          "file": "products/P04-laufroboter/sizing.py",
-          "key": "size(config).empty_kg"
-        }
-      },
-      {
-        "label": "Nutzlastziel",
-        "display": "2 kg",
-        "value": 2.0,
-        "source": {
-          "file": "products/P04-laufroboter/sizing.yaml",
-          "key": "payload_kg"
-        }
-      },
-      {
-        "label": "Aktive Gelenke",
-        "display": "12",
-        "value": 12,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P04 / Z2-Gelenke"
-        }
-      },
-      {
-        "label": "Referenz je Gelenk",
-        "display": "Aktuator S",
-        "value": "Aktuator S",
-        "source": {
-          "file": "products/P04-laufroboter/PRD.md",
-          "key": "Entscheidung / Aktuator"
-        }
-      },
-      {
-        "label": "Akku nutzbar",
-        "display": "155,52 Wh",
-        "value": 155.51999999999998,
-        "source": {
-          "file": "products/P04-laufroboter/sizing.py",
-          "key": "size(config).pack.usable_wh"
-        }
-      },
-      {
-        "label": "Laufzeit (Budget)",
-        "display": "23,33 min",
-        "value": 23.327999999999996,
-        "source": {
-          "file": "products/P04-laufroboter/sizing.py",
-          "key": "size(config).minutes"
-        }
-      },
-      {
-        "label": "Stückkosten (Plan)",
-        "display": "offen",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Sätze/Woche A",
-        "display": "1,69",
-        "value": 1.69,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P04 / Sätze/Woche A"
-        }
-      },
-      {
-        "label": "Ganze Sätze A",
-        "display": "1",
-        "value": 1,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P04 / Ganze Sätze A"
-        }
-      }
-    ],
-    "doc_id": "products-p04-laufroboter-prd",
-    "model": "p04",
+  "design": true
+ },
+ {
+  "id": "P04",
+  "name": "Vierbeiniger Laufroboter",
+  "purpose": "P04 soll zivile Inspektionen und den Transport fest gesicherter Ausrüstung in unebenem Gelände und auf Treppen ermöglichen.",
+  "cells": [
+   "Z1 Motoren",
+   "Z2 Aktuatoren",
+   "Z4 Montage (Plan)",
+   "Z5 Regler",
+   "Z6 Akku"
+  ],
+  "note": "Konzept. Der Aktuator S ist selbst im Stand zu schwach. Die Zahl der Gelenksätze gilt nur, wenn ein stärkeres Gelenk gleich schnell gebaut werden kann. Dieses Gelenk gibt es noch nicht.",
+  "metrics": [
+   {
+    "label": "Leermasse (Budget)",
+    "display": "22,984 kg",
+    "value": 22.984000000000005
+   },
+   {
+    "label": "Nutzlastziel",
+    "display": "2 kg",
+    "value": 2.0
+   },
+   {
+    "label": "Aktive Gelenke",
+    "display": "12",
+    "value": 12
+   },
+   {
+    "label": "Referenz je Gelenk",
+    "display": "Aktuator S",
+    "value": "Aktuator S"
+   },
+   {
+    "label": "Akku nutzbar",
+    "display": "155,52 Wh",
+    "value": 155.51999999999998
+   },
+   {
+    "label": "Laufzeit (Budget)",
+    "display": "23,33 min",
+    "value": 23.327999999999996
+   },
+   {
+    "label": "Stückkosten (Plan)",
+    "display": "offen",
+    "value": null
+   },
+   {
+    "label": "Sätze/Woche A",
+    "display": "1,69",
+    "value": 1.69
+   },
+   {
+    "label": "Ganze Sätze A",
+    "display": "1",
+    "value": 1
+   }
+  ],
+  "doc_id": "products-p04-laufroboter-prd",
+  "model": "p04",
+  "glb": "models/robots/p04-entwurf.glb",
+  "poster": "models/robots/p04-entwurf.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ],
+  "viewer": "viewer.html?model=p04",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.2.0",
+    "sentence": "Geschlossene Schultern, schmalerer Hals, Not-Halt als Pilzknopf.",
+    "picture": null,
+    "newest": true,
+    "corrected": "2026-12-24",
+    "variant": "P04-B",
     "glb": "models/robots/p04-entwurf.glb",
+    "missing": null,
     "poster": "models/robots/p04-entwurf.png",
     "view": [
-      1,
-      0.4,
-      0.8
+     1,
+     0.4,
+     0.8
     ],
-    "viewer": "viewer.html?model=p04",
-    "stands": [
-      {
-        "version": "1.2.0",
-        "date": "2026-12-20",
-        "tag": "P04-v1.2.0",
-        "sentence": "Geschlossene Schultern, schmalerer Hals, Not-Halt als Pilzknopf.",
-        "picture": null,
-        "newest": true,
-        "corrected": "2026-12-24",
-        "variant": "P04-B",
-        "glb": "models/robots/p04-entwurf.glb",
-        "missing": null,
-        "poster": "models/robots/p04-entwurf.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ],
-        "id": "p04",
-        "released": false
-      },
-      {
-        "version": "1.2.0",
-        "date": "2026-12-20",
-        "tag": "P04-v1.2.0",
-        "sentence": "Geschlossene Schultern, schmalerer Hals, Not-Halt als Pilzknopf.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P04-B",
-        "glb": "models/robots/p04-v1.2.0.glb",
-        "missing": null,
-        "id": "p04-v1.2.0",
-        "poster": "models/robots/p04-v1.2.0.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ]
-      },
-      {
-        "version": "1.1.1",
-        "date": "2026-12-20",
-        "tag": "P04-v1.1.1",
-        "sentence": "Prüfung der Rechnung angepasst, Auslegung unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P04-B",
-        "glb": "models/robots/p04-v1.1.1.glb",
-        "missing": null,
-        "id": "p04-v1.1.1",
-        "poster": "models/robots/p04-v1.1.1.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ]
-      },
-      {
-        "version": "1.1.0",
-        "date": "2026-12-20",
-        "tag": "P04-v1.1.0",
-        "sentence": "Neue Form an Bein und Kinn, Gitter in der Farbe der Schale.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P04-B",
-        "glb": "models/robots/p04-v1.1.0.glb",
-        "missing": null,
-        "id": "p04-v1.1.0",
-        "poster": "models/robots/p04-v1.1.0.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ]
-      },
-      {
-        "version": "1.0.1",
-        "date": "2026-12-20",
-        "tag": "P04-v1.0.1",
-        "sentence": "Beschreibung ergänzt, Modell unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P04-B",
-        "glb": "models/robots/p04-v1.0.1.glb",
-        "missing": null,
-        "id": "p04-v1.0.1",
-        "poster": "models/robots/p04-v1.0.1.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ]
-      },
-      {
-        "version": "1.0.0",
-        "date": "2026-12-20",
-        "tag": "P04-v1.0.0",
-        "sentence": "Erster fertiger Entwurf in Salbeigrün.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P04-B",
-        "glb": "models/robots/p04-v1.0.0.glb",
-        "missing": null,
-        "id": "p04-v1.0.0",
-        "poster": "models/robots/p04-v1.0.0.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "date": "2026-12-19",
-        "tag": "P04-v0.7.1",
-        "sentence": "Berichte nachgeführt.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P04-B",
-        "glb": "models/robots/p04-v0.7.1.glb",
-        "missing": null,
-        "id": "p04-v0.7.1",
-        "poster": "models/robots/p04-v0.7.1.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "date": "2026-12-18",
-        "tag": "P04-v0.7.0",
-        "sentence": "Zwei Entwürfe im Vergleich, der zweite wird empfohlen.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P04-B",
-        "glb": "models/robots/p04-v0.7.0.glb",
-        "missing": null,
-        "id": "p04-v0.7.0",
-        "poster": "models/robots/p04-v0.7.0.png",
-        "view": [
-          1,
-          0.4,
-          0.8
-        ]
-      },
-      {
-        "version": "0.6.1",
-        "date": "2026-12-18",
-        "tag": "P04-v0.6.1",
-        "sentence": "Auslegung liest gemeinsame Daten, Zahlen unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.6.1"
-      },
-      {
-        "version": "0.6.0",
-        "date": "2026-12-16",
-        "tag": "P04-v0.6.0",
-        "sentence": "Physiksimulation mit einem leichteren Gelenk wiederholt.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.6.0"
-      },
-      {
-        "version": "0.5.0",
-        "date": "2026-12-16",
-        "tag": "P04-v0.5.0",
-        "sentence": "Kosten je Stück geschätzt.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.5.0"
-      },
-      {
-        "version": "0.4.0",
-        "date": "2026-12-16",
-        "tag": "P04-v0.4.0",
-        "sentence": "Stehen, Traben, Aufstehen und eine Stufe in der Physiksimulation gerechnet.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.4.0"
-      },
-      {
-        "version": "0.3.0",
-        "date": "2026-12-16",
-        "tag": "P04-v0.3.0",
-        "sentence": "Ein stärkeres Gelenk für Laufroboter und Humanoid gerechnet.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.3.0"
-      },
-      {
-        "version": "0.2.1",
-        "date": "2026-12-16",
-        "tag": "P04-v0.2.1",
-        "sentence": "Reihenfolge der Montage geplant, Modell unverändert.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.2.1"
-      },
-      {
-        "version": "0.2.0",
-        "date": "2026-12-15",
-        "tag": "P04-v0.2.0",
-        "sentence": "Erster 3D-Vorentwurf des Laufroboters.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.2.0"
-      },
-      {
-        "version": "0.1.0",
-        "date": "2026-12-15",
-        "tag": "P04-v0.1.0",
-        "sentence": "Konzeptrechnung für den Laufroboter mit zwölf Gelenken. Das heutige Gelenk ist zu schwach.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p04-v0.1.0"
-      }
-    ],
-    "construction": {
-      "id": "p04-konstruktion",
-      "glb": "models/robots/p04.glb",
-      "poster": "models/robots/p04.png",
-      "view": [
-        0.65,
-        0.42,
-        1
-      ]
-    },
-    "design": true
+    "id": "p04",
+    "released": false
+   },
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.2.0",
+    "sentence": "Geschlossene Schultern, schmalerer Hals, Not-Halt als Pilzknopf.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "models/robots/p04-v1.2.0.glb",
+    "missing": null,
+    "id": "p04-v1.2.0",
+    "poster": "models/robots/p04-v1.2.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.1",
+    "date": "2026-12-20",
+    "tag": "P04-v1.1.1",
+    "sentence": "Prüfung der Rechnung angepasst, Auslegung unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "models/robots/p04-v1.1.1.glb",
+    "missing": null,
+    "id": "p04-v1.1.1",
+    "poster": "models/robots/p04-v1.1.1.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.1.0",
+    "sentence": "Neue Form an Bein und Kinn, Gitter in der Farbe der Schale.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "models/robots/p04-v1.1.0.glb",
+    "missing": null,
+    "id": "p04-v1.1.0",
+    "poster": "models/robots/p04-v1.1.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.0.1",
+    "date": "2026-12-20",
+    "tag": "P04-v1.0.1",
+    "sentence": "Beschreibung ergänzt, Modell unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "models/robots/p04-v1.0.1.glb",
+    "missing": null,
+    "id": "p04-v1.0.1",
+    "poster": "models/robots/p04-v1.0.1.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.0.0",
+    "sentence": "Erster fertiger Entwurf in Salbeigrün.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "models/robots/p04-v1.0.0.glb",
+    "missing": null,
+    "id": "p04-v1.0.0",
+    "poster": "models/robots/p04-v1.0.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "0.7.1",
+    "date": "2026-12-19",
+    "tag": "P04-v0.7.1",
+    "sentence": "Berichte nachgeführt.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "models/robots/p04-v0.7.1.glb",
+    "missing": null,
+    "id": "p04-v0.7.1",
+    "poster": "models/robots/p04-v0.7.1.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "0.7.0",
+    "date": "2026-12-18",
+    "tag": "P04-v0.7.0",
+    "sentence": "Zwei Entwürfe im Vergleich, der zweite wird empfohlen.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "models/robots/p04-v0.7.0.glb",
+    "missing": null,
+    "id": "p04-v0.7.0",
+    "poster": "models/robots/p04-v0.7.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "0.6.1",
+    "date": "2026-12-18",
+    "tag": "P04-v0.6.1",
+    "sentence": "Auslegung liest gemeinsame Daten, Zahlen unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.6.1"
+   },
+   {
+    "version": "0.6.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.6.0",
+    "sentence": "Physiksimulation mit einem leichteren Gelenk wiederholt.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.6.0"
+   },
+   {
+    "version": "0.5.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.5.0",
+    "sentence": "Kosten je Stück geschätzt.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.5.0"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.4.0",
+    "sentence": "Stehen, Traben, Aufstehen und eine Stufe in der Physiksimulation gerechnet.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.4.0"
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.3.0",
+    "sentence": "Ein stärkeres Gelenk für Laufroboter und Humanoid gerechnet.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.3.0"
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-12-16",
+    "tag": "P04-v0.2.1",
+    "sentence": "Reihenfolge der Montage geplant, Modell unverändert.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.2.1"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-15",
+    "tag": "P04-v0.2.0",
+    "sentence": "Erster 3D-Vorentwurf des Laufroboters.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-15",
+    "tag": "P04-v0.1.0",
+    "sentence": "Konzeptrechnung für den Laufroboter mit zwölf Gelenken. Das heutige Gelenk ist zu schwach.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p04-konstruktion",
+   "glb": "models/robots/p04.glb",
+   "poster": "models/robots/p04.png",
+   "view": [
+    0.65,
+    0.42,
+    1
+   ]
   },
-  {
-    "id": "P05",
-    "name": "Humanoid für zivile Assistenz",
-    "purpose": "P05 soll leichte Teile in Werkstatt und Fabrik bereitstellen, in der Pflege Material ohne Patientenkontakt transportieren und als Plattform für Lehre und Forschung dienen.",
-    "doc": "products/P05-humanoid/PRD.md",
-    "cells": [
-      "Z1 Motoren",
-      "Z2 Aktuatoren",
-      "Z4 Montage (Plan)",
-      "Z5 Regler",
-      "Z6 Akku"
-    ],
-    "note": "Konzept. Der Aktuator S ist schon beim Aufstehen überlastet. Die Satzrate setzt einen stärkeren Nachfolger bei gleichem Takt voraus.",
-    "metrics": [
-      {
-        "label": "Leermasse (Budget)",
-        "display": "31,836 kg",
-        "value": 31.836,
-        "source": {
-          "file": "products/P05-humanoid/sizing.py",
-          "key": "calculate().empty_kg"
-        }
-      },
-      {
-        "label": "Nutzlastziel je Hand",
-        "display": "0,1 kg",
-        "value": 0.1,
-        "source": {
-          "file": "products/P05-humanoid/sizing.yaml",
-          "key": "payload_per_arm_kg"
-        }
-      },
-      {
-        "label": "Aktive Gelenke",
-        "display": "18",
-        "value": 18,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P05 / Z2-Gelenke"
-        }
-      },
-      {
-        "label": "Referenz je Gelenk",
-        "display": "Aktuator S",
-        "value": "Aktuator S",
-        "source": {
-          "file": "products/P05-humanoid/PRD.md",
-          "key": "Entscheidung / Aktuator"
-        }
-      },
-      {
-        "label": "Akku nutzbar",
-        "display": "129,60 Wh",
-        "value": 129.60000000000002,
-        "source": {
-          "file": "products/P05-humanoid/sizing.py",
-          "key": "calculate().energy.usable_wh"
-        }
-      },
-      {
-        "label": "Laufzeit (Budget)",
-        "display": "16,05 min",
-        "value": 16.051376146788993,
-        "source": {
-          "file": "products/P05-humanoid/sizing.py",
-          "key": "calculate().energy.minutes"
-        }
-      },
-      {
-        "label": "Stückkosten (Plan)",
-        "display": "offen",
-        "value": null,
-        "source": null
-      },
-      {
-        "label": "Sätze/Woche A",
-        "display": "1,12",
-        "value": 1.12,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P05 / Sätze/Woche A"
-        }
-      },
-      {
-        "label": "Ganze Sätze A",
-        "display": "1",
-        "value": 1,
-        "source": {
-          "file": "modules/Z2-aktuator/KAPAZITAET-ROBOTER.md",
-          "key": "P05 / Ganze Sätze A"
-        }
-      }
-    ],
-    "doc_id": "products-p05-humanoid-prd",
-    "model": "p05",
+  "design": true
+ },
+ {
+  "id": "P05",
+  "name": "Humanoid für zivile Assistenz",
+  "purpose": "P05 soll leichte Teile in Werkstatt und Fabrik bereitstellen, in der Pflege Material ohne Patientenkontakt transportieren und als Plattform für Lehre und Forschung dienen.",
+  "cells": [
+   "Z1 Motoren",
+   "Z2 Aktuatoren",
+   "Z4 Montage (Plan)",
+   "Z5 Regler",
+   "Z6 Akku"
+  ],
+  "note": "Konzept. Der Aktuator S ist schon beim Aufstehen überlastet. Die Zahl der Gelenksätze gilt nur, wenn ein stärkeres Gelenk gleich schnell gebaut werden kann. Dieses Gelenk gibt es noch nicht.",
+  "metrics": [
+   {
+    "label": "Leermasse (Budget)",
+    "display": "31,836 kg",
+    "value": 31.836
+   },
+   {
+    "label": "Nutzlastziel je Hand",
+    "display": "0,1 kg",
+    "value": 0.1
+   },
+   {
+    "label": "Aktive Gelenke",
+    "display": "18",
+    "value": 18
+   },
+   {
+    "label": "Referenz je Gelenk",
+    "display": "Aktuator S",
+    "value": "Aktuator S"
+   },
+   {
+    "label": "Akku nutzbar",
+    "display": "129,60 Wh",
+    "value": 129.60000000000002
+   },
+   {
+    "label": "Laufzeit (Budget)",
+    "display": "16,05 min",
+    "value": 16.051376146788993
+   },
+   {
+    "label": "Stückkosten (Plan)",
+    "display": "offen",
+    "value": null
+   },
+   {
+    "label": "Sätze/Woche A",
+    "display": "1,12",
+    "value": 1.12
+   },
+   {
+    "label": "Ganze Sätze A",
+    "display": "1",
+    "value": 1
+   }
+  ],
+  "doc_id": "products-p05-humanoid-prd",
+  "model": "p05",
+  "glb": "models/robots/p05-entwurf.glb",
+  "poster": "models/robots/p05-entwurf.png",
+  "view": [
+   1,
+   0.22,
+   0.48
+  ],
+  "viewer": "viewer.html?model=p05",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P05-v1.2.0",
+    "sentence": "Überarbeitete Form, Schalen besser druckbar geteilt.",
+    "picture": null,
+    "newest": true,
+    "corrected": "2026-12-24",
+    "variant": "P05-B",
     "glb": "models/robots/p05-entwurf.glb",
+    "missing": null,
     "poster": "models/robots/p05-entwurf.png",
     "view": [
-      1,
-      0.22,
-      0.48
+     1,
+     0.22,
+     0.48
     ],
-    "viewer": "viewer.html?model=p05",
-    "stands": [
-      {
-        "version": "1.2.0",
-        "date": "2026-12-21",
-        "tag": "P05-v1.2.0",
-        "sentence": "Überarbeitete Form, Schalen besser druckbar geteilt.",
-        "picture": null,
-        "newest": true,
-        "corrected": "2026-12-24",
-        "variant": "P05-B",
-        "glb": "models/robots/p05-entwurf.glb",
-        "missing": null,
-        "poster": "models/robots/p05-entwurf.png",
-        "view": [
-          1,
-          0.22,
-          0.48
-        ],
-        "id": "p05",
-        "released": false
-      },
-      {
-        "version": "1.2.0",
-        "date": "2026-12-21",
-        "tag": "P05-v1.2.0",
-        "sentence": "Überarbeitete Form, Schalen besser druckbar geteilt.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P05-B",
-        "glb": "models/robots/p05-v1.2.0.glb",
-        "missing": null,
-        "id": "p05-v1.2.0",
-        "poster": "models/robots/p05-v1.2.0.png",
-        "view": [
-          1,
-          0.22,
-          0.48
-        ]
-      },
-      {
-        "version": "1.1.0",
-        "date": "2026-12-20",
-        "tag": "P05-v1.1.0",
-        "sentence": "Hände mit Fingern und Daumen, Faltenbalg in der Kniekehle.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P05-B",
-        "glb": "models/robots/p05-v1.1.0.glb",
-        "missing": null,
-        "id": "p05-v1.1.0",
-        "poster": "models/robots/p05-v1.1.0.png",
-        "view": [
-          1,
-          0.22,
-          0.48
-        ]
-      },
-      {
-        "version": "1.0.0",
-        "date": "2026-12-20",
-        "tag": "P05-v1.0.0",
-        "sentence": "Erster fertiger Entwurf als Designstudie, nicht gebaut.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P05-B",
-        "glb": "models/robots/p05-v1.0.0.glb",
-        "missing": null,
-        "id": "p05-v1.0.0",
-        "poster": "models/robots/p05-v1.0.0.png",
-        "view": [
-          1,
-          0.22,
-          0.48
-        ]
-      },
-      {
-        "version": "0.4.0",
-        "date": "2026-12-18",
-        "tag": "P05-v0.4.0",
-        "sentence": "Zwei Entwürfe im Vergleich.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": "P05-B",
-        "glb": "models/robots/p05-v0.4.0.glb",
-        "missing": null,
-        "id": "p05-v0.4.0",
-        "poster": "models/robots/p05-v0.4.0.png",
-        "view": [
-          1,
-          0.22,
-          0.48
-        ]
-      },
-      {
-        "version": "0.3.0",
-        "date": "2026-12-16",
-        "tag": "P05-v0.3.0",
-        "sentence": "Simulationsmodell für den Humanoiden.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p05-v0.3.0"
-      },
-      {
-        "version": "0.2.0",
-        "date": "2026-12-15",
-        "tag": "P05-v0.2.0",
-        "sentence": "Erster 3D-Entwurf des Humanoiden.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p05-v0.2.0"
-      },
-      {
-        "version": "0.1.0",
-        "date": "2026-12-15",
-        "tag": "P05-v0.1.0",
-        "sentence": "Konzept und erste Auslegung der Gelenke. Das heutige Gelenk ist zu schwach.",
-        "picture": null,
-        "newest": false,
-        "corrected": null,
-        "variant": null,
-        "glb": null,
-        "missing": "no-design",
-        "id": "p05-v0.1.0"
-      }
-    ],
-    "construction": {
-      "id": "p05-konstruktion",
-      "glb": "models/robots/p05.glb",
-      "poster": "models/robots/p05.png",
-      "view": [
-        1,
-        0.22,
-        0.48
-      ]
-    },
-    "design": true
-  }
+    "id": "p05",
+    "released": false
+   },
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P05-v1.2.0",
+    "sentence": "Überarbeitete Form, Schalen besser druckbar geteilt.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "models/robots/p05-v1.2.0.glb",
+    "missing": null,
+    "id": "p05-v1.2.0",
+    "poster": "models/robots/p05-v1.2.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P05-v1.1.0",
+    "sentence": "Hände mit Fingern und Daumen, Faltenbalg in der Kniekehle.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "models/robots/p05-v1.1.0.glb",
+    "missing": null,
+    "id": "p05-v1.1.0",
+    "poster": "models/robots/p05-v1.1.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "tag": "P05-v1.0.0",
+    "sentence": "Erster fertiger Entwurf als Designstudie, nicht gebaut.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "models/robots/p05-v1.0.0.glb",
+    "missing": null,
+    "id": "p05-v1.0.0",
+    "poster": "models/robots/p05-v1.0.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-18",
+    "tag": "P05-v0.4.0",
+    "sentence": "Zwei Entwürfe im Vergleich.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "models/robots/p05-v0.4.0.glb",
+    "missing": null,
+    "id": "p05-v0.4.0",
+    "poster": "models/robots/p05-v0.4.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-16",
+    "tag": "P05-v0.3.0",
+    "sentence": "Simulationsmodell für den Humanoiden.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p05-v0.3.0"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-15",
+    "tag": "P05-v0.2.0",
+    "sentence": "Erster 3D-Entwurf des Humanoiden.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p05-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-15",
+    "tag": "P05-v0.1.0",
+    "sentence": "Konzept und erste Auslegung der Gelenke. Das heutige Gelenk ist zu schwach.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p05-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p05-konstruktion",
+   "glb": "models/robots/p05.glb",
+   "poster": "models/robots/p05.png",
+   "view": [
+    1,
+    0.22,
+    0.48
+   ]
+  },
+  "design": true
+ }
 ]

@@ -1,2318 +1,2316 @@
 {
-  "bldc_5010": {
-    "parts": [
-      {
-        "name": "flange_plate",
-        "label": "Flanschplatte",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "group": "aluminium",
-        "mass_g": 9.5,
-        "density_kg_m3": 2700.0,
-        "explosion": -0.25
-      },
-      {
-        "name": "lagerrohr",
-        "label": "Lagerrohr",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "group": "aluminium",
-        "mass_g": 18.7,
-        "density_kg_m3": 2700.0,
-        "explosion": 0
-      },
-      {
-        "name": "stator",
-        "label": "Statorblechpaket",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 76.7,
-        "density_kg_m3": 7650.0,
-        "explosion": 0
-      },
-      {
-        "name": "rotor_bell",
-        "label": "Rotorglocke",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "group": "aluminium",
-        "mass_g": 106.8,
-        "density_kg_m3": 2700.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "shaft",
-        "label": "Motorwelle",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 16.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.5
-      },
-      {
-        "name": "copper_1",
-        "label": "Kupferwicklung 1",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_2",
-        "label": "Kupferwicklung 2",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_3",
-        "label": "Kupferwicklung 3",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_4",
-        "label": "Kupferwicklung 4",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_5",
-        "label": "Kupferwicklung 5",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_6",
-        "label": "Kupferwicklung 6",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_7",
-        "label": "Kupferwicklung 7",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_8",
-        "label": "Kupferwicklung 8",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_9",
-        "label": "Kupferwicklung 9",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_10",
-        "label": "Kupferwicklung 10",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_11",
-        "label": "Kupferwicklung 11",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "copper_12",
-        "label": "Kupferwicklung 12",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.2,
-        "density_kg_m3": 8960.0,
-        "explosion": 0
-      },
-      {
-        "name": "magnet_1",
-        "label": "Rotormagnet 1",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_2",
-        "label": "Rotormagnet 2",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_3",
-        "label": "Rotormagnet 3",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_4",
-        "label": "Rotormagnet 4",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_5",
-        "label": "Rotormagnet 5",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_6",
-        "label": "Rotormagnet 6",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_7",
-        "label": "Rotormagnet 7",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_8",
-        "label": "Rotormagnet 8",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_9",
-        "label": "Rotormagnet 9",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_10",
-        "label": "Rotormagnet 10",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_11",
-        "label": "Rotormagnet 11",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_12",
-        "label": "Rotormagnet 12",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_13",
-        "label": "Rotormagnet 13",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "magnet_14",
-        "label": "Rotormagnet 14",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": 0.34
-      },
-      {
-        "name": "bearing_front_inner",
-        "label": "Lagerinnenring vorne",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": 0
-      },
-      {
-        "name": "bearing_rear_inner",
-        "label": "Lagerinnenring hinten",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": 0
-      },
-      {
-        "name": "bearing_front_outer",
-        "label": "Lageraußenring vorne",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": 0
-      },
-      {
-        "name": "bearing_rear_outer",
-        "label": "Lageraußenring hinten",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": 0
-      }
+ "bldc_5010": {
+  "parts": [
+   {
+    "name": "flange_plate",
+    "label": "Flanschplatte",
+    "color": [
+     0.82,
+     0.85,
+     0.87
     ],
-    "bbox_mm": {
-      "min": [
-        -31.5,
-        -31.49020923302572,
-        -20.0
-      ],
-      "max": [
-        31.5,
-        31.490209233025713,
-        21.0
-      ]
-    },
-    "total_mass_g": 305.8,
-    "glb": "models/bldc_5010.glb",
-    "component": "bldc-motor",
-    "source": "components/bldc-motor/bldc_cad/assembly.py",
-    "label": "BLDC-5010 Motor",
-    "materials": {
-      "copper": {
-        "label": "Kupfer",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "metallic": 0.72,
-        "roughness": 0.32
-      },
-      "steel": {
-        "label": "Stahl",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "metallic": 0.85,
-        "roughness": 0.31
-      },
-      "magnet": {
-        "label": "NdFeB-Magnet",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "metallic": 0.52,
-        "roughness": 0.43
-      },
-      "aluminium": {
-        "label": "Aluminium",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "metallic": 0.72,
-        "roughness": 0.37
-      }
-    },
-    "view_axis": [
-      0.76,
-      0.5,
-      0.44
+    "group": "aluminium",
+    "mass_g": 9.5,
+    "density_kg_m3": 2700.0,
+    "explosion": -0.25
+   },
+   {
+    "name": "lagerrohr",
+    "label": "Lagerrohr",
+    "color": [
+     0.82,
+     0.85,
+     0.87
     ],
-    "poster": "models/bldc_5010-poster.png"
-  },
-  "aktuator_s": {
-    "parts": [
-      {
-        "name": "motor_shell",
-        "label": "Motor shell",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 219.2,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "housing",
-        "label": "Getriebegehäuse",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 146.2,
-        "density_kg_m3": 1270.0,
-        "explosion": 0
-      },
-      {
-        "name": "upper_pin_guide",
-        "label": "Upper pin guide",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 332.2,
-        "density_kg_m3": 7850.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "cover",
-        "label": "Gehäusedeckel",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 43.3,
-        "density_kg_m3": 1270.0,
-        "explosion": 0.76
-      },
-      {
-        "name": "motor_end_plate",
-        "label": "Motor end plate",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 102.2,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_rod_1",
-        "label": "Tie rod 1",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 2.5,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_motor_1",
-        "label": "Tie nut motor 1",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_output_1",
-        "label": "Tie nut output 1",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_rod_2",
-        "label": "Tie rod 2",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 2.5,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_motor_2",
-        "label": "Tie nut motor 2",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_output_2",
-        "label": "Tie nut output 2",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_rod_3",
-        "label": "Tie rod 3",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 2.5,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_motor_3",
-        "label": "Tie nut motor 3",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_output_3",
-        "label": "Tie nut output 3",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_rod_4",
-        "label": "Tie rod 4",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 2.5,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_motor_4",
-        "label": "Tie nut motor 4",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "tie_nut_output_4",
-        "label": "Tie nut output 4",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_screw_1",
-        "label": "Motor screw 1",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.6,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_nut_1",
-        "label": "Motor nut 1",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_screw_2",
-        "label": "Motor screw 2",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.6,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_nut_2",
-        "label": "Motor nut 2",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_screw_3",
-        "label": "Motor screw 3",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.6,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_nut_3",
-        "label": "Motor nut 3",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_screw_4",
-        "label": "Motor screw 4",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.6,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_nut_4",
-        "label": "Motor nut 4",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "bearing_6001_1",
-        "label": "Rillenkugellager 6001 1",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 18.8,
-        "density_kg_m3": 7850.0,
-        "explosion": 0
-      },
-      {
-        "name": "bearing_6001_2",
-        "label": "Rillenkugellager 6001 2",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 18.8,
-        "density_kg_m3": 7850.0,
-        "explosion": 0
-      },
-      {
-        "name": "output_bearing",
-        "label": "Output bearing",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 18.8,
-        "density_kg_m3": 7850.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_1",
-        "label": "Ring shim 1",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_2",
-        "label": "Ring shim 2",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_3",
-        "label": "Ring shim 3",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_4",
-        "label": "Ring shim 4",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_5",
-        "label": "Ring shim 5",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_6",
-        "label": "Ring shim 6",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_7",
-        "label": "Ring shim 7",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_8",
-        "label": "Ring shim 8",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_9",
-        "label": "Ring shim 9",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_10",
-        "label": "Ring shim 10",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "ring_shim_11",
-        "label": "Ring shim 11",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.1,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "pin_1",
-        "label": "Gehäusestift 1",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_2",
-        "label": "Gehäusestift 2",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_3",
-        "label": "Gehäusestift 3",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_4",
-        "label": "Gehäusestift 4",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_5",
-        "label": "Gehäusestift 5",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_6",
-        "label": "Gehäusestift 6",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_7",
-        "label": "Gehäusestift 7",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_8",
-        "label": "Gehäusestift 8",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_9",
-        "label": "Gehäusestift 9",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_10",
-        "label": "Gehäusestift 10",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "pin_11",
-        "label": "Gehäusestift 11",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 4.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.035
-      },
-      {
-        "name": "eccentric_shaft",
-        "label": "Exzenterwelle",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 45.7,
-        "density_kg_m3": 7850.0,
-        "explosion": 0
-      },
-      {
-        "name": "eccentric_cam",
-        "label": "Eccentric cam",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 4.0,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "cam_retainer",
-        "label": "Cam retainer",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.2,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "cam_thrust_plate",
-        "label": "Cam thrust plate",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.8,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "cycloid_disc_1",
-        "label": "Zykloidscheibe 1",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 15.0,
-        "density_kg_m3": 1270.0,
-        "explosion": 0.15
-      },
-      {
-        "name": "disc_bushing_1_1",
-        "label": "Disc bushing 1 1",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "disc_bushing_1_2",
-        "label": "Disc bushing 1 2",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "disc_bushing_1_3",
-        "label": "Disc bushing 1 3",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "disc_bushing_1_4",
-        "label": "Disc bushing 1 4",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "cycloid_disc_2",
-        "label": "Zykloidscheibe 2",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 15.0,
-        "density_kg_m3": 1270.0,
-        "explosion": 0.3
-      },
-      {
-        "name": "disc_bushing_2_1",
-        "label": "Disc bushing 2 1",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "disc_bushing_2_2",
-        "label": "Disc bushing 2 2",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "disc_bushing_2_3",
-        "label": "Disc bushing 2 3",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "disc_bushing_2_4",
-        "label": "Disc bushing 2 4",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 0.3,
-        "density_kg_m3": 1270.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "output_flange",
-        "label": "Abtriebsflansch",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "group": "printed",
-        "mass_g": 25.6,
-        "density_kg_m3": 1270.0,
-        "explosion": 0.49
-      },
-      {
-        "name": "output_bolt_1",
-        "label": "Abtriebsbolzen 1",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 10.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.49
-      },
-      {
-        "name": "output_bolt_2",
-        "label": "Abtriebsbolzen 2",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 10.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.49
-      },
-      {
-        "name": "output_bolt_3",
-        "label": "Abtriebsbolzen 3",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 10.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.49
-      },
-      {
-        "name": "output_bolt_4",
-        "label": "Abtriebsbolzen 4",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 10.2,
-        "density_kg_m3": 7850.0,
-        "explosion": 0.49
-      },
-      {
-        "name": "output_hub",
-        "label": "Output hub",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 24.5,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "output_circlip",
-        "label": "Output circlip",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.2,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "output_nut_1",
-        "label": "Output nut 1",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.3,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "output_nut_2",
-        "label": "Output nut 2",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.3,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "output_nut_3",
-        "label": "Output nut 3",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.3,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "output_nut_4",
-        "label": "Output nut 4",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "group": "default",
-        "mass_g": 0.3,
-        "density_kg_m3": 3000.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "rotor_bell",
-        "label": "Rotorglocke",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "group": "aluminium",
-        "mass_g": 106.8,
-        "density_kg_m3": 2700.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_1",
-        "label": "Rotormagnet 1",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_2",
-        "label": "Rotormagnet 2",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_3",
-        "label": "Rotormagnet 3",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_4",
-        "label": "Rotormagnet 4",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_5",
-        "label": "Rotormagnet 5",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_6",
-        "label": "Rotormagnet 6",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_7",
-        "label": "Rotormagnet 7",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_8",
-        "label": "Rotormagnet 8",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_9",
-        "label": "Rotormagnet 9",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_10",
-        "label": "Rotormagnet 10",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_11",
-        "label": "Rotormagnet 11",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_12",
-        "label": "Rotormagnet 12",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_13",
-        "label": "Rotormagnet 13",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "magnet_14",
-        "label": "Rotormagnet 14",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "group": "magnet",
-        "mass_g": 1.7,
-        "density_kg_m3": 7500.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "bearing_front_inner",
-        "label": "Lagerinnenring vorne",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "bearing_rear_inner",
-        "label": "Lagerinnenring hinten",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_flange_plate",
-        "label": "Motorflansch",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "group": "aluminium",
-        "mass_g": 9.5,
-        "density_kg_m3": 2700.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_lagerrohr",
-        "label": "Motorlagerrohr",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "group": "aluminium",
-        "mass_g": 18.7,
-        "density_kg_m3": 2700.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "motor_stator",
-        "label": "Statorblechpaket",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 76.7,
-        "density_kg_m3": 7650.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_1",
-        "label": "Kupferwicklung 1",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_2",
-        "label": "Kupferwicklung 2",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_3",
-        "label": "Kupferwicklung 3",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_4",
-        "label": "Kupferwicklung 4",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_5",
-        "label": "Kupferwicklung 5",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_6",
-        "label": "Kupferwicklung 6",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_7",
-        "label": "Kupferwicklung 7",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_8",
-        "label": "Kupferwicklung 8",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_9",
-        "label": "Kupferwicklung 9",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_10",
-        "label": "Kupferwicklung 10",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_11",
-        "label": "Kupferwicklung 11",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "copper_12",
-        "label": "Kupferwicklung 12",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "group": "copper",
-        "mass_g": 2.6,
-        "density_kg_m3": 8960.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "bearing_front_outer",
-        "label": "Lageraußenring vorne",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": -0.22
-      },
-      {
-        "name": "bearing_rear_outer",
-        "label": "Lageraußenring hinten",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "group": "steel",
-        "mass_g": 6.9,
-        "density_kg_m3": 7850.0,
-        "explosion": -0.22
-      }
+    "group": "aluminium",
+    "mass_g": 18.7,
+    "density_kg_m3": 2700.0,
+    "explosion": 0
+   },
+   {
+    "name": "stator",
+    "label": "Statorblechpaket",
+    "color": [
+     0.62,
+     0.68,
+     0.72
     ],
-    "bbox_mm": {
-      "min": [
-        -43.73041891240327,
-        -43.74510445419946,
-        -13.899999999999999
-      ],
-      "max": [
-        43.75,
-        43.74510445419946,
-        110.7
-      ]
-    },
-    "total_mass_g": 1429.4,
-    "glb": "models/aktuator_s.glb",
-    "component": "aktuator-zykloid",
-    "source": "components/aktuator-zykloid/cad/parts.py",
-    "label": "Aktuator S · Zykloid 10:1",
-    "materials": {
-      "copper": {
-        "label": "Kupfer",
-        "color": [
-          0.87,
-          0.46,
-          0.22
-        ],
-        "metallic": 0.72,
-        "roughness": 0.32
-      },
-      "steel": {
-        "label": "Stahl",
-        "color": [
-          0.62,
-          0.68,
-          0.72
-        ],
-        "metallic": 0.85,
-        "roughness": 0.31
-      },
-      "magnet": {
-        "label": "NdFeB-Magnet",
-        "color": [
-          0.29,
-          0.28,
-          0.35
-        ],
-        "metallic": 0.52,
-        "roughness": 0.43
-      },
-      "aluminium": {
-        "label": "Aluminium",
-        "color": [
-          0.82,
-          0.85,
-          0.87
-        ],
-        "metallic": 0.72,
-        "roughness": 0.37
-      },
-      "printed": {
-        "label": "Druckteil",
-        "color": [
-          0.28,
-          0.6,
-          0.56
-        ],
-        "metallic": 0.0,
-        "roughness": 0.54
-      },
-      "default": {
-        "label": "Sonstiges",
-        "color": [
-          0.59,
-          0.6,
-          0.62
-        ],
-        "metallic": 0.3,
-        "roughness": 0.6
-      }
-    },
-    "view_axis": [
-      0.76,
-      0.5,
-      0.44
+    "group": "steel",
+    "mass_g": 76.7,
+    "density_kg_m3": 7650.0,
+    "explosion": 0
+   },
+   {
+    "name": "rotor_bell",
+    "label": "Rotorglocke",
+    "color": [
+     0.82,
+     0.85,
+     0.87
     ],
-    "poster": "models/aktuator_s-poster.png"
+    "group": "aluminium",
+    "mass_g": 106.8,
+    "density_kg_m3": 2700.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "shaft",
+    "label": "Motorwelle",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 16.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.5
+   },
+   {
+    "name": "copper_1",
+    "label": "Kupferwicklung 1",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_2",
+    "label": "Kupferwicklung 2",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_3",
+    "label": "Kupferwicklung 3",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_4",
+    "label": "Kupferwicklung 4",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_5",
+    "label": "Kupferwicklung 5",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_6",
+    "label": "Kupferwicklung 6",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_7",
+    "label": "Kupferwicklung 7",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_8",
+    "label": "Kupferwicklung 8",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_9",
+    "label": "Kupferwicklung 9",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_10",
+    "label": "Kupferwicklung 10",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_11",
+    "label": "Kupferwicklung 11",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "copper_12",
+    "label": "Kupferwicklung 12",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.2,
+    "density_kg_m3": 8960.0,
+    "explosion": 0
+   },
+   {
+    "name": "magnet_1",
+    "label": "Rotormagnet 1",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_2",
+    "label": "Rotormagnet 2",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_3",
+    "label": "Rotormagnet 3",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_4",
+    "label": "Rotormagnet 4",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_5",
+    "label": "Rotormagnet 5",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_6",
+    "label": "Rotormagnet 6",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_7",
+    "label": "Rotormagnet 7",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_8",
+    "label": "Rotormagnet 8",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_9",
+    "label": "Rotormagnet 9",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_10",
+    "label": "Rotormagnet 10",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_11",
+    "label": "Rotormagnet 11",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_12",
+    "label": "Rotormagnet 12",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_13",
+    "label": "Rotormagnet 13",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "magnet_14",
+    "label": "Rotormagnet 14",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": 0.34
+   },
+   {
+    "name": "bearing_front_inner",
+    "label": "Lagerinnenring vorne",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": 0
+   },
+   {
+    "name": "bearing_rear_inner",
+    "label": "Lagerinnenring hinten",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": 0
+   },
+   {
+    "name": "bearing_front_outer",
+    "label": "Lageraußenring vorne",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": 0
+   },
+   {
+    "name": "bearing_rear_outer",
+    "label": "Lageraußenring hinten",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": 0
+   }
+  ],
+  "bbox_mm": {
+   "min": [
+    -31.5,
+    -31.49020923302572,
+    -20.0
+   ],
+   "max": [
+    31.5,
+    31.490209233025713,
+    21.0
+   ]
   },
-  "p01-v1.1.0": {
-    "robot": true,
-    "label": "P01 · Roboterarm (3-Achs v1), v1.1.0",
-    "glb": "models/robots/p01-v1.1.0.glb",
-    "poster": "models/robots/p01-v1.1.0.png",
-    "view": [
-      0.55,
-      0.35,
-      1
-    ]
+  "total_mass_g": 305.8,
+  "glb": "models/bldc_5010.glb",
+  "component": "bldc-motor",
+  "label": "BLDC-5010 Motor",
+  "materials": {
+   "copper": {
+    "label": "Kupfer",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "metallic": 0.72,
+    "roughness": 0.32
+   },
+   "steel": {
+    "label": "Stahl",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "metallic": 0.85,
+    "roughness": 0.31
+   },
+   "magnet": {
+    "label": "NdFeB-Magnet",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "metallic": 0.52,
+    "roughness": 0.43
+   },
+   "aluminium": {
+    "label": "Aluminium",
+    "color": [
+     0.82,
+     0.85,
+     0.87
+    ],
+    "metallic": 0.72,
+    "roughness": 0.37
+   }
   },
-  "p01-v1.0.0": {
-    "robot": true,
-    "label": "P01 · Roboterarm (3-Achs v1), v1.0.0",
-    "glb": "models/robots/p01-v1.0.0.glb",
-    "poster": "models/robots/p01-v1.0.0.png",
-    "view": [
-      0.55,
-      0.35,
-      1
-    ]
+  "view_axis": [
+   0.76,
+   0.5,
+   0.44
+  ],
+  "poster": "models/bldc_5010-poster.png"
+ },
+ "aktuator_s": {
+  "parts": [
+   {
+    "name": "motor_shell",
+    "label": "Motor shell",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 219.2,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "housing",
+    "label": "Getriebegehäuse",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 146.2,
+    "density_kg_m3": 1270.0,
+    "explosion": 0
+   },
+   {
+    "name": "upper_pin_guide",
+    "label": "Upper pin guide",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 332.2,
+    "density_kg_m3": 7850.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "cover",
+    "label": "Gehäusedeckel",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 43.3,
+    "density_kg_m3": 1270.0,
+    "explosion": 0.76
+   },
+   {
+    "name": "motor_end_plate",
+    "label": "Motor end plate",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 102.2,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_rod_1",
+    "label": "Tie rod 1",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 2.5,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_motor_1",
+    "label": "Tie nut motor 1",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_output_1",
+    "label": "Tie nut output 1",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_rod_2",
+    "label": "Tie rod 2",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 2.5,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_motor_2",
+    "label": "Tie nut motor 2",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_output_2",
+    "label": "Tie nut output 2",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_rod_3",
+    "label": "Tie rod 3",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 2.5,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_motor_3",
+    "label": "Tie nut motor 3",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_output_3",
+    "label": "Tie nut output 3",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_rod_4",
+    "label": "Tie rod 4",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 2.5,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_motor_4",
+    "label": "Tie nut motor 4",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "tie_nut_output_4",
+    "label": "Tie nut output 4",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_screw_1",
+    "label": "Motor screw 1",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.6,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_nut_1",
+    "label": "Motor nut 1",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_screw_2",
+    "label": "Motor screw 2",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.6,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_nut_2",
+    "label": "Motor nut 2",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_screw_3",
+    "label": "Motor screw 3",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.6,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_nut_3",
+    "label": "Motor nut 3",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_screw_4",
+    "label": "Motor screw 4",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.6,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_nut_4",
+    "label": "Motor nut 4",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "bearing_6001_1",
+    "label": "Rillenkugellager 6001 1",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 18.8,
+    "density_kg_m3": 7850.0,
+    "explosion": 0
+   },
+   {
+    "name": "bearing_6001_2",
+    "label": "Rillenkugellager 6001 2",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 18.8,
+    "density_kg_m3": 7850.0,
+    "explosion": 0
+   },
+   {
+    "name": "output_bearing",
+    "label": "Output bearing",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 18.8,
+    "density_kg_m3": 7850.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_1",
+    "label": "Ring shim 1",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_2",
+    "label": "Ring shim 2",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_3",
+    "label": "Ring shim 3",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_4",
+    "label": "Ring shim 4",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_5",
+    "label": "Ring shim 5",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_6",
+    "label": "Ring shim 6",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_7",
+    "label": "Ring shim 7",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_8",
+    "label": "Ring shim 8",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_9",
+    "label": "Ring shim 9",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_10",
+    "label": "Ring shim 10",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "ring_shim_11",
+    "label": "Ring shim 11",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.1,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "pin_1",
+    "label": "Gehäusestift 1",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_2",
+    "label": "Gehäusestift 2",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_3",
+    "label": "Gehäusestift 3",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_4",
+    "label": "Gehäusestift 4",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_5",
+    "label": "Gehäusestift 5",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_6",
+    "label": "Gehäusestift 6",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_7",
+    "label": "Gehäusestift 7",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_8",
+    "label": "Gehäusestift 8",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_9",
+    "label": "Gehäusestift 9",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_10",
+    "label": "Gehäusestift 10",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "pin_11",
+    "label": "Gehäusestift 11",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 4.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.035
+   },
+   {
+    "name": "eccentric_shaft",
+    "label": "Exzenterwelle",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 45.7,
+    "density_kg_m3": 7850.0,
+    "explosion": 0
+   },
+   {
+    "name": "eccentric_cam",
+    "label": "Eccentric cam",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 4.0,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "cam_retainer",
+    "label": "Cam retainer",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.2,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "cam_thrust_plate",
+    "label": "Cam thrust plate",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.8,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "cycloid_disc_1",
+    "label": "Zykloidscheibe 1",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 15.0,
+    "density_kg_m3": 1270.0,
+    "explosion": 0.15
+   },
+   {
+    "name": "disc_bushing_1_1",
+    "label": "Disc bushing 1 1",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "disc_bushing_1_2",
+    "label": "Disc bushing 1 2",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "disc_bushing_1_3",
+    "label": "Disc bushing 1 3",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "disc_bushing_1_4",
+    "label": "Disc bushing 1 4",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "cycloid_disc_2",
+    "label": "Zykloidscheibe 2",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 15.0,
+    "density_kg_m3": 1270.0,
+    "explosion": 0.3
+   },
+   {
+    "name": "disc_bushing_2_1",
+    "label": "Disc bushing 2 1",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "disc_bushing_2_2",
+    "label": "Disc bushing 2 2",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "disc_bushing_2_3",
+    "label": "Disc bushing 2 3",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "disc_bushing_2_4",
+    "label": "Disc bushing 2 4",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 0.3,
+    "density_kg_m3": 1270.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "output_flange",
+    "label": "Abtriebsflansch",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "group": "printed",
+    "mass_g": 25.6,
+    "density_kg_m3": 1270.0,
+    "explosion": 0.49
+   },
+   {
+    "name": "output_bolt_1",
+    "label": "Abtriebsbolzen 1",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 10.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.49
+   },
+   {
+    "name": "output_bolt_2",
+    "label": "Abtriebsbolzen 2",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 10.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.49
+   },
+   {
+    "name": "output_bolt_3",
+    "label": "Abtriebsbolzen 3",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 10.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.49
+   },
+   {
+    "name": "output_bolt_4",
+    "label": "Abtriebsbolzen 4",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 10.2,
+    "density_kg_m3": 7850.0,
+    "explosion": 0.49
+   },
+   {
+    "name": "output_hub",
+    "label": "Output hub",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 24.5,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "output_circlip",
+    "label": "Output circlip",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.2,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "output_nut_1",
+    "label": "Output nut 1",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.3,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "output_nut_2",
+    "label": "Output nut 2",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.3,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "output_nut_3",
+    "label": "Output nut 3",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.3,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "output_nut_4",
+    "label": "Output nut 4",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "group": "default",
+    "mass_g": 0.3,
+    "density_kg_m3": 3000.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "rotor_bell",
+    "label": "Rotorglocke",
+    "color": [
+     0.82,
+     0.85,
+     0.87
+    ],
+    "group": "aluminium",
+    "mass_g": 106.8,
+    "density_kg_m3": 2700.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_1",
+    "label": "Rotormagnet 1",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_2",
+    "label": "Rotormagnet 2",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_3",
+    "label": "Rotormagnet 3",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_4",
+    "label": "Rotormagnet 4",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_5",
+    "label": "Rotormagnet 5",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_6",
+    "label": "Rotormagnet 6",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_7",
+    "label": "Rotormagnet 7",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_8",
+    "label": "Rotormagnet 8",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_9",
+    "label": "Rotormagnet 9",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_10",
+    "label": "Rotormagnet 10",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_11",
+    "label": "Rotormagnet 11",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_12",
+    "label": "Rotormagnet 12",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_13",
+    "label": "Rotormagnet 13",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "magnet_14",
+    "label": "Rotormagnet 14",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "group": "magnet",
+    "mass_g": 1.7,
+    "density_kg_m3": 7500.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "bearing_front_inner",
+    "label": "Lagerinnenring vorne",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "bearing_rear_inner",
+    "label": "Lagerinnenring hinten",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_flange_plate",
+    "label": "Motorflansch",
+    "color": [
+     0.82,
+     0.85,
+     0.87
+    ],
+    "group": "aluminium",
+    "mass_g": 9.5,
+    "density_kg_m3": 2700.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_lagerrohr",
+    "label": "Motorlagerrohr",
+    "color": [
+     0.82,
+     0.85,
+     0.87
+    ],
+    "group": "aluminium",
+    "mass_g": 18.7,
+    "density_kg_m3": 2700.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "motor_stator",
+    "label": "Statorblechpaket",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 76.7,
+    "density_kg_m3": 7650.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_1",
+    "label": "Kupferwicklung 1",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_2",
+    "label": "Kupferwicklung 2",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_3",
+    "label": "Kupferwicklung 3",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_4",
+    "label": "Kupferwicklung 4",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_5",
+    "label": "Kupferwicklung 5",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_6",
+    "label": "Kupferwicklung 6",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_7",
+    "label": "Kupferwicklung 7",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_8",
+    "label": "Kupferwicklung 8",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_9",
+    "label": "Kupferwicklung 9",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_10",
+    "label": "Kupferwicklung 10",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_11",
+    "label": "Kupferwicklung 11",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "copper_12",
+    "label": "Kupferwicklung 12",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "group": "copper",
+    "mass_g": 2.6,
+    "density_kg_m3": 8960.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "bearing_front_outer",
+    "label": "Lageraußenring vorne",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": -0.22
+   },
+   {
+    "name": "bearing_rear_outer",
+    "label": "Lageraußenring hinten",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "group": "steel",
+    "mass_g": 6.9,
+    "density_kg_m3": 7850.0,
+    "explosion": -0.22
+   }
+  ],
+  "bbox_mm": {
+   "min": [
+    -43.73041891240327,
+    -43.74510445419946,
+    -13.899999999999999
+   ],
+   "max": [
+    43.75,
+    43.74510445419946,
+    110.7
+   ]
   },
-  "p01-v0.2.0": {
-    "robot": true,
-    "label": "P01 · Roboterarm (3-Achs v1), v0.2.0",
-    "glb": "models/robots/p01-v0.2.0.glb",
-    "poster": "models/robots/p01-v0.2.0.png",
-    "view": [
-      0.55,
-      0.35,
-      1
-    ]
+  "total_mass_g": 1429.4,
+  "glb": "models/aktuator_s.glb",
+  "component": "aktuator-zykloid",
+  "label": "Aktuator S · Zykloid 10:1",
+  "materials": {
+   "copper": {
+    "label": "Kupfer",
+    "color": [
+     0.87,
+     0.46,
+     0.22
+    ],
+    "metallic": 0.72,
+    "roughness": 0.32
+   },
+   "steel": {
+    "label": "Stahl",
+    "color": [
+     0.62,
+     0.68,
+     0.72
+    ],
+    "metallic": 0.85,
+    "roughness": 0.31
+   },
+   "magnet": {
+    "label": "NdFeB-Magnet",
+    "color": [
+     0.29,
+     0.28,
+     0.35
+    ],
+    "metallic": 0.52,
+    "roughness": 0.43
+   },
+   "aluminium": {
+    "label": "Aluminium",
+    "color": [
+     0.82,
+     0.85,
+     0.87
+    ],
+    "metallic": 0.72,
+    "roughness": 0.37
+   },
+   "printed": {
+    "label": "Druckteil",
+    "color": [
+     0.28,
+     0.6,
+     0.56
+    ],
+    "metallic": 0.0,
+    "roughness": 0.54
+   },
+   "default": {
+    "label": "Sonstiges",
+    "color": [
+     0.59,
+     0.6,
+     0.62
+    ],
+    "metallic": 0.3,
+    "roughness": 0.6
+   }
   },
-  "p01-konstruktion": {
-    "robot": true,
-    "label": "P01 · Roboterarm (3-Achs v1), Konstruktion",
-    "glb": "models/robots/p01.glb",
-    "poster": "models/robots/p01.png",
-    "view": [
-      0.55,
-      0.5,
-      -1
-    ]
-  },
-  "p02-v1.1.0": {
-    "robot": true,
-    "label": "P02 · Inspektionsquadrokopter, v1.1.0",
-    "glb": "models/robots/p02-v1.1.0.glb",
-    "poster": "models/robots/p02-v1.1.0.png",
-    "view": [
-      1,
-      0.7,
-      0.6
-    ]
-  },
-  "p02-v1.0.1": {
-    "robot": true,
-    "label": "P02 · Inspektionsquadrokopter, v1.0.1",
-    "glb": "models/robots/p02-v1.0.1.glb",
-    "poster": "models/robots/p02-v1.0.1.png",
-    "view": [
-      1,
-      0.7,
-      0.6
-    ]
-  },
-  "p02-v1.0.0": {
-    "robot": true,
-    "label": "P02 · Inspektionsquadrokopter, v1.0.0",
-    "glb": "models/robots/p02-v1.0.0.glb",
-    "poster": "models/robots/p02-v1.0.0.png",
-    "view": [
-      1,
-      0.7,
-      0.6
-    ]
-  },
-  "p02-konstruktion": {
-    "robot": true,
-    "label": "P02 · Inspektionsquadrokopter, Konstruktion",
-    "glb": "models/robots/p02.glb",
-    "poster": "models/robots/p02.png",
-    "view": [
-      0.24,
-      0.82,
-      1
-    ]
-  },
-  "p03-v1.2.0": {
-    "robot": true,
-    "label": "P03 · Mobiler Logistikroboter, v1.2.0",
-    "glb": "models/robots/p03-v1.2.0.glb",
-    "poster": "models/robots/p03-v1.2.0.png",
-    "view": [
-      1,
-      0.5,
-      0.8
-    ]
-  },
-  "p03-v1.1.1": {
-    "robot": true,
-    "label": "P03 · Mobiler Logistikroboter, v1.1.1",
-    "glb": "models/robots/p03-v1.1.1.glb",
-    "poster": "models/robots/p03-v1.1.1.png",
-    "view": [
-      1,
-      0.5,
-      0.8
-    ]
-  },
-  "p03-v1.1.0": {
-    "robot": true,
-    "label": "P03 · Mobiler Logistikroboter, v1.1.0",
-    "glb": "models/robots/p03-v1.1.0.glb",
-    "poster": "models/robots/p03-v1.1.0.png",
-    "view": [
-      1,
-      0.5,
-      0.8
-    ]
-  },
-  "p03-v1.0.0": {
-    "robot": true,
-    "label": "P03 · Mobiler Logistikroboter, v1.0.0",
-    "glb": "models/robots/p03-v1.0.0.glb",
-    "poster": "models/robots/p03-v1.0.0.png",
-    "view": [
-      1,
-      0.5,
-      0.8
-    ]
-  },
-  "p03-konstruktion": {
-    "robot": true,
-    "label": "P03 · Mobiler Logistikroboter, Konstruktion",
-    "glb": "models/robots/p03.glb",
-    "poster": "models/robots/p03.png",
-    "view": [
-      0.8,
-      0.58,
-      1
-    ]
-  },
-  "p04-v1.2.0": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, v1.2.0",
-    "glb": "models/robots/p04-v1.2.0.glb",
-    "poster": "models/robots/p04-v1.2.0.png",
-    "view": [
-      1,
-      0.4,
-      0.8
-    ]
-  },
-  "p04-v1.1.1": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, v1.1.1",
-    "glb": "models/robots/p04-v1.1.1.glb",
-    "poster": "models/robots/p04-v1.1.1.png",
-    "view": [
-      1,
-      0.4,
-      0.8
-    ]
-  },
-  "p04-v1.1.0": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, v1.1.0",
-    "glb": "models/robots/p04-v1.1.0.glb",
-    "poster": "models/robots/p04-v1.1.0.png",
-    "view": [
-      1,
-      0.4,
-      0.8
-    ]
-  },
-  "p04-v1.0.1": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, v1.0.1",
-    "glb": "models/robots/p04-v1.0.1.glb",
-    "poster": "models/robots/p04-v1.0.1.png",
-    "view": [
-      1,
-      0.4,
-      0.8
-    ]
-  },
-  "p04-v1.0.0": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, v1.0.0",
-    "glb": "models/robots/p04-v1.0.0.glb",
-    "poster": "models/robots/p04-v1.0.0.png",
-    "view": [
-      1,
-      0.4,
-      0.8
-    ]
-  },
-  "p04-v0.7.1": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, v0.7.1",
-    "glb": "models/robots/p04-v0.7.1.glb",
-    "poster": "models/robots/p04-v0.7.1.png",
-    "view": [
-      1,
-      0.4,
-      0.8
-    ]
-  },
-  "p04-v0.7.0": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, v0.7.0",
-    "glb": "models/robots/p04-v0.7.0.glb",
-    "poster": "models/robots/p04-v0.7.0.png",
-    "view": [
-      1,
-      0.4,
-      0.8
-    ]
-  },
-  "p04-konstruktion": {
-    "robot": true,
-    "label": "P04 · Vierbeiniger Laufroboter, Konstruktion",
-    "glb": "models/robots/p04.glb",
-    "poster": "models/robots/p04.png",
-    "view": [
-      0.65,
-      0.42,
-      1
-    ]
-  },
-  "p05-v1.2.0": {
-    "robot": true,
-    "label": "P05 · Humanoid für zivile Assistenz, v1.2.0",
-    "glb": "models/robots/p05-v1.2.0.glb",
-    "poster": "models/robots/p05-v1.2.0.png",
-    "view": [
-      1,
-      0.22,
-      0.48
-    ]
-  },
-  "p05-v1.1.0": {
-    "robot": true,
-    "label": "P05 · Humanoid für zivile Assistenz, v1.1.0",
-    "glb": "models/robots/p05-v1.1.0.glb",
-    "poster": "models/robots/p05-v1.1.0.png",
-    "view": [
-      1,
-      0.22,
-      0.48
-    ]
-  },
-  "p05-v1.0.0": {
-    "robot": true,
-    "label": "P05 · Humanoid für zivile Assistenz, v1.0.0",
-    "glb": "models/robots/p05-v1.0.0.glb",
-    "poster": "models/robots/p05-v1.0.0.png",
-    "view": [
-      1,
-      0.22,
-      0.48
-    ]
-  },
-  "p05-v0.4.0": {
-    "robot": true,
-    "label": "P05 · Humanoid für zivile Assistenz, v0.4.0",
-    "glb": "models/robots/p05-v0.4.0.glb",
-    "poster": "models/robots/p05-v0.4.0.png",
-    "view": [
-      1,
-      0.22,
-      0.48
-    ]
-  },
-  "p05-konstruktion": {
-    "robot": true,
-    "label": "P05 · Humanoid für zivile Assistenz, Konstruktion",
-    "glb": "models/robots/p05.glb",
-    "poster": "models/robots/p05.png",
-    "view": [
-      1,
-      0.22,
-      0.48
-    ]
-  }
+  "view_axis": [
+   0.76,
+   0.5,
+   0.44
+  ],
+  "poster": "models/aktuator_s-poster.png"
+ },
+ "p01-v1.1.0": {
+  "robot": true,
+  "label": "P01 · Roboterarm (3-Achs v1), v1.1.0",
+  "glb": "models/robots/p01-v1.1.0.glb",
+  "poster": "models/robots/p01-v1.1.0.png",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ]
+ },
+ "p01-v1.0.0": {
+  "robot": true,
+  "label": "P01 · Roboterarm (3-Achs v1), v1.0.0",
+  "glb": "models/robots/p01-v1.0.0.glb",
+  "poster": "models/robots/p01-v1.0.0.png",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ]
+ },
+ "p01-v0.2.0": {
+  "robot": true,
+  "label": "P01 · Roboterarm (3-Achs v1), v0.2.0",
+  "glb": "models/robots/p01-v0.2.0.glb",
+  "poster": "models/robots/p01-v0.2.0.png",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ]
+ },
+ "p01-konstruktion": {
+  "robot": true,
+  "label": "P01 · Roboterarm (3-Achs v1), Konstruktion",
+  "glb": "models/robots/p01.glb",
+  "poster": "models/robots/p01.png",
+  "view": [
+   0.55,
+   0.5,
+   -1
+  ]
+ },
+ "p02-v1.1.0": {
+  "robot": true,
+  "label": "P02 · Inspektionsquadrokopter, v1.1.0",
+  "glb": "models/robots/p02-v1.1.0.glb",
+  "poster": "models/robots/p02-v1.1.0.png",
+  "view": [
+   1,
+   0.7,
+   0.6
+  ]
+ },
+ "p02-v1.0.1": {
+  "robot": true,
+  "label": "P02 · Inspektionsquadrokopter, v1.0.1",
+  "glb": "models/robots/p02-v1.0.1.glb",
+  "poster": "models/robots/p02-v1.0.1.png",
+  "view": [
+   1,
+   0.7,
+   0.6
+  ]
+ },
+ "p02-v1.0.0": {
+  "robot": true,
+  "label": "P02 · Inspektionsquadrokopter, v1.0.0",
+  "glb": "models/robots/p02-v1.0.0.glb",
+  "poster": "models/robots/p02-v1.0.0.png",
+  "view": [
+   1,
+   0.7,
+   0.6
+  ]
+ },
+ "p02-konstruktion": {
+  "robot": true,
+  "label": "P02 · Inspektionsquadrokopter, Konstruktion",
+  "glb": "models/robots/p02.glb",
+  "poster": "models/robots/p02.png",
+  "view": [
+   0.24,
+   0.82,
+   1
+  ]
+ },
+ "p03-v1.2.0": {
+  "robot": true,
+  "label": "P03 · Mobiler Logistikroboter, v1.2.0",
+  "glb": "models/robots/p03-v1.2.0.glb",
+  "poster": "models/robots/p03-v1.2.0.png",
+  "view": [
+   1,
+   0.5,
+   0.8
+  ]
+ },
+ "p03-v1.1.1": {
+  "robot": true,
+  "label": "P03 · Mobiler Logistikroboter, v1.1.1",
+  "glb": "models/robots/p03-v1.1.1.glb",
+  "poster": "models/robots/p03-v1.1.1.png",
+  "view": [
+   1,
+   0.5,
+   0.8
+  ]
+ },
+ "p03-v1.1.0": {
+  "robot": true,
+  "label": "P03 · Mobiler Logistikroboter, v1.1.0",
+  "glb": "models/robots/p03-v1.1.0.glb",
+  "poster": "models/robots/p03-v1.1.0.png",
+  "view": [
+   1,
+   0.5,
+   0.8
+  ]
+ },
+ "p03-v1.0.0": {
+  "robot": true,
+  "label": "P03 · Mobiler Logistikroboter, v1.0.0",
+  "glb": "models/robots/p03-v1.0.0.glb",
+  "poster": "models/robots/p03-v1.0.0.png",
+  "view": [
+   1,
+   0.5,
+   0.8
+  ]
+ },
+ "p03-konstruktion": {
+  "robot": true,
+  "label": "P03 · Mobiler Logistikroboter, Konstruktion",
+  "glb": "models/robots/p03.glb",
+  "poster": "models/robots/p03.png",
+  "view": [
+   0.8,
+   0.58,
+   1
+  ]
+ },
+ "p04-v1.2.0": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, v1.2.0",
+  "glb": "models/robots/p04-v1.2.0.glb",
+  "poster": "models/robots/p04-v1.2.0.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
+ "p04-v1.1.1": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, v1.1.1",
+  "glb": "models/robots/p04-v1.1.1.glb",
+  "poster": "models/robots/p04-v1.1.1.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
+ "p04-v1.1.0": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, v1.1.0",
+  "glb": "models/robots/p04-v1.1.0.glb",
+  "poster": "models/robots/p04-v1.1.0.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
+ "p04-v1.0.1": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, v1.0.1",
+  "glb": "models/robots/p04-v1.0.1.glb",
+  "poster": "models/robots/p04-v1.0.1.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
+ "p04-v1.0.0": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, v1.0.0",
+  "glb": "models/robots/p04-v1.0.0.glb",
+  "poster": "models/robots/p04-v1.0.0.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
+ "p04-v0.7.1": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, v0.7.1",
+  "glb": "models/robots/p04-v0.7.1.glb",
+  "poster": "models/robots/p04-v0.7.1.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
+ "p04-v0.7.0": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, v0.7.0",
+  "glb": "models/robots/p04-v0.7.0.glb",
+  "poster": "models/robots/p04-v0.7.0.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
+ "p04-konstruktion": {
+  "robot": true,
+  "label": "P04 · Vierbeiniger Laufroboter, Konstruktion",
+  "glb": "models/robots/p04.glb",
+  "poster": "models/robots/p04.png",
+  "view": [
+   0.65,
+   0.42,
+   1
+  ]
+ },
+ "p05-v1.2.0": {
+  "robot": true,
+  "label": "P05 · Humanoid für zivile Assistenz, v1.2.0",
+  "glb": "models/robots/p05-v1.2.0.glb",
+  "poster": "models/robots/p05-v1.2.0.png",
+  "view": [
+   1,
+   0.22,
+   0.48
+  ]
+ },
+ "p05-v1.1.0": {
+  "robot": true,
+  "label": "P05 · Humanoid für zivile Assistenz, v1.1.0",
+  "glb": "models/robots/p05-v1.1.0.glb",
+  "poster": "models/robots/p05-v1.1.0.png",
+  "view": [
+   1,
+   0.22,
+   0.48
+  ]
+ },
+ "p05-v1.0.0": {
+  "robot": true,
+  "label": "P05 · Humanoid für zivile Assistenz, v1.0.0",
+  "glb": "models/robots/p05-v1.0.0.glb",
+  "poster": "models/robots/p05-v1.0.0.png",
+  "view": [
+   1,
+   0.22,
+   0.48
+  ]
+ },
+ "p05-v0.4.0": {
+  "robot": true,
+  "label": "P05 · Humanoid für zivile Assistenz, v0.4.0",
+  "glb": "models/robots/p05-v0.4.0.glb",
+  "poster": "models/robots/p05-v0.4.0.png",
+  "view": [
+   1,
+   0.22,
+   0.48
+  ]
+ },
+ "p05-konstruktion": {
+  "robot": true,
+  "label": "P05 · Humanoid für zivile Assistenz, Konstruktion",
+  "glb": "models/robots/p05.glb",
+  "poster": "models/robots/p05.png",
+  "view": [
+   1,
+   0.22,
+   0.48
+  ]
+ }
 }

@@ -1,1 +1,1315 @@
-[{"id":"P01","name":"Robot arm (3-axis v1)","purpose":"3-axis tabletop arm with three of our own cycloidal actuators, Actuator S, plus a passive spring gripper.","doc":"products/P01-roboterarm/PRD.md","cells":["Z1 motors","Z2 actuators","Z4 assembly (plan)","Z5 controllers"],"note":"The figures apply to the tabletop arm with three joints. The picture shows its planned successor with six joints. The tabletop arm is meant to grip and move parts with a spring gripper. The unit cost covers the material of the build kit including test accessories.","metrics":[{"label":"Model mass","display":"8.69 kg","value":8.69,"source":{"file":"products/P01-roboterarm/arm.yaml","key":"arm_mass_kg"}},{"label":"Payload","display":"0.3 kg","value":0.3,"source":{"file":"products/P01-roboterarm/arm.yaml","key":"payload_kg"}},{"label":"Active joints","display":"3","value":3,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P01 / Z2 joints"}},{"label":"Actuator per joint","display":"Actuator S","value":"Actuator S","source":{"file":"products/P01-roboterarm/arm.yaml","key":"joints.*.actuator"}},{"label":"Battery","display":"not applicable (power supply)","value":null,"source":null},{"label":"Runtime","display":"not applicable (power supply)","value":null,"source":null},{"label":"Unit cost (material)","display":"€2,540.38","value":2540.38,"source":{"file":"products/P01-roboterarm/release_figures.json","key":"summary.total_eur"}},{"label":"Sets/week A","display":"6.74","value":6.74,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P01 / sets/week A"}},{"label":"Complete sets A","display":"6","value":6,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P01 / complete sets A"}}],"doc_id":"products-p01-roboterarm-prd","model":"p01","glb":"../models/robots/p01-entwurf.glb","poster":"../models/robots/p01-entwurf.png","view":[0.55,0.35,1],"viewer":"viewer.html?model=p01","stands":[{"version":"1.2.0","date":"2026-12-21","tag":"P01-v1.2.0","sentence":"New face, better grip, cleaner connection at the base.","picture":null,"newest":true,"corrected":null,"variant":"P01-B","glb":"../models/robots/p01-entwurf.glb","missing":null,"poster":"../models/robots/p01-entwurf.png","view":[0.55,0.35,1],"id":"p01","released":true},{"version":"1.1.0","date":"2026-12-20","tag":"P01-v1.1.0","sentence":"Readable joint numbers and easier to print.","picture":null,"newest":false,"corrected":null,"variant":"P01-B","glb":"../models/robots/p01-v1.1.0.glb","missing":null,"id":"p01-v1.1.0","poster":"../models/robots/p01-v1.1.0.png","view":[0.55,0.35,1]},{"version":"1.0.0","date":"2026-12-19","tag":"P01-v1.0.0","sentence":"First finished design with a face on the wrist and a smooth shell.","picture":null,"newest":false,"corrected":null,"variant":"P01-B","glb":"../models/robots/p01-v1.0.0.glb","missing":null,"id":"p01-v1.0.0","poster":"../models/robots/p01-v1.0.0.png","view":[0.55,0.35,1]},{"version":"0.2.0","date":"2026-12-18","tag":"P01-v0.2.0","sentence":"Three concepts, A, B and C, follow the same design language.","picture":null,"newest":false,"corrected":null,"variant":"P01-B","glb":"../models/robots/p01-v0.2.0.glb","missing":null,"id":"p01-v0.2.0","poster":"../models/robots/p01-v0.2.0.png","view":[0.55,0.35,1]},{"version":"0.1.0","date":"2026-12-12","tag":"P01-v0.1.0","sentence":"First model of the tabletop arm with three joints, loads calculated.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p01-v0.1.0"}],"construction":{"id":"p01-konstruktion","glb":"../models/robots/p01.glb","poster":"../models/robots/p01.png","view":[0.55,0.5,-1]},"design":true},{"id":"P02","name":"Inspection quadcopter","purpose":"Frame design for civilian inspection and research.","doc":"products/P02-drohne/PRD.md","cells":["Z1 motors","Z3 assembly","Z5 electronics","Z6 battery"],"note":"The figures apply to the PETG frame without its shell and without a payload, in still air. With the shell, the calculation gives 3.64 kg and 14.3 minutes of hover time. That misses the target of 15 minutes.","metrics":[{"label":"Take-off mass (PETG)","display":"3,372.3 g","value":3372.3,"source":{"file":"products/P02-drohne/PRD.md","key":"Take-off mass / PETG"}},{"label":"Payload","display":"none planned","value":null,"source":null},{"label":"Motors","display":"4","value":4,"source":{"file":"products/P02-drohne/frame.yaml","key":"layout.rotor_count"}},{"label":"Motor type","display":"BLDC-5010","value":"BLDC-5010","source":{"file":"products/P02-drohne/sizing.yaml","key":"items.motor[0]"}},{"label":"Joints","display":"none","value":null,"source":null},{"label":"Battery","display":"6S1P P60C","value":"6S1P P60C","source":{"file":"products/P02-drohne/sizing.yaml","key":"items.battery[0]"}},{"label":"Hover time (PETG)","display":"15.82 min","value":15.82,"source":{"file":"products/P02-drohne/PRD.md","key":"Hover time / PETG"}},{"label":"Unit cost (plan)","display":"€2,228.27","value":2228.27,"source":{"file":"docs/stueckliste/STUECKLISTE.md","key":"P02 / total cost"}},{"label":"Sets/week A","display":"open","value":null,"source":null},{"label":"Complete sets A","display":"open","value":null,"source":null}],"doc_id":"products-p02-drohne-prd","model":"p02","glb":"../models/robots/p02-entwurf.glb","poster":"../models/robots/p02-entwurf.png","view":[1,0.7,0.6],"viewer":"viewer.html?model=p02","stands":[{"version":"1.2.0","date":"2026-12-21","tag":"P02-v1.2.0","sentence":"New gondola instead of a basket.","picture":null,"newest":true,"corrected":null,"variant":"P02-A","glb":"../models/robots/p02-entwurf.glb","missing":null,"poster":"../models/robots/p02-entwurf.png","view":[1,0.7,0.6],"id":"p02","released":true},{"version":"1.1.0","date":"2026-12-20","tag":"P02-v1.1.0","sentence":"Shells on the underside and lights.","picture":null,"newest":false,"corrected":null,"variant":"P02-A","glb":"../models/robots/p02-v1.1.0.glb","missing":null,"id":"p02-v1.1.0","poster":"../models/robots/p02-v1.1.0.png","view":[1,0.7,0.6]},{"version":"1.0.1","date":"2026-12-20","tag":"P02-v1.0.1","sentence":"Updated the description, model unchanged.","picture":null,"newest":false,"corrected":null,"variant":"P02-A","glb":"../models/robots/p02-v1.0.1.glb","missing":null,"id":"p02-v1.0.1","poster":"../models/robots/p02-v1.0.1.png","view":[1,0.7,0.6]},{"version":"1.0.0","date":"2026-12-19","tag":"P02-v1.0.0","sentence":"First design of the shell as a design study, not built.","picture":null,"newest":false,"corrected":null,"variant":"P02-A","glb":"../models/robots/p02-v1.0.0.glb","missing":null,"id":"p02-v1.0.0","poster":"../models/robots/p02-v1.0.0.png","view":[1,0.7,0.6]},{"version":"0.7.1","date":"2026-12-19","tag":"P02-v0.7.1","sentence":"Corrected the drive and energy data.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.7.1"},{"version":"0.7.0","date":"2026-12-18","tag":"P02-v0.7.0","sentence":"Chose the motor with an aluminium bell and steel ring, calculated and not made yet.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.7.0"},{"version":"0.6.1","date":"2026-12-17","tag":"P02-v0.6.1","sentence":"Calculated with a heavier steel bell.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.6.1"},{"version":"0.6.0","date":"2026-12-15","tag":"P02-v0.6.0","sentence":"New target for the prototype: thrust at least 1.8 times the weight.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.6.0"},{"version":"0.5.0","date":"2026-12-12","tag":"P02-v0.5.0","sentence":"Comparison of the drives as a chart.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.5.0"},{"version":"0.4.0","date":"2026-12-12","tag":"P02-v0.4.0","sentence":"Compared variants of the motor.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.4.0"},{"version":"0.3.0","date":"2026-12-12","tag":"P02-v0.3.0","sentence":"Plan for replacing some purchased parts later.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.3.0"},{"version":"0.2.1","date":"2026-12-12","tag":"P02-v0.2.1","sentence":"Added the licences of the purchased parts.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.2.1"},{"version":"0.2.0","date":"2026-12-12","tag":"P02-v0.2.0","sentence":"Added the motors and the design calculation.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.2.0"},{"version":"0.1.0","date":"2026-12-12","tag":"P02-v0.1.0","sentence":"First model of the frame.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p02-v0.1.0"}],"construction":{"id":"p02-konstruktion","glb":"../models/robots/p02.glb","poster":"../models/robots/p02.png","view":[0.24,0.82,1]},"design":true},{"id":"P03","name":"Mobile logistics robot","purpose":"R2 is the printable chassis for a transport box for indoor use.","doc":"products/P03-mobiler-roboter/PRD.md","cells":["Z1 motors","Z2 actuators","Z4 assembly (assumption)","Z5 controllers","Z6 battery"],"note":"The payload applies in addition to the transport box. The unit cost comes from the bill of materials. The Z4 assembly is a planning assumption.","metrics":[{"label":"Empty mass","display":"13.360 kg","value":13.3597527087,"source":{"file":"products/P03-mobiler-roboter/urdf/p03.urdf","key":"sum(/robot/link/inertial/mass/@value)"}},{"label":"Payload","display":"10 kg","value":10,"source":{"file":"products/P03-mobiler-roboter/support.yaml","key":"analysis.payload_kg"}},{"label":"Active joints","display":"2","value":2,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P03 / Z2 joints"}},{"label":"Actuator per joint","display":"Actuator S","value":"Actuator S","source":{"file":"products/P03-mobiler-roboter/drive.yaml","key":"catalog.drive_core.label"}},{"label":"Battery","display":"12S protected pack with BMS","value":"12S protected pack with BMS","source":{"file":"products/P03-mobiler-roboter/frame.yaml","key":"frame.catalog.battery_pack.label"}},{"label":"Runtime","display":"open","value":null,"source":null},{"label":"Unit cost (plan)","display":"€1,519.77","value":1519.77,"source":{"file":"docs/stueckliste/STUECKLISTE.md","key":"P03 / total cost"}},{"label":"Sets/week A","display":"10.11","value":10.11,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P03 / sets/week A"}},{"label":"Complete sets A","display":"10","value":10,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P03 / complete sets A"}}],"doc_id":"products-p03-mobiler-roboter-prd","model":"p03","glb":"../models/robots/p03-entwurf.glb","poster":"../models/robots/p03-entwurf.png","view":[1,0.5,0.8],"viewer":"viewer.html?model=p03","stands":[{"version":"1.2.0","date":"2026-12-20","tag":"P03-v1.2.0","sentence":"Emergency stop in a recess, narrower tail light, light as a seam.","picture":null,"newest":true,"corrected":"2026-12-23","variant":"P03-A","glb":"../models/robots/p03-entwurf.glb","missing":null,"poster":"../models/robots/p03-entwurf.png","view":[1,0.5,0.8],"id":"p03","released":false},{"version":"1.2.0","date":"2026-12-20","tag":"P03-v1.2.0","sentence":"Emergency stop in a recess, narrower tail light, light as a seam.","picture":null,"newest":false,"corrected":null,"variant":"P03-A","glb":"../models/robots/p03-v1.2.0.glb","missing":null,"id":"p03-v1.2.0","poster":"../models/robots/p03-v1.2.0.png","view":[1,0.5,0.8]},{"version":"1.1.1","date":"2026-12-20","tag":"P03-v1.1.1","sentence":"Updated the transport calculation, model unchanged.","picture":null,"newest":false,"corrected":null,"variant":"P03-A","glb":"../models/robots/p03-v1.1.1.glb","missing":null,"id":"p03-v1.1.1","poster":"../models/robots/p03-v1.1.1.png","view":[1,0.5,0.8]},{"version":"1.1.0","date":"2026-12-20","tag":"P03-v1.1.0","sentence":"Rubber bumper strip, a less boxy front and caps on the hubs.","picture":null,"newest":false,"corrected":null,"variant":"P03-A","glb":"../models/robots/p03-v1.1.0.glb","missing":null,"id":"p03-v1.1.0","poster":"../models/robots/p03-v1.1.0.png","view":[1,0.5,0.8]},{"version":"1.0.0","date":"2026-12-19","tag":"P03-v1.0.0","sentence":"First shell over the unchanged chassis.","picture":null,"newest":false,"corrected":null,"variant":"P03-A","glb":"../models/robots/p03-v1.0.0.glb","missing":null,"id":"p03-v1.0.0","poster":"../models/robots/p03-v1.0.0.png","view":[1,0.5,0.8]},{"version":"0.5.0","date":"2026-12-17","tag":"P03-v0.5.0","sentence":"Calculated the drive with the same winding as the robot arm.","picture":{"src":"../versions/P03-v0.5.0/products/P03-mobiler-roboter/urdf/p03_views.png","label":"Technical views"},"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.5.0"},{"version":"0.4.0","date":"2026-12-17","tag":"P03-v0.4.0","sentence":"The phase wires in the wheel module follow the S actuator routing and clear the steel bell.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.4.0"},{"version":"0.3.1","date":"2026-12-16","tag":"P03-v0.3.1","sentence":"Prepared the model for the website, shape unchanged.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.3.1"},{"version":"0.3.0","date":"2026-12-16","tag":"P03-v0.3.0","sentence":"The digital twin models Eurobox transport between containers, including vehicle dynamics, battery use and material flow.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.3.0"},{"version":"0.2.2","date":"2026-12-15","tag":"P03-v0.2.2","sentence":"Added the results of the ramp simulation, model unchanged.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.2.2"},{"version":"0.2.1","date":"2026-12-13","tag":"P03-v0.2.1","sentence":"Cleaned up the simulation model, shape unchanged.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.2.1"},{"version":"0.2.0","date":"2026-12-12","tag":"P03-v0.2.0","sentence":"Added a motion model for the simulation.","picture":{"src":"../versions/P03-v0.2.0/products/P03-mobiler-roboter/urdf/p03_views.png","label":"Technical views"},"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.2.0"},{"version":"0.1.0","date":"2026-12-12","tag":"P03-v0.1.0","sentence":"First chassis with two drive wheels, castors and a front camera.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p03-v0.1.0"}],"construction":{"id":"p03-konstruktion","glb":"../models/robots/p03.glb","poster":"../models/robots/p03.png","view":[0.8,0.58,1]},"design":true},{"id":"P04","name":"Four-legged walking robot","purpose":"P04 is intended to enable civilian inspections and the transport of firmly secured equipment on uneven ground and stairs.","doc":"products/P04-laufroboter/PRD.md","cells":["Z1 motors","Z2 actuators","Z4 assembly (plan)","Z5 controllers","Z6 battery"],"note":"Concept. Actuator S is too weak even for standing. The set rate assumes a stronger successor with the same takt time.","metrics":[{"label":"Empty mass (budget)","display":"22.984 kg","value":22.984000000000005,"source":{"file":"products/P04-laufroboter/sizing.py","key":"size(config).empty_kg"}},{"label":"Payload target","display":"2 kg","value":2.0,"source":{"file":"products/P04-laufroboter/sizing.yaml","key":"payload_kg"}},{"label":"Active joints","display":"12","value":12,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P04 / Z2 joints"}},{"label":"Reference per joint","display":"Actuator S","value":"Actuator S","source":{"file":"products/P04-laufroboter/PRD.md","key":"Decision / actuator"}},{"label":"Usable battery energy","display":"155.52 Wh","value":155.51999999999998,"source":{"file":"products/P04-laufroboter/sizing.py","key":"size(config).pack.usable_wh"}},{"label":"Runtime (target)","display":"23.33 min","value":23.327999999999996,"source":{"file":"products/P04-laufroboter/sizing.py","key":"size(config).minutes"}},{"label":"Unit cost (plan)","display":"open","value":null,"source":null},{"label":"Sets/week A","display":"1.69","value":1.69,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P04 / sets/week A"}},{"label":"Complete sets A","display":"1","value":1,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P04 / complete sets A"}}],"doc_id":"products-p04-laufroboter-prd","model":"p04","glb":"../models/robots/p04-entwurf.glb","poster":"../models/robots/p04-entwurf.png","view":[1,0.4,0.8],"viewer":"viewer.html?model=p04","stands":[{"version":"1.2.0","date":"2026-12-20","tag":"P04-v1.2.0","sentence":"Closed shoulders, slimmer neck, emergency stop as a mushroom button.","picture":null,"newest":true,"corrected":"2026-12-24","variant":"P04-B","glb":"../models/robots/p04-entwurf.glb","missing":null,"poster":"../models/robots/p04-entwurf.png","view":[1,0.4,0.8],"id":"p04","released":false},{"version":"1.2.0","date":"2026-12-20","tag":"P04-v1.2.0","sentence":"Closed shoulders, slimmer neck, emergency stop as a mushroom button.","picture":null,"newest":false,"corrected":null,"variant":"P04-B","glb":"../models/robots/p04-v1.2.0.glb","missing":null,"id":"p04-v1.2.0","poster":"../models/robots/p04-v1.2.0.png","view":[1,0.4,0.8]},{"version":"1.1.1","date":"2026-12-20","tag":"P04-v1.1.1","sentence":"Adjusted the check of the calculation, design unchanged.","picture":null,"newest":false,"corrected":null,"variant":"P04-B","glb":"../models/robots/p04-v1.1.1.glb","missing":null,"id":"p04-v1.1.1","poster":"../models/robots/p04-v1.1.1.png","view":[1,0.4,0.8]},{"version":"1.1.0","date":"2026-12-20","tag":"P04-v1.1.0","sentence":"New shape of leg and chin, grille in the colour of the shell.","picture":null,"newest":false,"corrected":null,"variant":"P04-B","glb":"../models/robots/p04-v1.1.0.glb","missing":null,"id":"p04-v1.1.0","poster":"../models/robots/p04-v1.1.0.png","view":[1,0.4,0.8]},{"version":"1.0.1","date":"2026-12-20","tag":"P04-v1.0.1","sentence":"Updated the description, model unchanged.","picture":null,"newest":false,"corrected":null,"variant":"P04-B","glb":"../models/robots/p04-v1.0.1.glb","missing":null,"id":"p04-v1.0.1","poster":"../models/robots/p04-v1.0.1.png","view":[1,0.4,0.8]},{"version":"1.0.0","date":"2026-12-20","tag":"P04-v1.0.0","sentence":"First finished design in sage green.","picture":null,"newest":false,"corrected":null,"variant":"P04-B","glb":"../models/robots/p04-v1.0.0.glb","missing":null,"id":"p04-v1.0.0","poster":"../models/robots/p04-v1.0.0.png","view":[1,0.4,0.8]},{"version":"0.7.1","date":"2026-12-19","tag":"P04-v0.7.1","sentence":"Updated the reports.","picture":null,"newest":false,"corrected":null,"variant":"P04-B","glb":"../models/robots/p04-v0.7.1.glb","missing":null,"id":"p04-v0.7.1","poster":"../models/robots/p04-v0.7.1.png","view":[1,0.4,0.8]},{"version":"0.7.0","date":"2026-12-18","tag":"P04-v0.7.0","sentence":"Two designs compared, the second is recommended.","picture":null,"newest":false,"corrected":null,"variant":"P04-B","glb":"../models/robots/p04-v0.7.0.glb","missing":null,"id":"p04-v0.7.0","poster":"../models/robots/p04-v0.7.0.png","view":[1,0.4,0.8]},{"version":"0.6.1","date":"2026-12-18","tag":"P04-v0.6.1","sentence":"The design calculation reads shared data, figures unchanged.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.6.1"},{"version":"0.6.0","date":"2026-12-16","tag":"P04-v0.6.0","sentence":"Repeated the physics simulation with a lighter joint.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.6.0"},{"version":"0.5.0","date":"2026-12-16","tag":"P04-v0.5.0","sentence":"Estimated the cost per robot.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.5.0"},{"version":"0.4.0","date":"2026-12-16","tag":"P04-v0.4.0","sentence":"Calculated standing, trotting, getting up and a step in the physics simulation.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.4.0"},{"version":"0.3.0","date":"2026-12-16","tag":"P04-v0.3.0","sentence":"Calculated a stronger joint for the walking robot and the humanoid.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.3.0"},{"version":"0.2.1","date":"2026-12-16","tag":"P04-v0.2.1","sentence":"Planned the assembly sequence, model unchanged.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.2.1"},{"version":"0.2.0","date":"2026-12-15","tag":"P04-v0.2.0","sentence":"First preliminary 3D design of the walking robot.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.2.0"},{"version":"0.1.0","date":"2026-12-15","tag":"P04-v0.1.0","sentence":"Concept calculation for the walking robot with twelve joints. Today’s joint is too weak.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p04-v0.1.0"}],"construction":{"id":"p04-konstruktion","glb":"../models/robots/p04.glb","poster":"../models/robots/p04.png","view":[0.65,0.42,1]},"design":true},{"id":"P05","name":"Humanoid for civilian assistance","purpose":"P05 is intended to supply light parts in the workshop and factory, transport material in care settings without patient contact and serve as a platform for teaching and research.","doc":"products/P05-humanoid/PRD.md","cells":["Z1 motors","Z2 actuators","Z4 assembly (plan)","Z5 controllers","Z6 battery"],"note":"Concept. Actuator S is already overloaded when standing up. The set rate assumes a stronger successor with the same takt time.","metrics":[{"label":"Empty mass (budget)","display":"31.836 kg","value":31.836,"source":{"file":"products/P05-humanoid/sizing.py","key":"calculate().empty_kg"}},{"label":"Payload target per hand","display":"0.1 kg","value":0.1,"source":{"file":"products/P05-humanoid/sizing.yaml","key":"payload_per_arm_kg"}},{"label":"Active joints","display":"18","value":18,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P05 / Z2 joints"}},{"label":"Reference per joint","display":"Actuator S","value":"Actuator S","source":{"file":"products/P05-humanoid/PRD.md","key":"Decision / actuator"}},{"label":"Usable battery energy","display":"129.60 Wh","value":129.60000000000002,"source":{"file":"products/P05-humanoid/sizing.py","key":"calculate().energy.usable_wh"}},{"label":"Runtime (target)","display":"16.05 min","value":16.051376146788993,"source":{"file":"products/P05-humanoid/sizing.py","key":"calculate().energy.minutes"}},{"label":"Unit cost (plan)","display":"open","value":null,"source":null},{"label":"Sets/week A","display":"1.12","value":1.12,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P05 / sets/week A"}},{"label":"Complete sets A","display":"1","value":1,"source":{"file":"modules/Z2-aktuator/KAPAZITAET-ROBOTER.md","key":"P05 / complete sets A"}}],"doc_id":"products-p05-humanoid-prd","model":"p05","glb":"../models/robots/p05-entwurf.glb","poster":"../models/robots/p05-entwurf.png","view":[1,0.22,0.48],"viewer":"viewer.html?model=p05","stands":[{"version":"1.2.0","date":"2026-12-21","tag":"P05-v1.2.0","sentence":"Revised shape, shells split for easier printing.","picture":null,"newest":true,"corrected":"2026-12-24","variant":"P05-B","glb":"../models/robots/p05-entwurf.glb","missing":null,"poster":"../models/robots/p05-entwurf.png","view":[1,0.22,0.48],"id":"p05","released":false},{"version":"1.2.0","date":"2026-12-21","tag":"P05-v1.2.0","sentence":"Revised shape, shells split for easier printing.","picture":null,"newest":false,"corrected":null,"variant":"P05-B","glb":"../models/robots/p05-v1.2.0.glb","missing":null,"id":"p05-v1.2.0","poster":"../models/robots/p05-v1.2.0.png","view":[1,0.22,0.48]},{"version":"1.1.0","date":"2026-12-20","tag":"P05-v1.1.0","sentence":"Hands with fingers and thumbs, bellows behind the knee.","picture":null,"newest":false,"corrected":null,"variant":"P05-B","glb":"../models/robots/p05-v1.1.0.glb","missing":null,"id":"p05-v1.1.0","poster":"../models/robots/p05-v1.1.0.png","view":[1,0.22,0.48]},{"version":"1.0.0","date":"2026-12-20","tag":"P05-v1.0.0","sentence":"First finished design as a design study, not built.","picture":null,"newest":false,"corrected":null,"variant":"P05-B","glb":"../models/robots/p05-v1.0.0.glb","missing":null,"id":"p05-v1.0.0","poster":"../models/robots/p05-v1.0.0.png","view":[1,0.22,0.48]},{"version":"0.4.0","date":"2026-12-18","tag":"P05-v0.4.0","sentence":"Two designs compared.","picture":null,"newest":false,"corrected":null,"variant":"P05-B","glb":"../models/robots/p05-v0.4.0.glb","missing":null,"id":"p05-v0.4.0","poster":"../models/robots/p05-v0.4.0.png","view":[1,0.22,0.48]},{"version":"0.3.0","date":"2026-12-16","tag":"P05-v0.3.0","sentence":"Simulation model of the humanoid.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p05-v0.3.0"},{"version":"0.2.0","date":"2026-12-15","tag":"P05-v0.2.0","sentence":"First 3D design of the humanoid.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p05-v0.2.0"},{"version":"0.1.0","date":"2026-12-15","tag":"P05-v0.1.0","sentence":"Concept and first sizing of the joints. Today’s joint is too weak.","picture":null,"newest":false,"corrected":null,"variant":null,"glb":null,"missing":"no-design","id":"p05-v0.1.0"}],"construction":{"id":"p05-konstruktion","glb":"../models/robots/p05.glb","poster":"../models/robots/p05.png","view":[1,0.22,0.48]},"design":true}]
+[
+ {
+  "id": "P01",
+  "name": "Robot arm (3-axis v1)",
+  "purpose": "3-axis tabletop arm with three of our own cycloidal actuators, Actuator S, plus a passive spring gripper.",
+  "cells": [
+   "Z1 motors",
+   "Z2 actuators",
+   "Z4 assembly (plan)",
+   "Z5 controllers"
+  ],
+  "note": "The figures apply to the tabletop arm with three joints. The picture shows its planned successor with six joints. The tabletop arm is meant to grip and move parts with a spring gripper. The unit cost covers the material of the build kit including test accessories.",
+  "metrics": [
+   {
+    "label": "Model mass",
+    "display": "8.69 kg",
+    "value": 8.69
+   },
+   {
+    "label": "Payload",
+    "display": "0.3 kg",
+    "value": 0.3
+   },
+   {
+    "label": "Active joints",
+    "display": "3",
+    "value": 3
+   },
+   {
+    "label": "Actuator per joint",
+    "display": "Actuator S",
+    "value": "Actuator S"
+   },
+   {
+    "label": "Battery",
+    "display": "not applicable (power supply)",
+    "value": null
+   },
+   {
+    "label": "Runtime",
+    "display": "not applicable (power supply)",
+    "value": null
+   },
+   {
+    "label": "Unit cost (material)",
+    "display": "€2,540.38",
+    "value": 2540.38
+   },
+   {
+    "label": "Sets/week A",
+    "display": "6.74",
+    "value": 6.74
+   },
+   {
+    "label": "Complete sets A",
+    "display": "6",
+    "value": 6
+   }
+  ],
+  "doc_id": "products-p01-roboterarm-prd",
+  "model": "p01",
+  "glb": "../models/robots/p01-entwurf.glb",
+  "poster": "../models/robots/p01-entwurf.png",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ],
+  "viewer": "viewer.html?model=p01",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P01-v1.2.0",
+    "sentence": "New face, better grip, cleaner connection at the base.",
+    "picture": null,
+    "newest": true,
+    "corrected": null,
+    "variant": "P01-B",
+    "glb": "../models/robots/p01-entwurf.glb",
+    "missing": null,
+    "poster": "../models/robots/p01-entwurf.png",
+    "view": [
+     0.55,
+     0.35,
+     1
+    ],
+    "id": "p01",
+    "released": true
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P01-v1.1.0",
+    "sentence": "Readable joint numbers and easier to print.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P01-B",
+    "glb": "../models/robots/p01-v1.1.0.glb",
+    "missing": null,
+    "id": "p01-v1.1.0",
+    "poster": "../models/robots/p01-v1.1.0.png",
+    "view": [
+     0.55,
+     0.35,
+     1
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "tag": "P01-v1.0.0",
+    "sentence": "First finished design with a face on the wrist and a smooth shell.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P01-B",
+    "glb": "../models/robots/p01-v1.0.0.glb",
+    "missing": null,
+    "id": "p01-v1.0.0",
+    "poster": "../models/robots/p01-v1.0.0.png",
+    "view": [
+     0.55,
+     0.35,
+     1
+    ]
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-18",
+    "tag": "P01-v0.2.0",
+    "sentence": "Three concepts, A, B and C, follow the same design language.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P01-B",
+    "glb": "../models/robots/p01-v0.2.0.glb",
+    "missing": null,
+    "id": "p01-v0.2.0",
+    "poster": "../models/robots/p01-v0.2.0.png",
+    "view": [
+     0.55,
+     0.35,
+     1
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-12",
+    "tag": "P01-v0.1.0",
+    "sentence": "First model of the tabletop arm with three joints, loads calculated.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p01-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p01-konstruktion",
+   "glb": "../models/robots/p01.glb",
+   "poster": "../models/robots/p01.png",
+   "view": [
+    0.55,
+    0.5,
+    -1
+   ]
+  },
+  "design": true
+ },
+ {
+  "id": "P02",
+  "name": "Inspection quadcopter",
+  "purpose": "Frame design for civilian inspection and research.",
+  "cells": [
+   "Z1 motors",
+   "Z3 assembly",
+   "Z5 electronics",
+   "Z6 battery"
+  ],
+  "note": "The figures apply to the PETG frame without its shell and without a payload, in still air. With the shell, the calculation gives 3.64 kg and 14.3 minutes of hover time. That misses the target of 15 minutes.",
+  "metrics": [
+   {
+    "label": "Take-off mass (PETG)",
+    "display": "3,372.3 g",
+    "value": 3372.3
+   },
+   {
+    "label": "Payload",
+    "display": "none planned",
+    "value": null
+   },
+   {
+    "label": "Motors",
+    "display": "4",
+    "value": 4
+   },
+   {
+    "label": "Motor type",
+    "display": "BLDC-5010",
+    "value": "BLDC-5010"
+   },
+   {
+    "label": "Joints",
+    "display": "none",
+    "value": null
+   },
+   {
+    "label": "Battery",
+    "display": "6S1P P60C",
+    "value": "6S1P P60C"
+   },
+   {
+    "label": "Hover time (PETG)",
+    "display": "15.82 min",
+    "value": 15.82
+   },
+   {
+    "label": "Unit cost (plan)",
+    "display": "€2,228.27",
+    "value": 2228.27
+   },
+   {
+    "label": "Sets/week A",
+    "display": "open",
+    "value": null
+   },
+   {
+    "label": "Complete sets A",
+    "display": "open",
+    "value": null
+   }
+  ],
+  "doc_id": "products-p02-drohne-prd",
+  "model": "p02",
+  "glb": "../models/robots/p02-entwurf.glb",
+  "poster": "../models/robots/p02-entwurf.png",
+  "view": [
+   1,
+   0.7,
+   0.6
+  ],
+  "viewer": "viewer.html?model=p02",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P02-v1.2.0",
+    "sentence": "New gondola instead of a basket.",
+    "picture": null,
+    "newest": true,
+    "corrected": null,
+    "variant": "P02-A",
+    "glb": "../models/robots/p02-entwurf.glb",
+    "missing": null,
+    "poster": "../models/robots/p02-entwurf.png",
+    "view": [
+     1,
+     0.7,
+     0.6
+    ],
+    "id": "p02",
+    "released": true
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P02-v1.1.0",
+    "sentence": "Shells on the underside and lights.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P02-A",
+    "glb": "../models/robots/p02-v1.1.0.glb",
+    "missing": null,
+    "id": "p02-v1.1.0",
+    "poster": "../models/robots/p02-v1.1.0.png",
+    "view": [
+     1,
+     0.7,
+     0.6
+    ]
+   },
+   {
+    "version": "1.0.1",
+    "date": "2026-12-20",
+    "tag": "P02-v1.0.1",
+    "sentence": "Updated the description, model unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P02-A",
+    "glb": "../models/robots/p02-v1.0.1.glb",
+    "missing": null,
+    "id": "p02-v1.0.1",
+    "poster": "../models/robots/p02-v1.0.1.png",
+    "view": [
+     1,
+     0.7,
+     0.6
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "tag": "P02-v1.0.0",
+    "sentence": "First design of the shell as a design study, not built.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P02-A",
+    "glb": "../models/robots/p02-v1.0.0.glb",
+    "missing": null,
+    "id": "p02-v1.0.0",
+    "poster": "../models/robots/p02-v1.0.0.png",
+    "view": [
+     1,
+     0.7,
+     0.6
+    ]
+   },
+   {
+    "version": "0.7.1",
+    "date": "2026-12-19",
+    "tag": "P02-v0.7.1",
+    "sentence": "Corrected the drive and energy data.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.7.1"
+   },
+   {
+    "version": "0.7.0",
+    "date": "2026-12-18",
+    "tag": "P02-v0.7.0",
+    "sentence": "Chose the motor with an aluminium bell and steel ring, calculated and not made yet.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.7.0"
+   },
+   {
+    "version": "0.6.1",
+    "date": "2026-12-17",
+    "tag": "P02-v0.6.1",
+    "sentence": "Calculated with a heavier steel bell.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.6.1"
+   },
+   {
+    "version": "0.6.0",
+    "date": "2026-12-15",
+    "tag": "P02-v0.6.0",
+    "sentence": "New target for the prototype: thrust at least 1.8 times the weight.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.6.0"
+   },
+   {
+    "version": "0.5.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.5.0",
+    "sentence": "Comparison of the drives as a chart.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.5.0"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.4.0",
+    "sentence": "Compared variants of the motor.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.4.0"
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.3.0",
+    "sentence": "Plan for replacing some purchased parts later.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.3.0"
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-12-12",
+    "tag": "P02-v0.2.1",
+    "sentence": "Added the licences of the purchased parts.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.2.1"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.2.0",
+    "sentence": "Added the motors and the design calculation.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-12",
+    "tag": "P02-v0.1.0",
+    "sentence": "First model of the frame.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p02-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p02-konstruktion",
+   "glb": "../models/robots/p02.glb",
+   "poster": "../models/robots/p02.png",
+   "view": [
+    0.24,
+    0.82,
+    1
+   ]
+  },
+  "design": true
+ },
+ {
+  "id": "P03",
+  "name": "Mobile logistics robot",
+  "purpose": "R2 is the printable chassis for a transport box for indoor use.",
+  "cells": [
+   "Z1 motors",
+   "Z2 actuators",
+   "Z4 assembly (assumption)",
+   "Z5 controllers",
+   "Z6 battery"
+  ],
+  "note": "The payload applies in addition to the transport box. The unit cost comes from the bill of materials. The Z4 assembly is a planning assumption.",
+  "metrics": [
+   {
+    "label": "Empty mass",
+    "display": "13.360 kg",
+    "value": 13.3597527087
+   },
+   {
+    "label": "Payload",
+    "display": "10 kg",
+    "value": 10
+   },
+   {
+    "label": "Active joints",
+    "display": "2",
+    "value": 2
+   },
+   {
+    "label": "Actuator per joint",
+    "display": "Actuator S",
+    "value": "Actuator S"
+   },
+   {
+    "label": "Battery",
+    "display": "12S protected pack with BMS",
+    "value": "12S protected pack with BMS"
+   },
+   {
+    "label": "Runtime",
+    "display": "open",
+    "value": null
+   },
+   {
+    "label": "Unit cost (plan)",
+    "display": "€1,519.77",
+    "value": 1519.77
+   },
+   {
+    "label": "Sets/week A",
+    "display": "10.11",
+    "value": 10.11
+   },
+   {
+    "label": "Complete sets A",
+    "display": "10",
+    "value": 10
+   }
+  ],
+  "doc_id": "products-p03-mobiler-roboter-prd",
+  "model": "p03",
+  "glb": "../models/robots/p03-entwurf.glb",
+  "poster": "../models/robots/p03-entwurf.png",
+  "view": [
+   1,
+   0.5,
+   0.8
+  ],
+  "viewer": "viewer.html?model=p03",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P03-v1.2.0",
+    "sentence": "Emergency stop in a recess, narrower tail light, light as a seam.",
+    "picture": null,
+    "newest": true,
+    "corrected": "2026-12-23",
+    "variant": "P03-A",
+    "glb": "../models/robots/p03-entwurf.glb",
+    "missing": null,
+    "poster": "../models/robots/p03-entwurf.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ],
+    "id": "p03",
+    "released": false
+   },
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P03-v1.2.0",
+    "sentence": "Emergency stop in a recess, narrower tail light, light as a seam.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "../models/robots/p03-v1.2.0.glb",
+    "missing": null,
+    "id": "p03-v1.2.0",
+    "poster": "../models/robots/p03-v1.2.0.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.1",
+    "date": "2026-12-20",
+    "tag": "P03-v1.1.1",
+    "sentence": "Updated the transport calculation, model unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "../models/robots/p03-v1.1.1.glb",
+    "missing": null,
+    "id": "p03-v1.1.1",
+    "poster": "../models/robots/p03-v1.1.1.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P03-v1.1.0",
+    "sentence": "Rubber bumper strip, a less boxy front and caps on the hubs.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "../models/robots/p03-v1.1.0.glb",
+    "missing": null,
+    "id": "p03-v1.1.0",
+    "poster": "../models/robots/p03-v1.1.0.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "tag": "P03-v1.0.0",
+    "sentence": "First shell over the unchanged chassis.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P03-A",
+    "glb": "../models/robots/p03-v1.0.0.glb",
+    "missing": null,
+    "id": "p03-v1.0.0",
+    "poster": "../models/robots/p03-v1.0.0.png",
+    "view": [
+     1,
+     0.5,
+     0.8
+    ]
+   },
+   {
+    "version": "0.5.0",
+    "date": "2026-12-17",
+    "tag": "P03-v0.5.0",
+    "sentence": "Calculated the drive with the same winding as the robot arm.",
+    "picture": {
+     "src": "../versions/P03-v0.5.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "label": "Technical views"
+    },
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.5.0"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-17",
+    "tag": "P03-v0.4.0",
+    "sentence": "The phase wires in the wheel module follow the S actuator routing and clear the steel bell.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.4.0"
+   },
+   {
+    "version": "0.3.1",
+    "date": "2026-12-16",
+    "tag": "P03-v0.3.1",
+    "sentence": "Prepared the model for the website, shape unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.3.1"
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-16",
+    "tag": "P03-v0.3.0",
+    "sentence": "The digital twin models Eurobox transport between containers, including vehicle dynamics, battery use and material flow.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.3.0"
+   },
+   {
+    "version": "0.2.2",
+    "date": "2026-12-15",
+    "tag": "P03-v0.2.2",
+    "sentence": "Added the results of the ramp simulation, model unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.2.2"
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-12-13",
+    "tag": "P03-v0.2.1",
+    "sentence": "Cleaned up the simulation model, shape unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.2.1"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-12",
+    "tag": "P03-v0.2.0",
+    "sentence": "Added a motion model for the simulation.",
+    "picture": {
+     "src": "../versions/P03-v0.2.0/products/P03-mobiler-roboter/urdf/p03_views.png",
+     "label": "Technical views"
+    },
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-12",
+    "tag": "P03-v0.1.0",
+    "sentence": "First chassis with two drive wheels, castors and a front camera.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p03-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p03-konstruktion",
+   "glb": "../models/robots/p03.glb",
+   "poster": "../models/robots/p03.png",
+   "view": [
+    0.8,
+    0.58,
+    1
+   ]
+  },
+  "design": true
+ },
+ {
+  "id": "P04",
+  "name": "Four-legged walking robot",
+  "purpose": "P04 is intended to enable civilian inspections and the transport of firmly secured equipment on uneven ground and stairs.",
+  "cells": [
+   "Z1 motors",
+   "Z2 actuators",
+   "Z4 assembly (plan)",
+   "Z5 controllers",
+   "Z6 battery"
+  ],
+  "note": "Concept. Actuator S is too weak even when standing still. The number of joint sets only holds if a stronger joint can be built just as quickly. That joint does not exist yet.",
+  "metrics": [
+   {
+    "label": "Empty mass (budget)",
+    "display": "22.984 kg",
+    "value": 22.984000000000005
+   },
+   {
+    "label": "Payload target",
+    "display": "2 kg",
+    "value": 2.0
+   },
+   {
+    "label": "Active joints",
+    "display": "12",
+    "value": 12
+   },
+   {
+    "label": "Reference per joint",
+    "display": "Actuator S",
+    "value": "Actuator S"
+   },
+   {
+    "label": "Usable battery energy",
+    "display": "155.52 Wh",
+    "value": 155.51999999999998
+   },
+   {
+    "label": "Runtime (target)",
+    "display": "23.33 min",
+    "value": 23.327999999999996
+   },
+   {
+    "label": "Unit cost (plan)",
+    "display": "open",
+    "value": null
+   },
+   {
+    "label": "Sets/week A",
+    "display": "1.69",
+    "value": 1.69
+   },
+   {
+    "label": "Complete sets A",
+    "display": "1",
+    "value": 1
+   }
+  ],
+  "doc_id": "products-p04-laufroboter-prd",
+  "model": "p04",
+  "glb": "../models/robots/p04-entwurf.glb",
+  "poster": "../models/robots/p04-entwurf.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ],
+  "viewer": "viewer.html?model=p04",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.2.0",
+    "sentence": "Closed shoulders, slimmer neck, emergency stop as a mushroom button.",
+    "picture": null,
+    "newest": true,
+    "corrected": "2026-12-24",
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-entwurf.glb",
+    "missing": null,
+    "poster": "../models/robots/p04-entwurf.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ],
+    "id": "p04",
+    "released": false
+   },
+   {
+    "version": "1.2.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.2.0",
+    "sentence": "Closed shoulders, slimmer neck, emergency stop as a mushroom button.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-v1.2.0.glb",
+    "missing": null,
+    "id": "p04-v1.2.0",
+    "poster": "../models/robots/p04-v1.2.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.1",
+    "date": "2026-12-20",
+    "tag": "P04-v1.1.1",
+    "sentence": "Adjusted the check of the calculation, design unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-v1.1.1.glb",
+    "missing": null,
+    "id": "p04-v1.1.1",
+    "poster": "../models/robots/p04-v1.1.1.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.1.0",
+    "sentence": "New shape of leg and chin, grille in the colour of the shell.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-v1.1.0.glb",
+    "missing": null,
+    "id": "p04-v1.1.0",
+    "poster": "../models/robots/p04-v1.1.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.0.1",
+    "date": "2026-12-20",
+    "tag": "P04-v1.0.1",
+    "sentence": "Updated the description, model unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-v1.0.1.glb",
+    "missing": null,
+    "id": "p04-v1.0.1",
+    "poster": "../models/robots/p04-v1.0.1.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "tag": "P04-v1.0.0",
+    "sentence": "First finished design in sage green.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-v1.0.0.glb",
+    "missing": null,
+    "id": "p04-v1.0.0",
+    "poster": "../models/robots/p04-v1.0.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "0.7.1",
+    "date": "2026-12-19",
+    "tag": "P04-v0.7.1",
+    "sentence": "Updated the reports.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-v0.7.1.glb",
+    "missing": null,
+    "id": "p04-v0.7.1",
+    "poster": "../models/robots/p04-v0.7.1.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "0.7.0",
+    "date": "2026-12-18",
+    "tag": "P04-v0.7.0",
+    "sentence": "Two designs compared, the second is recommended.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P04-B",
+    "glb": "../models/robots/p04-v0.7.0.glb",
+    "missing": null,
+    "id": "p04-v0.7.0",
+    "poster": "../models/robots/p04-v0.7.0.png",
+    "view": [
+     1,
+     0.4,
+     0.8
+    ]
+   },
+   {
+    "version": "0.6.1",
+    "date": "2026-12-18",
+    "tag": "P04-v0.6.1",
+    "sentence": "The design calculation reads shared data, figures unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.6.1"
+   },
+   {
+    "version": "0.6.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.6.0",
+    "sentence": "Repeated the physics simulation with a lighter joint.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.6.0"
+   },
+   {
+    "version": "0.5.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.5.0",
+    "sentence": "Estimated the cost per robot.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.5.0"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.4.0",
+    "sentence": "Calculated standing, trotting, getting up and a step in the physics simulation.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.4.0"
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-16",
+    "tag": "P04-v0.3.0",
+    "sentence": "Calculated a stronger joint for the walking robot and the humanoid.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.3.0"
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-12-16",
+    "tag": "P04-v0.2.1",
+    "sentence": "Planned the assembly sequence, model unchanged.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.2.1"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-15",
+    "tag": "P04-v0.2.0",
+    "sentence": "First preliminary 3D design of the walking robot.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-15",
+    "tag": "P04-v0.1.0",
+    "sentence": "Concept calculation for the walking robot with twelve joints. Today’s joint is too weak.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p04-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p04-konstruktion",
+   "glb": "../models/robots/p04.glb",
+   "poster": "../models/robots/p04.png",
+   "view": [
+    0.65,
+    0.42,
+    1
+   ]
+  },
+  "design": true
+ },
+ {
+  "id": "P05",
+  "name": "Humanoid for civilian assistance",
+  "purpose": "P05 is intended to supply light parts in the workshop and factory, transport material in care settings without patient contact and serve as a platform for teaching and research.",
+  "cells": [
+   "Z1 motors",
+   "Z2 actuators",
+   "Z4 assembly (plan)",
+   "Z5 controllers",
+   "Z6 battery"
+  ],
+  "note": "Concept. Actuator S is overloaded even when standing up. The number of joint sets only holds if a stronger joint can be built just as quickly. That joint does not exist yet.",
+  "metrics": [
+   {
+    "label": "Empty mass (budget)",
+    "display": "31.836 kg",
+    "value": 31.836
+   },
+   {
+    "label": "Payload target per hand",
+    "display": "0.1 kg",
+    "value": 0.1
+   },
+   {
+    "label": "Active joints",
+    "display": "18",
+    "value": 18
+   },
+   {
+    "label": "Reference per joint",
+    "display": "Actuator S",
+    "value": "Actuator S"
+   },
+   {
+    "label": "Usable battery energy",
+    "display": "129.60 Wh",
+    "value": 129.60000000000002
+   },
+   {
+    "label": "Runtime (target)",
+    "display": "16.05 min",
+    "value": 16.051376146788993
+   },
+   {
+    "label": "Unit cost (plan)",
+    "display": "open",
+    "value": null
+   },
+   {
+    "label": "Sets/week A",
+    "display": "1.12",
+    "value": 1.12
+   },
+   {
+    "label": "Complete sets A",
+    "display": "1",
+    "value": 1
+   }
+  ],
+  "doc_id": "products-p05-humanoid-prd",
+  "model": "p05",
+  "glb": "../models/robots/p05-entwurf.glb",
+  "poster": "../models/robots/p05-entwurf.png",
+  "view": [
+   1,
+   0.22,
+   0.48
+  ],
+  "viewer": "viewer.html?model=p05",
+  "stands": [
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P05-v1.2.0",
+    "sentence": "Revised shape, shells split for easier printing.",
+    "picture": null,
+    "newest": true,
+    "corrected": "2026-12-24",
+    "variant": "P05-B",
+    "glb": "../models/robots/p05-entwurf.glb",
+    "missing": null,
+    "poster": "../models/robots/p05-entwurf.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ],
+    "id": "p05",
+    "released": false
+   },
+   {
+    "version": "1.2.0",
+    "date": "2026-12-21",
+    "tag": "P05-v1.2.0",
+    "sentence": "Revised shape, shells split for easier printing.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "../models/robots/p05-v1.2.0.glb",
+    "missing": null,
+    "id": "p05-v1.2.0",
+    "poster": "../models/robots/p05-v1.2.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "1.1.0",
+    "date": "2026-12-20",
+    "tag": "P05-v1.1.0",
+    "sentence": "Hands with fingers and thumbs, bellows behind the knee.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "../models/robots/p05-v1.1.0.glb",
+    "missing": null,
+    "id": "p05-v1.1.0",
+    "poster": "../models/robots/p05-v1.1.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "tag": "P05-v1.0.0",
+    "sentence": "First finished design as a design study, not built.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "../models/robots/p05-v1.0.0.glb",
+    "missing": null,
+    "id": "p05-v1.0.0",
+    "poster": "../models/robots/p05-v1.0.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-18",
+    "tag": "P05-v0.4.0",
+    "sentence": "Two designs compared.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": "P05-B",
+    "glb": "../models/robots/p05-v0.4.0.glb",
+    "missing": null,
+    "id": "p05-v0.4.0",
+    "poster": "../models/robots/p05-v0.4.0.png",
+    "view": [
+     1,
+     0.22,
+     0.48
+    ]
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-16",
+    "tag": "P05-v0.3.0",
+    "sentence": "Simulation model of the humanoid.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p05-v0.3.0"
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-15",
+    "tag": "P05-v0.2.0",
+    "sentence": "First 3D design of the humanoid.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p05-v0.2.0"
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-15",
+    "tag": "P05-v0.1.0",
+    "sentence": "Concept and first sizing of the joints. Today’s joint is too weak.",
+    "picture": null,
+    "newest": false,
+    "corrected": null,
+    "variant": null,
+    "glb": null,
+    "missing": "no-design",
+    "id": "p05-v0.1.0"
+   }
+  ],
+  "construction": {
+   "id": "p05-konstruktion",
+   "glb": "../models/robots/p05.glb",
+   "poster": "../models/robots/p05.png",
+   "view": [
+    1,
+    0.22,
+    0.48
+   ]
+  },
+  "design": true
+ }
+]

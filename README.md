@@ -12,7 +12,7 @@ verkauft und nichts angeboten.
 ## English
 
 This repository holds the built website <https://h-factory.github.io/en/>. The files are generated, please do not edit them by hand. The project behind
-it is under construction. Its source files are not public yet, a date for that is not fixed. Nothing is sold or offered.
+it is in its early stages. Its source files are not public yet, no date has been set. Nothing is sold or offered.
 
 - Found a mistake, have a question or an idea? Open an [issue](https://github.com/H-Factory/H-Factory.github.io/issues).
 - Licences: hardware designs and 3D models CERN-OHL-S-2.0 (motor controller and flight controller mount CERN-OHL-W-2.0), software
