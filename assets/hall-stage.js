@@ -1,9 +1,3 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { stageInput } from './stage-controls.js';
-
 const byId = id => document.getElementById(id);
 
 const { t } = globalThis.siteI18n ?? {
@@ -32,8 +26,15 @@ export function moduleState(steps, module, time) {
   return time < step.start ? 'shelf' : time < step.end ? 'now' : 'done';
 }
 
-async function start() {
+async function start(requested = false) {
   byId('hall-step').textContent = t('Die Halle wird geladen …');
+  const [THREE, { OrbitControls }, { RoomEnvironment }, { GLTFLoader }, { stageInput }] = await Promise.all([
+    import('three'),
+    import('three/addons/controls/OrbitControls.js'),
+    import('three/addons/environments/RoomEnvironment.js'),
+    import('three/addons/loaders/GLTFLoader.js'),
+    import('./stage-controls.js'),
+  ]);
   const data = JSON.parse(byId('hall-data').textContent);
   const stage = document.querySelector('.hall-stage');
   const canvas = byId('hall');
@@ -69,7 +70,8 @@ async function start() {
   controls.maxDistance = 60;
   stageInput(controls, canvas);
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = motion.matches;
   let time = calm ? data.poster_s : 0, playing = false, frame = 0, previous = 0, current = -1;
 
   function draw() {
@@ -139,11 +141,14 @@ async function start() {
   }
 
   play.onclick = () => playing ? pause() : run();
+  timeline.onfocus = pause;
   timeline.oninput = () => { pause(); jump(Number(timeline.value)); };
+  motion.addEventListener('change', () => { if (motion.matches) pause(); });
   for (const row of rows) {
     row.onclick = () => {
       jump(data.steps.find(s => s.module === Number(row.dataset.module)).start);
-      run();
+      if (motion.matches) pause();
+      else run();
     };
   }
   byId('hall-reset').onclick = reset;
@@ -159,16 +164,32 @@ async function start() {
   canvas.dataset.model = 'hall';
   canvas.dataset.modules = module.filter(Boolean).length;
 
-  if (!calm) {
+  if (requested) run();
+  else if (!calm) {
     let begun = false;
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !begun) { begun = true; run(); }
+      if (entry.isIntersecting && !begun && !motion.matches) { begun = true; run(); }
       else if (!entry.isIntersecting && playing) pause();
     }, {threshold: .35}).observe(stage);
   }
 }
 
-if (typeof document !== 'undefined') start().catch(error => {
-  byId('hall-step').textContent = t('Die 3D-Ansicht konnte nicht starten. Das Bild zeigt den Einbau der Module.');
-  console.error(error);
-});
+function load(requested) {
+  const play = byId('hall-play');
+  if (requested) play.setAttribute('aria-disabled', 'true');
+  start(requested).finally(() => play.removeAttribute('aria-disabled')).catch(error => {
+    play.disabled = true;
+    byId('hall-step').textContent = t('Die 3D-Ansicht konnte nicht starten. Das Bild zeigt den Einbau der Module.');
+    console.error(error);
+  });
+}
+
+if (typeof document !== 'undefined') {
+  const connection = navigator.connection;
+  if (connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) {
+    const play = byId('hall-play');
+    play.textContent = t('3D laden und abspielen');
+    play.disabled = false;
+    play.addEventListener('click', () => load(true), { once: true });
+  } else load(false);
+}

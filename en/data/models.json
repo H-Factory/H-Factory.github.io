@@ -469,7 +469,7 @@
     21.0
    ]
   },
-  "total_mass_g": 305.8,
+  "total_mass_g": 305.7,
   "glb": "../models/bldc_5010.glb",
   "component": "bldc-motor",
   "label": "BLDC-5010 motor",
@@ -1954,7 +1954,7 @@
     110.7
    ]
   },
-  "total_mass_g": 1429.4,
+  "total_mass_g": 1429.3,
   "glb": "../models/aktuator_s.glb",
   "component": "aktuator-zykloid",
   "label": "Actuator S · cycloidal 10:1",
@@ -2027,9 +2027,31 @@
   ],
   "poster": "../models/aktuator_s-poster.png"
  },
+ "p01-v2.0.0": {
+  "robot": true,
+  "label": "P01 · Robot arm, v2.0.0",
+  "glb": "../models/robots/p01-v2.0.0.glb",
+  "poster": "../models/robots/p01-v2.0.0.png",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ]
+ },
+ "p01-v1.2.0": {
+  "robot": true,
+  "label": "P01 · Robot arm, v1.2.0",
+  "glb": "../models/robots/p01-v1.2.0.glb",
+  "poster": "../models/robots/p01-v1.2.0.png",
+  "view": [
+   0.55,
+   0.35,
+   1
+  ]
+ },
  "p01-v1.1.0": {
   "robot": true,
-  "label": "P01 · Robot arm (3-axis v1), v1.1.0",
+  "label": "P01 · Robot arm, v1.1.0",
   "glb": "../models/robots/p01-v1.1.0.glb",
   "poster": "../models/robots/p01-v1.1.0.png",
   "view": [
@@ -2040,7 +2062,7 @@
  },
  "p01-v1.0.0": {
   "robot": true,
-  "label": "P01 · Robot arm (3-axis v1), v1.0.0",
+  "label": "P01 · Robot arm, v1.0.0",
   "glb": "../models/robots/p01-v1.0.0.glb",
   "poster": "../models/robots/p01-v1.0.0.png",
   "view": [
@@ -2051,7 +2073,7 @@
  },
  "p01-v0.2.0": {
   "robot": true,
-  "label": "P01 · Robot arm (3-axis v1), v0.2.0",
+  "label": "P01 · Robot arm, v0.2.0",
   "glb": "../models/robots/p01-v0.2.0.glb",
   "poster": "../models/robots/p01-v0.2.0.png",
   "view": [
@@ -2062,13 +2084,35 @@
  },
  "p01-konstruktion": {
   "robot": true,
-  "label": "P01 · Robot arm (3-axis v1), engineering model",
+  "label": "P01 · Robot arm, engineering model",
   "glb": "../models/robots/p01.glb",
   "poster": "../models/robots/p01.png",
   "view": [
    0.55,
    0.5,
    -1
+  ]
+ },
+ "p02-v2.0.0": {
+  "robot": true,
+  "label": "P02 · Inspection quadcopter, v2.0.0",
+  "glb": "../models/robots/p02-v2.0.0.glb",
+  "poster": "../models/robots/p02-v2.0.0.png",
+  "view": [
+   1,
+   0.7,
+   0.6
+  ]
+ },
+ "p02-v1.2.0": {
+  "robot": true,
+  "label": "P02 · Inspection quadcopter, v1.2.0",
+  "glb": "../models/robots/p02-v1.2.0.glb",
+  "poster": "../models/robots/p02-v1.2.0.png",
+  "view": [
+   1,
+   0.7,
+   0.6
   ]
  },
  "p02-v1.1.0": {
@@ -2113,6 +2157,17 @@
    0.24,
    0.82,
    1
+  ]
+ },
+ "p03-v2.0.0": {
+  "robot": true,
+  "label": "P03 · Mobile logistics robot, v2.0.0",
+  "glb": "../models/robots/p03-v2.0.0.glb",
+  "poster": "../models/robots/p03-v2.0.0.png",
+  "view": [
+   1,
+   0.5,
+   0.8
   ]
  },
  "p03-v1.2.0": {
@@ -2170,9 +2225,20 @@
    1
   ]
  },
+ "p04-v2.0.0": {
+  "robot": true,
+  "label": "P04 · Four-legged walking robot, v2.0.0",
+  "glb": "../models/robots/p04-v2.0.0.glb",
+  "poster": "../models/robots/p04-v2.0.0.png",
+  "view": [
+   1,
+   0.4,
+   0.8
+  ]
+ },
  "p04-v1.2.0": {
   "robot": true,
-  "label": "P04 · Four-legged robot, v1.2.0",
+  "label": "P04 · Four-legged walking robot, v1.2.0",
   "glb": "../models/robots/p04-v1.2.0.glb",
   "poster": "../models/robots/p04-v1.2.0.png",
   "view": [
@@ -2183,7 +2249,7 @@
  },
  "p04-v1.1.1": {
   "robot": true,
-  "label": "P04 · Four-legged robot, v1.1.1",
+  "label": "P04 · Four-legged walking robot, v1.1.1",
   "glb": "../models/robots/p04-v1.1.1.glb",
   "poster": "../models/robots/p04-v1.1.1.png",
   "view": [
@@ -2194,7 +2260,7 @@
  },
  "p04-v1.1.0": {
   "robot": true,
-  "label": "P04 · Four-legged robot, v1.1.0",
+  "label": "P04 · Four-legged walking robot, v1.1.0",
   "glb": "../models/robots/p04-v1.1.0.glb",
   "poster": "../models/robots/p04-v1.1.0.png",
   "view": [
@@ -2205,7 +2271,7 @@
  },
  "p04-v1.0.1": {
   "robot": true,
-  "label": "P04 · Four-legged robot, v1.0.1",
+  "label": "P04 · Four-legged walking robot, v1.0.1",
   "glb": "../models/robots/p04-v1.0.1.glb",
   "poster": "../models/robots/p04-v1.0.1.png",
   "view": [
@@ -2216,7 +2282,7 @@
  },
  "p04-v1.0.0": {
   "robot": true,
-  "label": "P04 · Four-legged robot, v1.0.0",
+  "label": "P04 · Four-legged walking robot, v1.0.0",
   "glb": "../models/robots/p04-v1.0.0.glb",
   "poster": "../models/robots/p04-v1.0.0.png",
   "view": [
@@ -2227,7 +2293,7 @@
  },
  "p04-v0.7.1": {
   "robot": true,
-  "label": "P04 · Four-legged robot, v0.7.1",
+  "label": "P04 · Four-legged walking robot, v0.7.1",
   "glb": "../models/robots/p04-v0.7.1.glb",
   "poster": "../models/robots/p04-v0.7.1.png",
   "view": [
@@ -2238,7 +2304,7 @@
  },
  "p04-v0.7.0": {
   "robot": true,
-  "label": "P04 · Four-legged robot, v0.7.0",
+  "label": "P04 · Four-legged walking robot, v0.7.0",
   "glb": "../models/robots/p04-v0.7.0.glb",
   "poster": "../models/robots/p04-v0.7.0.png",
   "view": [
@@ -2256,6 +2322,17 @@
    0.65,
    0.42,
    1
+  ]
+ },
+ "p05-v2.0.0": {
+  "robot": true,
+  "label": "P05 · Humanoid for civilian assistance, v2.0.0",
+  "glb": "../models/robots/p05-v2.0.0.glb",
+  "poster": "../models/robots/p05-v2.0.0.png",
+  "view": [
+   1,
+   0.22,
+   0.48
   ]
  },
  "p05-v1.2.0": {

@@ -73,13 +73,14 @@
     const name = asked.split('-v')[0];
     if (name === asked || !Array.from(models.options).some((option) => option.value === name)) return;
     unknown.hidden = false;
-    wanted = name;
+    wanted = asked;
     address(name);
     return;
   }
-  const options = Array.from(robot.select.options);
-  const found = options.find((option) => option.value === asked)
-    || options.find((option) => option.dataset.version && `${robot.newest}-${option.dataset.version}` === asked);
+  const found = Array.from(robot.select.options).find((option) => option.value === asked);
   unknown.hidden = !!found;
   choose(robot, found ? found.value : robot.newest);
+  if (!found && asked.startsWith(robot.newest + '-v')) {
+    wanted = asked;
+  }
 })();

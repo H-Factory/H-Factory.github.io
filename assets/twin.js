@@ -284,6 +284,12 @@ async function start() {
 
   function select(id) {
     if (selected === id) return;
+    for (const [key, station] of stations) {
+      for (const control of [station.pin, station.row]) {
+        if (key === id) control.setAttribute('aria-describedby', tip.id);
+        else control.removeAttribute('aria-describedby');
+      }
+    }
     selected = id;
     draw();
   }
@@ -294,7 +300,7 @@ async function start() {
     const row = station.row = document.createElement('button');
     pin.className = 'twin-pin';
     pin.textContent = index;
-    pin.setAttribute('aria-label', station.title);
+    pin.setAttribute('aria-label', index + ' · ' + station.title);
     row.className = 'twin-row';
     row.innerHTML = '<b></b><span></span><strong></strong><progress max="1"></progress>';
     row.children[0].textContent = index;
@@ -304,9 +310,13 @@ async function start() {
     document.querySelector('.twin-board').append(row);
     for (const button of [pin, row]) {
       button.onpointerenter = button.onfocus = button.onclick = () => select(id);
-      button.onpointerleave = button.onblur = () => select(null);
+      button.onpointerleave = () => { if (!button.matches(':focus-visible')) select(null); };
+      button.onblur = () => select(null);
     }
   }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') select(null);
+  });
 
   const cards = places.map(({slot}) => {
     const card = document.createElement('div');
@@ -368,7 +378,7 @@ async function start() {
           t('Platz {n}', {n: slot + 1}) + ' · ' + (typeof part === 'number' ? t('Teil {n}', {n: String(part)}) : lot(part)));
         const waits = s.waiting.map(e => e.reason === 'repair' ? t('Reparatur') :
           e.reason === 'output' ? t('Ausgangspuffer voll') : t('Teil {n} wartet', {n: String(e.part)}));
-        tip.textContent = [station.title, t('{busy}/{all} belegt', {busy: s.active.size, all: trace.slots[id]}) + ' · ' +
+        tip.textContent = [pin.getAttribute('aria-label'), t('{busy}/{all} belegt', {busy: s.active.size, all: trace.slots[id]}) + ' · ' +
           percent(s.utilization), ...parts, ...waits].join('\n');
         tip.hidden = false;
         tip.style.left = Math.max(6, Math.min(x - tip.offsetWidth / 2, w - tip.offsetWidth - 6)) + 'px';
@@ -416,6 +426,7 @@ async function start() {
     play.textContent = t('Pause');
     frame = requestAnimationFrame(tick);
   };
+  timeline.onfocus = pause;
   timeline.oninput = () => {
     time = Number(timeline.value);
     pause();
@@ -425,7 +436,9 @@ async function start() {
   reset();
   byId('twin-status').hidden = true;
   play.disabled = timeline.disabled = false;
-  if (!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) play.onclick();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  reduced.addEventListener('change', () => { if (reduced.matches) pause(); });
+  if (!document.hidden && !reduced.matches) play.onclick();
   canvas.dataset.model = cell;
 }
 

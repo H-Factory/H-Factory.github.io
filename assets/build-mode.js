@@ -10,6 +10,9 @@ function buildMode(root) {
   const steps = data.schritte;
   const part = (name, within = dialog) => within.querySelector(`[data-bm="${name}"]`);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const preview = Boolean(data.vorschau);
+  const reading = Boolean(data.reading);
+  const building = Boolean(data.building);
   const make = (tag, props = {}, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...children);
@@ -29,11 +32,12 @@ function buildMode(root) {
 
   function progress() {
     const state = load(), done = {};
-    for (const s of steps) if (state.erledigt?.[s.id]) done[s.id] = state.erledigt[s.id];
-    for (const chapter of data.kapitel) {
+    for (const s of steps) if (!preview && state.erledigt?.[s.id]) done[s.id] = state.erledigt[s.id];
+    for (const chapter of reading ? steps : preview ? [] : data.kapitel) {
       const boxes = ticks(chapter.id);
       if (!boxes.length || !boxes.every((box) => box.checked)) continue;
-      for (const s of steps) if (s.kapitel === chapter.id) done[s.id] ??= true;
+      if (reading) done[chapter.id] = true;
+      else for (const s of steps) if (s.kapitel === chapter.id) done[s.id] ??= true;
     }
     const open = steps.findIndex((s) => !done[s.id]);
     let at = steps.findIndex((s) => s.id === state.schritt);
@@ -49,16 +53,24 @@ function buildMode(root) {
 
   function showProgress() {
     const p = progress();
+    const readCount = reading && (building ? t('{fertig} von {alle} Schritten erledigt', { fertig: p.count, alle: steps.length })
+      : t('{fertig} von {alle} Schritten gelesen', { fertig: p.count, alle: steps.length }));
     for (const bar of document.querySelectorAll('[data-bm="bar"]')) {
       bar.setAttribute('aria-valuenow', p.count);
-      bar.setAttribute('aria-valuetext', t('{fertig} von {alle} Schritten erledigt', { fertig: p.count, alle: steps.length }));
+      bar.setAttribute('aria-valuetext', readCount || t('{fertig} von {alle} Schritten erledigt', { fertig: p.count, alle: steps.length }));
       bar.firstElementChild.style.width = `${100 * p.count / steps.length}%`;
     }
-    part('start-label', root).textContent = p.complete ? t('Baumodus noch einmal ansehen')
+    part('start-label', root).textContent = preview ? t('Vorschau ansehen') : p.complete ? t('Baumodus noch einmal ansehen')
       : p.started ? t('Weiterbauen bei Schritt {nr}', { nr: p.at + 1 }) : t('Baumodus starten');
-    part('summary', root).textContent = !p.started ? t('{alle} Schritte, noch keiner erledigt', { alle: steps.length })
+    part('summary', root).textContent = preview ? t('{alle} Schritte, nur zum Ansehen', { alle: steps.length }) : !p.started ? t('{alle} Schritte, noch keiner erledigt', { alle: steps.length })
       : [t('{fertig} von {alle} Schritten erledigt', { fertig: p.count, alle: steps.length }),
         p.last && t('zuletzt gebaut am {datum}', { datum: p.last })].filter(Boolean).join(' · ');
+    if (reading) {
+      part('summary', root).textContent = readCount;
+      part('start-label', root).textContent = p.started && !p.complete
+        ? (building ? t('Weiterbauen bei Schritt {nr}', { nr: p.at + 1 }) : t('Weiter mit Schritt {nr}', { nr: p.at + 1 }))
+        : building ? t('Baumodus starten') : t('In 3D ansehen');
+    }
     for (const option of part('jump').querySelectorAll('option')) {
       const s = steps[Number(option.value)];
       option.textContent = `${p.done[s.id] ? '✓ ' : ''}${s.nr} · ${s.titel}`;
@@ -68,21 +80,26 @@ function buildMode(root) {
 
   let stage = null, loading = null, index = 0, dragging = false, byTab = false;
   const pictures = new Map();
+  const still = reading && make('img', { className: 'hw-still', alt: '' });
+  if (still) part('canvas').before(still);
   const say = (text) => { part('message').textContent = text; part('message').hidden = !text; };
 
   function loadStage() {
     loading ??= import('./build-mode-stage.js').then((module) => module.createStage({
       canvas: part('canvas'), glb: data.glb, names: data.knoten, steps, reduced: reduced.matches, onFrame,
-      inset: () => ({ top: part('top').offsetHeight, bottom: part('player').offsetHeight }),
+      inset: () => ({ top: getComputedStyle(part('top')).position === 'absolute' ? 0 : part('top').offsetHeight,
+                      bottom: part('player').offsetHeight }),
     })).then((made) => {
       stage = made;
+      if (still) still.hidden = true;
       part('player').disabled = false;
       say('');
       if (dialog.open) { stage.open(); stage.show(index); drawPictures(); performance.mark('build-mode-ready'); }
     }).catch((error) => {
       loading = null;
       console.warn(t('Baumodus ohne 3D-Ansicht:'), error);
-      say(t('Die 3D-Ansicht lässt sich hier nicht öffnen. Texte, Teilelisten und Downloads funktionieren trotzdem.'));
+      say(still ? t('Standbild · 3D nicht verfügbar') :
+        t('Die 3D-Ansicht lässt sich hier nicht öffnen. Texte, Teilelisten und Downloads funktionieren trotzdem.'));
     });
     return loading;
   }
@@ -117,12 +134,14 @@ function buildMode(root) {
     if (row.bild.length) picture.dataset.nodes = row.bild.join(',');
     picture.setAttribute('aria-hidden', 'true');
     const detail = row.aus ? t('fertig aus Schritt {nr}', { nr: row.aus }) : row.detail;
-    return make('li', {}, picture, make('span', { className: 'bm-count', textContent: `${row.menge} ×` }),
-      make('span', { className: 'bm-part' }, row.name, ...(detail ? [make('small', { textContent: detail })] : [])));
+    const label = make('span', { className: 'bm-part' }, row.name);
+    if (detail) label.append(make('small', { textContent: detail }));
+    if (row.file) label.append(make('code', { textContent: row.file }));
+    return make('li', {}, picture, make('span', { className: 'bm-count', textContent: `${row.menge} ×` }), label);
   }
 
   function checks(step) {
-    const list = part('checks'), boxes = step.kapitelende ? ticks(step.kapitel) : [];
+    const list = part('checks'), boxes = reading ? ticks(step.id) : step.kapitelende && !preview ? ticks(step.kapitel) : [];
     part('checks-section').hidden = !boxes.length;
     list.replaceChildren(...boxes.map((box) => {
       const copy = make('input', { type: 'checkbox', checked: box.checked });
@@ -135,6 +154,10 @@ function buildMode(root) {
       label.querySelector('span input')?.remove();
       return make('li', {}, label);
     }));
+  }
+
+  function unlink(node) {
+    if (preview) for (const link of node.querySelectorAll('a[href^="http"]')) link.replaceWith(...link.childNodes);
   }
 
   function section(name, filled) { part(`${name}-section`).hidden = !filled; }
@@ -155,16 +178,36 @@ function buildMode(root) {
     section('tools', step.werkzeug.length);
     part('tools').replaceChildren(...step.werkzeug.map((name) => make('li', { textContent: name })));
     checks(step);
-    part('text-section').open = false;
+    if (reading) {
+      const source = document.getElementById(`schritt-${step.id}`);
+      if (!stage) still.src = window.siteI18n.asset(step.poster);
+      if (!step.liste.length) {
+        section('parts', true);
+        part('parts').append(source.querySelector('.hw-files li').cloneNode(true));
+      }
+      part('review').replaceChildren(source.querySelector('.step-review').cloneNode(true));
+      const views = source.querySelector('.hw-details');
+      if (views) part('review').append(views.cloneNode(true));
+      const guide = source.closest('.hw-guide');
+      for (const reference of guide.querySelectorAll('[data-reference]')) {
+        if (reference.dataset.reference && !reference.dataset.reference.split(' ').includes(step.id)) continue;
+        const copy = reference.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.open = false;
+        part('review').append(copy);
+      }
+    }
+    part('text-section').open = building;
     part('text').innerHTML = step.text;
+    for (const name of ['short', 'warning', 'text']) unlink(part(name));
     for (const link of part('text').querySelectorAll('a:not([href^="#"])')) Object.assign(link, { target: '_blank', rel: 'noopener' });
-    part('chapter-link').href = `#${chapter.anker}`;
+    part('chapter-link').href = reading ? `#schritt-${step.id}` : `#${chapter.anker}`;
     section('downloads', step.downloads.length);
     part('downloads-section').open = false;
     part('downloads-label').textContent = t('Downloads ({zahl})', { zahl: step.downloads.length });
     part('downloads').replaceChildren(...step.downloads.map((d) => make('a', { href: d.href, download: '', textContent: named(d.label, d.href) })));
     part('back').disabled = index === 0;
-    part('next-label').textContent = index === steps.length - 1 ? t('Fertig') : t('Nächster Schritt');
+    part('next-label').textContent = building ? (index < steps.length - 1 ? t('Erledigt, weiter') : t('Fertig')) : index < steps.length - 1 ? t('Nächster Schritt') : preview ? t('Vorschau beenden') : t('Fertig');
     part('jump').value = String(index);
     part('scroll').scrollTop = 0;
     askReset(false);
@@ -181,7 +224,9 @@ function buildMode(root) {
   }
   function next() {
     if (!dialog.open) return;
-    if (index < steps.length - 1) { go(index + 1, true); return; }
+    if (building) for (const box of ticks(steps[index].id)) if (!box.checked) box.click();
+    if (index < steps.length - 1) { go(index + 1, !preview); return; }
+    if (preview) { close(); return; }
     store({ schritt: steps[index].id, erledigt: { [steps[index].id]: new Date().toISOString() } });
     const { open: left } = progress();
     if (left >= 0) store({ schritt: steps[left].id });
@@ -194,15 +239,18 @@ function buildMode(root) {
     if (dialog.open && (!awake || awake.released)) awake = lock;
     else lock.release();
   }).catch(() => {});
-  let tapped = null;
+  let tapped = null, launcher = null;
   function open(event) {
     if (dialog.open) return;
     tapped = event;
+    launcher = event.currentTarget;
     away = byTab = dragging = false;
     performance.mark('build-mode-open');
     dialog.showModal();
     document.documentElement.classList.add('bm-open');
-    const p = progress(), at = p.complete ? 0 : p.at;
+    const p = progress(), at = event.currentTarget.hasAttribute('data-open-step')
+      ? Number(event.currentTarget.dataset.openStep) : p.complete ? 0 : p.at;
+    if (reading) store({ schritt: steps[at].id });
     if (stage) stage.open();
     show(at);
     part('next').focus();
@@ -213,7 +261,7 @@ function buildMode(root) {
   function close() { if (dialog.open) dialog.close(); }
   function leave() { away = true; close(); }
   function arrive() {
-    if (!away) part('start', root).focus();
+    if (!away) (launcher?.getClientRects().length ? launcher : part('start', root)).focus();
     else document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }
   dialog.addEventListener('close', () => {
@@ -253,9 +301,19 @@ function buildMode(root) {
   });
 
   part('start', root).addEventListener('click', open);
-  for (const type of ['pointerenter', 'focus']) {
-    part('start', root).addEventListener(type, () => import('./build-mode-stage.js').catch(() => {}), { once: true });
+  if (building) part('review').before(part('text-section'));
+  if (reading) for (const list of document.querySelectorAll('.hw-guide > .hw-stock:not([data-reference])')) {
+    part('tools-section').append(list.cloneNode(true));
   }
+  if (reading) for (const button of document.querySelectorAll('[data-open-step]')) {
+    button.hidden = false;
+    button.addEventListener('click', open);
+  }
+  part('start', root).addEventListener('pointerenter', event => {
+    const connection = navigator.connection;
+    if (event.pointerType !== 'mouse' || connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) return;
+    import('./build-mode-stage.js').catch(() => {});
+  }, { once: true });
   dialog.addEventListener('click', (event) => {
     const twice = event.detail && event.timeStamp - tapped.timeStamp < 500 && Math.hypot(event.screenX - tapped.screenX, event.screenY - tapped.screenY) < 40;
     if (twice) { event.preventDefault(); event.stopPropagation(); }
@@ -275,6 +333,7 @@ function buildMode(root) {
     });
   }
   const slider = part('time');
+  slider.addEventListener('focus', () => stage?.pause());
   slider.addEventListener('pointerdown', () => { dragging = true; });
   slider.addEventListener('input', () => { stage?.seek(slider.value / 1000 * stage.status.duration); });
   for (const type of ['pointerup', 'pointercancel']) slider.addEventListener(type, () => { dragging = false; });
@@ -291,6 +350,19 @@ function buildMode(root) {
     else if (link) newTab = !(event.ctrlKey || event.metaKey || event.shiftKey);
   });
 
+  function updateTables() {
+    for (const frame of part('text').querySelectorAll('.bm-table')) {
+      if (frame.clientWidth && frame.scrollWidth > frame.clientWidth) frame.tabIndex = 0;
+      else frame.removeAttribute('tabindex');
+    }
+  }
+  part('text-section').addEventListener('toggle', updateTables);
+  if (window.ResizeObserver) new ResizeObserver(updateTables).observe(part('text'));
+  else window.addEventListener('resize', updateTables);
+  part('text').addEventListener('focusin', (event) => {
+    if (event.target.matches('.bm-table:focus-visible')) event.target.scrollIntoView({ block: 'start' });
+  });
+
   document.addEventListener('keydown', (event) => { if (event.key === 'Tab') byTab = true; }, true);
   dialog.addEventListener('pointerdown', () => { byTab = newTab = false; }, true);
   const busy = (event) => byTab && event.target !== slider && event.target.matches('button, a, input, select, summary');
@@ -301,6 +373,7 @@ function buildMode(root) {
     if (!dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
     const { key } = event;
     if (key === 'Escape') { event.preventDefault(); close(); return; }
+    if (event.target.matches('select, input:not([type=range]), .bm-table, .bm-table *')) return;
     if (key === ' ') {
       if (busy(event)) return;
       event.preventDefault();
@@ -308,7 +381,7 @@ function buildMode(root) {
       if (!event.repeat) toggle();
       return;
     }
-    if (key.startsWith('Arrow') && event.target === slider && byTab) {
+    if (key.startsWith('Arrow') && event.target === slider) {
       event.preventDefault();
       stage?.seek(stage.status.time + (key === 'ArrowRight' || key === 'ArrowUp' ? .25 : -.25));
     } else if (key.startsWith('Arrow') && event.shiftKey) {
@@ -324,7 +397,7 @@ function buildMode(root) {
   });
   document.addEventListener('keyup', (event) => { if (event.key === ' ' && swallow) { event.preventDefault(); swallow = false; } });
 
-  function askReset(open) { part('reset').hidden = open; part('reset-ask').hidden = !open; }
+  function askReset(open) { part('reset').hidden = (preview && !reading) || open; part('reset-ask').hidden = !open; }
   part('reset').addEventListener('click', () => { askReset(true); part('reset-no').focus(); });
   part('reset-no').addEventListener('click', () => { askReset(false); part('reset').focus(); });
   part('reset-yes').addEventListener('click', () => document.dispatchEvent(new CustomEvent('guide-reset')));
@@ -346,6 +419,7 @@ function buildMode(root) {
     if (dialog.open) checks(steps[index]);
   });
 
+  if (preview && !reading) for (const node of [...dialog.querySelectorAll('[data-bm="bar"], [data-bm="reset"]'), ...root.querySelectorAll('[data-bm="bar"]')]) node.hidden = true;
   part('start', root).hidden = false;
   showProgress();
   root.buildMode = {
@@ -356,6 +430,7 @@ function buildMode(root) {
     visibleNodes: () => stage?.visibleNodes() || [],
     camera: () => stage?.camera(),
     offsetOf: (name) => stage?.offsetOf(name),
+    endsOf: (name) => stage?.endsOf(name),
     turnOf: (name) => stage?.turnOf(name),
     stateOf: (name) => stage?.stateOf(name),
     seek: (seconds) => stage?.seek(seconds),

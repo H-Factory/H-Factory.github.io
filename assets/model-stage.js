@@ -153,8 +153,8 @@ async function start() {
     import('three/addons/loaders/GLTFLoader.js'),
     import('three/addons/environments/RoomEnvironment.js'),
     import('./stage-controls.js'),
-    import('./robot-model.js'),
-    import('./station-model.js'),
+    hero ? {} : import('./robot-model.js'),
+    hero ? {} : import('./station-model.js'),
     fetch('data/models.json'),
   ]);
   if (!response.ok) throw new Error(t('Modellkatalog fehlt.'));
@@ -196,9 +196,9 @@ async function start() {
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.001, 10);
   camera.position.set(0, 0, 1);
   const controls = new OrbitControls(camera, canvas);
-  stageInput(controls, canvas);
   controls.enablePan = false;
   controls.enableZoom = !hero;
+  stageInput(controls, canvas);
   controls.minZoom = 0.45;
   controls.maxZoom = 4;
   const loader = new GLTFLoader();

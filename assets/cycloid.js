@@ -133,6 +133,7 @@ async function start() {
     slider.value = Math.round(fraction * slider.max);
     byId('drive-angle').textContent = degrees(fraction * slider.max);
     byId('output-angle').textContent = degrees(-360 * fraction || 0);
+    slider.setAttribute('aria-valuetext', byId('drive-angle').textContent);
     renderer.render(scene, camera);
     canvas.dataset.model = 'zykloid';
     if (playing) redraw();
@@ -186,6 +187,7 @@ async function start() {
     byId(id).addEventListener('click', () => { settings[key] = !settings[key]; applyView(); });
   }
   play.addEventListener('click', () => setPlaying(!playing));
+  slider.addEventListener('focus', () => setPlaying(false));
   slider.addEventListener('input', () => {
     fraction = slider.valueAsNumber / Number(slider.max);
     setPlaying(false);

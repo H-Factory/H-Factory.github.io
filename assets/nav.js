@@ -143,8 +143,13 @@
   const isOpen = (toggle) => toggle.getAttribute('aria-expanded') === 'true';
   const visible = (toggle) => toggle.getClientRects().length > 0;
   const set = (toggle, open) => toggle.setAttribute('aria-expanded', String(open));
-  const openToggle = () => toggles.findLast(isOpen);
+  const openToggle = () => toggles.findLast(toggle => isOpen(toggle) && visible(toggle));
   const closeAll = () => toggles.forEach((toggle) => set(toggle, false));
+  for (const toggle of toggles) {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (panel?.contains(document.activeElement) && visible(toggle)) set(toggle, true);
+  }
+  nav.classList.add('nav-ready');
 
   for (const toggle of toggles) {
     toggle.addEventListener('click', () => {
@@ -159,8 +164,9 @@
     });
   }
   document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
     const toggle = openToggle();
-    if (event.key !== 'Escape' || !toggle || document.querySelector('dialog[open]')) return;
+    if (!toggle || document.querySelector('dialog[open]')) return;
     event.preventDefault();
     event.stopPropagation();
     set(toggle, false);
@@ -172,7 +178,13 @@
     }
   }, true);
   window.addEventListener('resize', () => {
+    const active = document.activeElement;
     if (toggles.some((toggle) => isOpen(toggle) && !visible(toggle))) closeAll();
+    if (nav.contains(active) && !visible(active)) {
+      const branch = active.closest('.nav-branch, .nav-tools')?.querySelector('.nav-toggle');
+      const fallback = [branch, ...toggles].find(button => button && visible(button));
+      (fallback || nav.querySelector('a'))?.focus();
+    }
   });
   window.addEventListener('pagehide', closeAll);
 })();

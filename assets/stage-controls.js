@@ -34,7 +34,8 @@ export function nudge(controls, change) {
 export function stageInput(controls, canvas, {busy = () => false} = {}) {
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'application');
-  canvas.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Plus Minus');
+  const arrows = 'ArrowLeft ArrowRight ArrowUp ArrowDown';
+  canvas.setAttribute('aria-keyshortcuts', controls.enableZoom ? arrows + ' Plus Minus' : arrows);
   canvas.style.touchAction = 'pan-y';
   let chosen = false;
   canvas.addEventListener('pointerdown', () => { chosen = true; });
@@ -44,7 +45,8 @@ export function stageInput(controls, canvas, {busy = () => false} = {}) {
   }, {capture: true});
   canvas.addEventListener('keydown', event => {
     const change = KEYS[event.key];
-    if (!change || busy() || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!change || (typeof change === 'number' && !controls.enableZoom)) return;
+    if (busy() || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     controls.dispatchEvent({type: 'start'});
     nudge(controls, change);

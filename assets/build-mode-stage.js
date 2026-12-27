@@ -68,14 +68,21 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     if (!mesh) throw new Error(window.siteI18n.t('Knoten {name} fehlt im Modell', { name }));
     mesh.geometry.computeBoundingBox();
     const box = mesh.geometry.boundingBox;
-    const corners = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(
-      (i & 1 ? box.max : box.min).x, (i & 2 ? box.max : box.min).y, (i & 4 ? box.max : box.min).z).add(mesh.position));
-    const centre = box.getCenter(new THREE.Vector3()).add(mesh.position);
+    const ends = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(
+      (i & 1 ? box.max : box.min).x, (i & 2 ? box.max : box.min).y, (i & 4 ? box.max : box.min).z));
     if (!outlines.has(mesh.geometry)) outlines.set(mesh.geometry, new THREE.EdgesGeometry(mesh.geometry, 38));
     const edges = new THREE.LineSegments(outlines.get(mesh.geometry), edgeLook.calm);
     mesh.add(edges);
-    return { name, mesh, edges, seat: mesh.position.clone(), corners, centre, base: matte(mesh.material), count: mesh.geometry.index.count };
+    const body = { name, mesh, edges, ends, home: mesh.position.clone(), seat: new THREE.Vector3(), turn: new THREE.Quaternion(), base: matte(mesh.material), count: mesh.geometry.index.count };
+    settle(body);
+    return body;
   });
+  function settle(b, place) {
+    b.seat.copy(place ? vec(place.p) : b.home);
+    if (place) b.turn.fromArray(place.q); else b.turn.identity();
+    b.corners = b.ends.map((c) => c.clone().applyQuaternion(b.turn).add(b.seat));
+    b.centre = new THREE.Box3().setFromPoints(b.corners).getCenter(new THREE.Vector3());
+  }
   for (const b of bodies) {
     b.mesh.visible = false;
     b.mesh.castShadow = b.mesh.receiveShadow = true;
@@ -96,11 +103,17 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
   let step = null, time = 0, playing = false, speed = 1, dirty = true, open = false;
   let own = [], stale = [];
 
-  function lively(indices) {
+  function lively(indices, glass = [], thin = false) {
     const set = new Map(), line = edgeLook.live.clone();
     own.push(line);
     for (const i of indices) {
       const { base, mesh } = bodies[i];
+      if (glass.includes(i)) {
+        mesh.material = shared(base, 'glass');
+        mesh.castShadow = false;
+        bodies[i].edges.material = thin ? edgeLook.glass : line;
+        continue;
+      }
       if (!set.has(base)) {
         const m = base.clone();
         m.transparent = true;
@@ -140,16 +153,17 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     }
   }
 
-  function entry(e, start) {
-    const kind = reduced ? 'fade' : { stecken: 'fly', schrauben: 'screw', wachsen: 'grow', erscheinen: 'fade' }[e.art];
+  function entry(e, start, glass, built) {
+    const off = e.art === 'abnehmen';
+    const kind = off ? 'off' : reduced ? 'fade' : { stecken: 'fly', schrauben: 'screw', wachsen: 'grow', erscheinen: 'fade' }[e.art];
     const nodes = e.n.map((i) => bodies[i]);
     const offsets = nodes.map((_, k) => vec(e.v[e.v.length > 1 ? k : 0]));
     const single = e.v.length === 1 && kind !== 'screw';
-    const each = { fly: FLY, screw: SCREW, grow: GROW, fade: FADE }[kind];
+    const each = { fly: FLY, off: FLY, screw: SCREW, grow: GROW, fade: FADE }[kind];
     const stagger = single || kind === 'fade' || nodes.length < 2 ? 0 : Math.min(.28, STAGGER / (nodes.length - 1));
-    const look = lively(e.n);
+    const look = lively(e.n, glass), gone = (e.weg || []).map((i) => [bodies[i], built.has(i)]);
     let guides = [];
-    if (kind === 'fly' || kind === 'screw') {
+    if (kind === 'fly' || kind === 'screw' || off && !reduced) {
       const box = new THREE.Box3().setFromPoints(nodes.flatMap((b) => b.corners));
       guides = single ? [guide(box.getCenter(new THREE.Vector3()), offsets[0])] : nodes.map((b, k) => guide(b.centre, offsets[k]));
     }
@@ -160,13 +174,14 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
       let shown = 0;
       nodes.forEach((b, k) => {
         const u = clamp((t - item.start - k * item.stagger) / item.each);
-        b.mesh.visible = u > 0;
+        b.mesh.visible = off || u > 0;
         shown = Math.max(shown, u);
         if (kind === 'fly') b.mesh.position.copy(b.seat).addScaledVector(offsets[k], 1 - smooth(land(u)));
+        if (off) b.mesh.position.copy(b.seat).addScaledVector(offsets[k], reduced ? Number(u === 1) : smooth(u));
         if (kind === 'screw') {
           const near = clamp(u / .4), drive = clamp((u - .4) / .6);
           b.mesh.position.copy(b.seat).addScaledVector(offsets[k], u < .4 ? 1 - (1 - THREAD) * smooth(near) : THREAD * (1 - drive));
-          b.mesh.quaternion.setFromAxisAngle(vec(e.achse[k]), drive * TURNS * 2 * Math.PI);
+          b.mesh.quaternion.setFromAxisAngle(vec(e.achse[k]), drive * TURNS * 2 * Math.PI).multiply(b.turn);
         }
         if (kind === 'grow') b.edges.visible = u === 1;
         if (kind === 'grow') b.mesh.geometry.setDrawRange(0, u < 1 ? Math.ceil(b.count / 3 * smooth(u)) * 3 : Infinity);
@@ -175,7 +190,8 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
           guides[k].material.opacity = Math.sin(Math.PI * clamp(u)) ** .5;
         }
       });
-      look.opacity(kind === 'grow' ? 1 : clamp(shown / (kind === 'fade' ? 1 : .18)));
+      for (const [b, before] of gone) b.mesh.visible = t < (off ? item.start : item.end) && (before || b.mesh.visible);
+      look.opacity(off || kind === 'grow' ? 1 : clamp(shown / (kind === 'fade' ? 1 : .18)));
       look.light(.3 * Math.sin(Math.PI * clamp((t - item.end) / PULSE)));
     };
     return item;
@@ -190,17 +206,60 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     });
   }
 
+  function work(f, start, glass) {
+    const coils = f.wachsen.map(({ n, von, stuecke }) => [bodies[n], von, stuecke]), last = f.zeit.length - 1;
+    const pieces = f.faden.map((n) => bodies[n]), rest = f.stueck === null ? null : bodies[f.stueck];
+    lively([...f.n, ...f.faden, ...(rest ? [f.stueck] : []), ...f.wachsen.map(({ n }) => n)], glass, true);
+    for (const i of f.n) bodies[i].mesh.visible = true;
+    const base = vec(f.basis).divideScalar(1e6), corner = (state, k) => new THREE.Vector3().fromArray(f.strecke[state], 3 * k).divideScalar(1e6);
+    const stretch = ({ mesh, edges }, from, to) => {
+      const way = to.clone().sub(from), length = way.length();
+      edges.visible = false;
+      mesh.visible = length > 1e-6;
+      if (!mesh.visible) return;
+      mesh.position.copy(from);
+      mesh.scale.set(1, 1000 * length, 1);
+      mesh.quaternion.setFromUnitVectors(Y, way.normalize());
+    };
+    const apply = (u) => {
+      const x = f.zurueck ? 1 - u : u;
+      let at = 0, high = last - 1;
+      while (at < high) { const mid = (at + high + 1) >> 1; if (f.zeit[mid] <= x) at = mid; else high = mid - 1; }
+      const part = clamp((x - f.zeit[at]) / (f.zeit[at + 1] - f.zeit[at])), wire = pieces.map((_, k) => k).concat(pieces.length)
+        .map((k) => corner(at, k).lerp(corner(at + 1, k), part));
+      const shift = wire.at(-1).clone().sub(base), state = at + (part === 1 ? 1 : 0);
+      for (const i of f.n) bodies[i].mesh.position.copy(bodies[i].seat).add(shift);
+      pieces.forEach((piece, k) => stretch(piece, wire[k], wire[k + 1]));
+      if (rest) stretch(rest, corner(state, 0), wire[0]);
+      for (const [coil, from, count] of coils) {
+        const done = clamp(state - from, 0, count);
+        coil.mesh.visible = done > 0;
+        coil.edges.visible = done === count;
+        coil.mesh.geometry.setDrawRange(0, done < count ? Math.round(coil.count / 3 * (done + .5) / (count + 1)) * 3 : Infinity);
+      }
+    };
+    return { start, end: start + (reduced ? FADE : f.dauer), apply: (t) => apply(reduced ? 1 : clamp((t - start) / f.dauer)) };
+  }
+
   function compile(index) {
     const s = steps[index], before = steps[index - 1];
     stale.push(...own);
     own = [];
     lines.clear();
-    for (const b of bodies) {
+    const places = new Map((s.stellung || []).map((place) => [place.n, place]));
+    bodies.forEach((b, i) => {
+      settle(b, places.get(i));
       b.mesh.visible = false;
       b.mesh.position.copy(b.seat);
-      b.mesh.quaternion.identity();
+      b.mesh.scale.set(1, 1, 1);
+      b.mesh.quaternion.copy(b.turn);
       b.mesh.geometry.setDrawRange(0, Infinity);
       b.edges.visible = true;
+    });
+    for (const { index, shift, stretch } of s.offsets || []) {
+      const { mesh } = bodies[index];
+      mesh.position.add(vec(shift));
+      mesh.scale.x = stretch;
     }
     for (const [kind, list] of [['calm', s.vorher], ['glass', s.durchsichtig || []], ['ghost', s.geist || []]]) {
       for (const i of list) {
@@ -220,8 +279,9 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
       c.flip = { from: new THREE.Quaternion().fromArray(before.lage), to: turned, start: t, end: t + FLIP };
       t = c.flip.end + .1;
     }
+    const built = new Set(s.vorher);
     for (const e of s.teile) {
-      const item = entry(e, t);
+      const item = entry(e, t, s.glass, built);
       parts.push(item);
       t = item.end + .12;
     }
@@ -244,16 +304,56 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
       t = Math.max(t, c.motion.at(-1).end, along ? along.end : 0);
     }
     c.moving = new Set(c.motion.flatMap((m) => m.tracks.flatMap((track) => track.n)));
+    if (s.fuehrung) {
+      c.hand = work(s.fuehrung, t, s.durchsichtig);
+      t = c.hand.end;
+    }
     for (const p of c.pulses) t = Math.max(t, p.end);
     c.duration = t + (parts.length ? Math.max(TAIL, PULSE) : TAIL);
 
     const all = [...s.vorher, ...s.teile.flatMap((e) => e.n), ...(s.vorschau || []), ...(s.geist || [])];
+    showMarks(s.marken || [], new Map(s.teile.filter((e) => e.art === 'abnehmen').flatMap((e) => e.n.map((i) => [i, vec(e.v[0])]))));
     const centre = new THREE.Box3().setFromPoints(all.flatMap((i) => bodies[i].corners)).getCenter(new THREE.Vector3());
     c.place = (q) => { model.quaternion.copy(q); model.position.copy(centre).sub(centre.clone().applyQuaternion(q)); model.updateMatrix(); };
     c.turned = turned;
     c.place(turned);
     c.view = viewOf(s, all, c.flip);
     return c;
+  }
+
+  const board = canvas.parentElement.appendChild(Object.assign(document.createElement('div'), { className: 'bm-marks' }));
+  let marks = [];
+  function showMarks(list, offs) {
+    marks = list.map(({ p, text, mit }) => [vec(p), Object.assign(document.createElement('span'), { textContent: text }), bodies[mit], offs.get(mit)]);
+    board.replaceChildren(...marks.map(([, label]) => label));
+  }
+  function placeMarks() {
+    if (!marks.length) return;
+    const { clientWidth: w, clientHeight: h } = canvas, at = new THREE.Vector3(), taken = [];
+    const upper = inset().top + 4, stage = canvas.getBoundingClientRect();
+    const buttons = [...document.querySelectorAll('.bm-top button')].map((b) => b.getBoundingClientRect())
+      .map((r) => [r.left - stage.left, r.right - stage.left, r.bottom - stage.top]).filter(([, , b]) => b > upper);
+    for (const [point, label, body, off] of marks) {
+      at.copy(point);
+      if (body) at.sub(body.seat).sub(off).add(body.mesh.position);
+      at.applyMatrix4(model.matrixWorld).project(camera);
+      const x = (at.x + 1) / 2 * w, y = (1 - at.y) / 2 * h, half = label.offsetWidth / 2, high = label.offsetHeight + 12;
+      label.hidden = at.z > 1 || x < 0 || x > w || y < 0 || y > h;
+      const left = clamp(x, half + 4, Math.max(half + 4, w - half - 4));
+      let top = Math.max(upper + high, y);
+      for (const [l, r, b] of buttons) if (left + half > l && left - half < r) top = Math.max(top, b + high);
+      const meets = (at) => taken.find(([l, r, b]) => left + half > l && left - half < r && Math.abs(at - b) < high - 8);
+      const spot = top;
+      for (let hit = meets(top); hit; hit = meets(top)) top = hit[2] - high + 6;
+      if (top < upper + high || buttons.some(([l, r, b]) => left + half > l && left - half < r && top < b + high)) {
+        top = spot;
+        for (let hit = meets(top); hit; hit = meets(top)) top = hit[2] + high - 6;
+      }
+      label.style.setProperty('--stem', `${(9 + Math.max(0, y - top)).toFixed(1)}px`);
+      label.style.zIndex = top < spot ? 0 : 1;
+      if (!label.hidden) taken.push([left - half, left + half, top]);
+      label.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px) translate(-50%, -100%)`;
+    }
   }
 
   const q4 = new THREE.Quaternion();
@@ -272,8 +372,9 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     const c = step;
     for (const i of c.moving) {
       bodies[i].mesh.position.copy(bodies[i].seat);
-      bodies[i].mesh.quaternion.identity();
+      bodies[i].mesh.quaternion.copy(bodies[i].turn);
     }
+    if (c.hand) c.hand.apply(t);
     if (c.flip) c.place(c.flip.from.clone().slerp(c.flip.to, smooth(clamp((t - c.flip.start) / FLIP))));
     for (const p of c.parts) p.apply(t);
     if (c.preview) {
@@ -306,9 +407,13 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
 
   function viewOf(s, all, flip) {
     const focus = s.kamera.fokus || (s.vorschau && !s.geist ? s.vorschau : all);
-    const points = [...new Set([...focus, ...s.teile.filter((e) => !e.gruppe).flatMap((e) => e.n)])].flatMap((i) => bodies[i].corners);
+    const close = s.farbig && s.kamera.fokus;
+    const points = (close ? focus : [...new Set([...focus, ...s.teile.filter((e) => !e.gruppe).flatMap((e) => e.n)])]).flatMap((i) => bodies[i].corners);
     const low = all.flatMap((i) => bodies[i].corners);
-    if (!reduced) {
+    for (const e of s.teile) {
+      if (e.art === 'abnehmen') for (const i of e.n) for (const c of bodies[i].corners) points.push(c.clone().add(vec(e.v[0])));
+    }
+    if (!reduced && !close) {
       for (const e of s.teile) {
         if (e.art === 'wachsen' || e.art === 'erscheinen') continue;
         e.n.forEach((i, k) => {
@@ -325,7 +430,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     const floor = Math.min(...low.map((p) => p.clone().applyMatrix4(model.matrix).y));
     const h = THREE.MathUtils.degToRad(s.kamera.hoehe), a = THREE.MathUtils.degToRad(s.kamera.seite);
     const dir = new THREE.Vector3(Math.cos(h) * Math.cos(a), Math.sin(h), -Math.cos(h) * Math.sin(a));
-    return { points: turned, dir, floor, factor: s.kamera.faktor };
+    return { points: turned, dir, floor, factor: s.kamera.faktor, left: s.kamera.links };
   }
 
   function fit(view) {
@@ -333,7 +438,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     const up = new THREE.Vector3().crossVectors(view.dir, right);
     const target = new THREE.Box3().setFromPoints(view.points).getCenter(new THREE.Vector3());
     const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * MARGIN, rows = tan * free;
-    let distance = 0;
+    let distance = 0, width = 0;
     for (let round = 0; round < 3; round += 1) {
       const side = [Infinity, -Infinity], rise = [Infinity, -Infinity];
       distance = 0;
@@ -343,9 +448,12 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
         side[0] = Math.min(side[0], x); side[1] = Math.max(side[1], x);
         rise[0] = Math.min(rise[0], y); rise[1] = Math.max(rise[1], y);
       }
+      width = (side[1] - side[0]) / 2;
       if (round < 2) target.addScaledVector(right, (side[0] + side[1]) / 2).addScaledVector(up, (rise[0] + rise[1]) / 2);
     }
-    return { target, dir: view.dir.clone(), distance: distance * view.factor };
+    distance *= view.factor;
+    if (view.left) target.addScaledVector(right, Math.max(0, distance * tan * camera.aspect - width));
+    return { target, dir: view.dir.clone(), distance };
   }
 
   function put(view) {
@@ -443,6 +551,7 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     }
     if (dirty && step) {
       renderer.render(scene, camera);
+      placeMarks();
       dirty = false;
       for (const o of stale.splice(0)) o.dispose();
     }
@@ -455,10 +564,10 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     const group = new THREE.Group();
     for (const i of indices) {
       const b = bodies[i], mesh = new THREE.Mesh(b.mesh.geometry, b.base);
-      mesh.position.copy(b.seat);
+      mesh.position.copy(b.home);
       group.add(mesh);
     }
-    const box = new THREE.Box3().setFromPoints(indices.flatMap((i) => bodies[i].corners));
+    const box = new THREE.Box3().setFromPoints(indices.flatMap((i) => bodies[i].ends.map((c) => c.clone().add(bodies[i].home))));
     const ball = box.getBoundingSphere(new THREE.Sphere());
     const size = box.getSize(new THREE.Vector3());
     const dir = new THREE.Vector3(size.x > size.z * 1.6 ? .35 : .75, .55, size.x > size.z * 1.6 ? .9 : .6).normalize();
@@ -530,8 +639,13 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     },
     visibleNodes: () => bodies.filter((b) => b.mesh.visible && b.mesh.material.opacity > .2).map((b) => b.name),
     camera: () => [...camera.position.toArray(), ...controls.target.toArray()],
+    endsOf: (name) => {
+      const { mesh } = bodies.find((x) => x.name === name);
+      return mesh.visible ? [new THREE.Vector3(), new THREE.Vector3(0, mesh.scale.y / 1000, 0).applyQuaternion(mesh.quaternion)]
+        .map((v) => v.add(mesh.position).multiplyScalar(1000).toArray()) : null;
+    },
     offsetOf: (name) => { const b = bodies.find((x) => x.name === name); return b.mesh.position.distanceTo(b.seat) * 1000; },
-    turnOf: (name) => THREE.MathUtils.radToDeg(bodies.find((x) => x.name === name).mesh.quaternion.angleTo(new THREE.Quaternion())),
+    turnOf: (name) => { const b = bodies.find((x) => x.name === name); return THREE.MathUtils.radToDeg(b.mesh.quaternion.angleTo(b.turn)); },
     stateOf: (name) => {
       const { seat, mesh } = bodies.find((x) => x.name === name), { x, y, z, w } = mesh.quaternion;
       const angle = THREE.MathUtils.radToDeg(2 * Math.atan2(Math.hypot(x, y, z), Math.abs(w))) * (w < 0 ? -1 : 1);

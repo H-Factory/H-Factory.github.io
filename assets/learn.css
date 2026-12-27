@@ -26,7 +26,7 @@
 .learn-intro .lede { max-width: 43ch; font-size: var(--fs-lg); margin-block: var(--sp-5); line-height: 1.4; }
 .learn-intro .state-line { max-width: 60ch; }
 .learn-spool { position: relative; align-self: end; }
-.learn-spool svg, .learn-chapter :is(img, picture, svg) { display: block; width: 100%; height: auto; }
+.learn-spool svg, .learn-chapter :is(img, picture, svg:not(.icon)) { display: block; width: 100%; height: auto; }
 .reel { fill: var(--c-deep-2); stroke: var(--c-deep-accent); stroke-width: 2; }
 .reel-top { fill: var(--c-on-deep-2); stroke: var(--c-pearl); stroke-width: 3; }
 .reel-hole, .wire-base { fill: var(--c-dusk); }

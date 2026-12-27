@@ -63,11 +63,11 @@
     const limits = g.grenzen[variant];
     const [low, high] = limits || [null, null];
     if (g.phasen) {
-      if (ambiguous(tempText || '')) return unclear(ambiguous(tempText));
+      if (ambiguous(tempText || '')) return { ...unclear(ambiguous(tempText)), field: 'temperature' };
       const [warm, ...more] = numbers(tempText || '');
-      if (!Number.isFinite(warm) || more.length) return { state: 'fehler', text: t('Temperatur fehlt'), note: t('Wicklungstemperatur in °C eintragen.') };
+      if (!Number.isFinite(warm) || more.length) return { state: 'fehler', field: 'temperature', text: t('Temperatur fehlt'), note: t('Wicklungstemperatur in °C eintragen.') };
       if (warm < temperature.von || warm > temperature.bis) {
-        return { state: 'fehler', text: t('kein Urteil'), note: t('Die Abnahmeprüfung bewertet {groesse} nur bei {von} … {bis} °C Wicklungstemperatur.',
+        return { state: 'fehler', field: 'temperature', text: t('kein Urteil'), note: t('Die Abnahmeprüfung bewertet {groesse} nur bei {von} … {bis} °C Wicklungstemperatur.',
           { groesse: g.id, von: plain(temperature.von, 1), bis: plain(temperature.bis, 1) }) };
       }
       const factor = 1 + temperature.alpha * (warm - temperature.bezug);
@@ -103,6 +103,9 @@
       r.limit.textContent = r.g.text[variant];
       const v = judge(r.g, r.input.value, r.temp?.value, variant);
       r.row.dataset.urteil = v.state;
+      r.input.setAttribute('aria-invalid', String(v.state === 'fehler' && !v.field));
+      r.temp?.setAttribute('aria-invalid', String(v.field === 'temperature'));
+      if (r.verdict.textContent === v.text + (v.note || '')) continue;
       r.verdict.replaceChildren(v.text);
       if (v.note) r.verdict.append(Object.assign(document.createElement('small'), { textContent: v.note }));
     }

@@ -95,7 +95,8 @@ function mount() {
   });
   on(motion, 'change', e => { if (e.matches) fallback(); });
   on(canvas, 'webglcontextlost', fallback);
-  if (!view.dataset.model || motion.matches || navigator.connection?.saveData || !window.WebGL2RenderingContext) {
+  const saveData = () => navigator.connection?.saveData || ['slow-2g', '2g'].includes(navigator.connection?.effectiveType);
+  if (!view.dataset.model || motion.matches || saveData() || !window.WebGL2RenderingContext) {
     fallback();
     return;
   }
@@ -103,6 +104,7 @@ function mount() {
   showStep(-1, 0);
   async function start() {
     if (cancelled) return;
+    if (saveData()) return fallback();
     let renderer, model;
     try {
       const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
@@ -111,6 +113,7 @@ function mount() {
         import('three'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/environments/RoomEnvironment.js')
       ]);
       if (cancelled) return;
+      if (saveData()) return fallback();
       model = (await new GLTFLoader().loadAsync(view.dataset.model)).scene;
       await new Promise(resolve => setTimeout(resolve, 0));
       if (cancelled) return release(model);
@@ -269,7 +272,8 @@ function rig(T, model) {
     const group = 'door_' + index + '__';
     const leaf = box(model.getObjectByName(group + 'blech_salbei'));
     const pivot = new T.Group();
-    pivot.position.set(leaf.min.x, 0, index ? leaf.min.z : leaf.max.z);
+    const [x, z] = model.userData.hinges[index];
+    pivot.position.set(x * .001, 0, z * .001);
     const parts = model.children.filter(m => m.name.startsWith(group));
     model.add(pivot);
     for (const part of parts) pivot.attach(part);

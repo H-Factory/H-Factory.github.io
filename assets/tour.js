@@ -82,6 +82,7 @@ function describe(data, id) {
       ...(cell.io.in.length ? [element('div', {}, element('dt', {}, t('Rohstoffe und eigene Teile')), element('dd', {}, cell.io.in.join(', ')))] : []),
       element('div', {}, element('dt', {}, t('Heraus')), element('dd', {}, cell.io.out)))] : []),
     element('h3', {}, t('Kapazität je Schicht')), capacity,
+    ...(id === 'Z1' ? [element('p', {className: 'micro'}, t('Motorenlinie Z1: Wickelverfahren nicht nachgewiesen. Die geschätzte Zeit pro Motor und die Stückzahl pro Schicht setzen voraus, dass das Wickeln gelingt.'))] : []),
     element('h3', {}, t('Stationen ({n})', {n: cell.stations.length})), stations,
     ...(id === 'Z1' ? [element('p', {}, element('a', {href: 'twin.html', className: 'tour-live'}, t('Eine Schicht bei der Arbeit ansehen')))] : []),
     element('a', {href: cell.url, className: 'tour-doc'}, t('Beschreibung lesen')),
@@ -95,12 +96,14 @@ function describeYard(data) {
         ...(r.version ? [` · v${r.version.version} · `, element('a', {href: r.viewer}, '3D')] : []))))
     : element('p', {className: 'micro'}, t('Noch kein Robotermodell exportiert. Die Modelle erscheinen nach dem Gesamt-Build automatisch.'));
   const last = data.flow.legs[data.flow.legs.length - 1];
+  const drafts = t('Alle Modelle sind Entwürfe, gebaut ist noch keiner. Die Drohne ist nicht flugfähig.');
   return [
     element('p', {className: 'eyebrow'}, t('Hof')),
     element('h2', {id: 'tour-info-title', tabIndex: -1}, t('Roboter im Hof')),
     element('p', {className: 'tour-purpose'},
       t('Hier enden die Wege der fertigen Produkte. Aus {cell} kommen {count} {part}e je Schicht.',
         {cell: last.from, count: decimal(last.per_shift, 2), part: last.part})),
+    element('p', {className: 'micro'}, drafts),
     list,
   ];
 }
@@ -126,6 +129,11 @@ function start() {
   let state = '', running = !reduced.matches;
 
   const buttons = new Map([...list.querySelectorAll('button[data-cell]')].map(b => [b.dataset.cell, b]));
+  function linkedCell() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+    return buttons.has(id) ? id : '';
+  }
   function showInfo(id) {
     panel.replaceChildren(...(id === 'HOF' ? describeYard(data) : describe(data, id)));
     const nav = element('div', {className: 'tour-nav'});
@@ -138,7 +146,7 @@ function start() {
       const jump = element('button', {type: 'button', className: 'tour-jump'},
         label === '←' ? `← ${target}` : `${target} →`);
       jump.setAttribute('aria-label', t('Weiter zu Container {id}', {id: target}));
-      jump.addEventListener('click', () => enter(target));
+      jump.addEventListener('click', event => enter(target, event.detail === 0));
       nav.append(jump);
     }
     panel.append(nav);
@@ -150,14 +158,14 @@ function start() {
     list.closest('nav').hidden = false;
   }
   for (const [id, button] of buttons) {
-    button.addEventListener('click', () => enter(id));
+    button.addEventListener('click', event => enter(id, event.detail === 0));
     button.addEventListener('focus', () => highlight(id));
     button.addEventListener('blur', () => highlight(''));
     button.addEventListener('mouseenter', () => highlight(id));
     button.addEventListener('mouseleave', () => highlight(''));
   }
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && state) {
+    if (event.key === 'Escape' && (state || (!yard && linkedCell()))) {
       event.preventDefault();
       leave();
     }
@@ -307,20 +315,19 @@ function start() {
     if (top < 0 || top > innerHeight / 2) stage.scrollIntoView({block: 'start'});
   }
 
-  async function enter(id) {
-    showStage();
-    if (!yard) {
-      state = id;
-      showInfo(id);
-      byId('tour-info-title')?.focus({preventScroll: true});
-      return;
-    }
-    if (state && state !== id && state !== 'HOF') close(state);
-    loading.hidden = true;
+  async function enter(id, keyboard = false) {
+    if (!keyboard) showStage();
+    if (yard && state && state !== id && state !== 'HOF') close(state);
     state = id;
+    showInfo(id);
+    byId('tour-info-title')?.focus({preventScroll: !keyboard});
+    if (yard) return showModel(id);
+  }
+
+  async function showModel(id) {
+    loading.hidden = true;
     userMoved = false;
     history.replaceState(null, '', '#' + id);
-    showInfo(id);
     canvas.dataset.state = id;
     for (const tag of tags.values()) tag.hidden = true;
     if (id === 'HOF') {
@@ -337,7 +344,6 @@ function start() {
       const group = containers.get(id);
       const box = new THREE.Box3().setFromObject(group);
       fly(view(box, new THREE.Vector3(0.35, 1.9, 0.6)));
-      byId('tour-info-title')?.focus({preventScroll: true});
       if (data.containers[id].glb) {
         status.textContent = t('Innenausbau {id} wird geladen …', {id});
         loading.hidden = false;
@@ -354,7 +360,6 @@ function start() {
         }
       }
     }
-    if (state === id) byId('tour-info-title')?.focus({preventScroll: true});
     redraw();
   }
 
@@ -368,23 +373,19 @@ function start() {
 
   function leave() {
     const previous = state;
-    if (!previous) return;
-    if (!yard) {
-      state = '';
-      hideInfo();
-      buttons.get(previous)?.focus({preventScroll: true});
-      return;
-    }
-    if (previous !== 'HOF') close(previous);
-    userMoved = false;
-    state = '';
-    canvas.dataset.state = 'overview';
     history.replaceState(null, '', location.pathname + location.search);
+    if (!previous) return;
+    state = '';
     hideInfo();
-    loading.hidden = true;
-    for (const tag of tags.values()) tag.hidden = false;
-    fly(overview());
-    buttons.get(previous)?.focus({preventScroll: true});
+    if (yard) {
+      if (previous !== 'HOF') close(previous);
+      userMoved = false;
+      canvas.dataset.state = 'overview';
+      loading.hidden = true;
+      for (const tag of tags.values()) tag.hidden = false;
+      fly(overview());
+    }
+    buttons.get(previous)?.focus();
   }
 
   const stationTags = [];
@@ -656,9 +657,9 @@ function start() {
       canvas.dataset.ready = 'true';
       resize();
       setRunning(running);
-      const wanted = state || decodeURIComponent(location.hash.slice(1));
-      state = '';
-      if (order.includes(wanted) || wanted === 'HOF') enter(wanted);
+      const wanted = linkedCell();
+      if (state) showModel(state);
+      else if (wanted) enter(wanted);
       if (!mobile) requestRobots();
     } catch (error) {
       progress.hidden = true;

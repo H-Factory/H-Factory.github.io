@@ -10,7 +10,7 @@
   font-size: min(var(--fs-xs), 5.5vw); font-weight: 520; line-height: 1;
   background: var(--c-surface); color: var(--c-ink);
 }
-.lang-switch > * { display: grid; place-items: center; flex: 1; min-height: 32px; }
+.lang-switch > * { display: grid; place-items: center; flex: 1; min-height: 44px; }
 .lang-switch::before {
   content: ""; position: absolute; left: 50%; height: 1em;
   border-inline-start: 1px solid var(--c-line-strong); pointer-events: none;
@@ -26,9 +26,6 @@
 .lang-note.is-shown, .lang-note:target { display: block; }
 .lang-note a { color: var(--c-link); }
 
-@media (pointer: coarse) {
-  .lang-switch > * { min-height: 44px; }
-}
 @media (max-width: 30em) {
   .header-inner { gap: min(var(--sp-2), 2vw); }
   .header-inner .brand { white-space: normal; gap: 4px; line-height: 1.15; }

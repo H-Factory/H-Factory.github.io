@@ -22,7 +22,7 @@
     function draw() {
       const theta = slider.valueAsNumber;
       const electrical = theta * pairs + lead;
-      rotor.setAttribute('transform', `rotate(${-theta})`);
+      rotor.setAttribute('transform', `rotate(${theta})`);
       for (const { node, axis, direction } of coils) {
         const current = direction * Math.cos((electrical - axis) * Math.PI / 180);
         const sign = Math.abs(current) < 1e-8 ? 'off' : current > 0 ? 'plus' : 'minus';
@@ -50,7 +50,7 @@
 
     function stop() {
       running = false;
-      button.textContent = siteI18n.t('Auf Anfang');
+      button.textContent = siteI18n.t('Weiterdrehen');
       sync();
     }
 
@@ -62,8 +62,10 @@
     button.addEventListener('click', () => {
       if (running) stop();
       else {
-        slider.value = 0;
-        draw();
+        position = slider.valueAsNumber;
+        running = true;
+        button.textContent = siteI18n.t('Anhalten');
+        sync();
       }
     });
     reduced.addEventListener('change', () => { if (reduced.matches) stop(); });
@@ -123,6 +125,9 @@
   }
 
   menu.addEventListener('click', event => { if (event.target.closest('a')) menu.open = false; });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
   menu.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       menu.open = false;
