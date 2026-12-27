@@ -552,7 +552,7 @@
    "Z5 controllers",
    "Z6 battery"
   ],
-  "note": "The payload applies in addition to the transport box. The unit cost comes from the bill of materials. The Z4 assembly is a planning assumption.",
+  "note": "The payload applies in addition to the transport box. The unit cost comes from the bill of materials. The Z4 assembly is a planning assumption. Usable battery energy and runtime are still to be determined.",
   "metrics": [
    {
     "label": "Empty mass",

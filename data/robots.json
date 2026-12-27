@@ -552,7 +552,7 @@
    "Z5 Regler",
    "Z6 Akku"
   ],
-  "note": "Die Nutzlast gilt zusätzlich zur Transportbox. Die Stückkosten stammen aus der Stückliste. Die Z4-Montage ist eine Planannahme.",
+  "note": "Die Nutzlast gilt zusätzlich zur Transportbox. Die Stückkosten stammen aus der Stückliste. Die Z4-Montage ist eine Planannahme. Die nutzbare Akkuenergie und die Laufzeit sind noch offen.",
   "metrics": [
    {
     "label": "Leermasse",

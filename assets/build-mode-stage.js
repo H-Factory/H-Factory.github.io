@@ -230,7 +230,14 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
       const shift = wire.at(-1).clone().sub(base), state = at + (part === 1 ? 1 : 0);
       for (const i of f.n) bodies[i].mesh.position.copy(bodies[i].seat).add(shift);
       pieces.forEach((piece, k) => stretch(piece, wire[k], wire[k + 1]));
-      if (rest) stretch(rest, corner(state, 0), wire[0]);
+      if (rest) {
+        const end = corner(state, 0);
+        if (f.drehung) {
+          const { punkt, achse, winkel } = f.drehung, turn = THREE.MathUtils.degToRad(winkel[at] + (winkel[at + 1] - winkel[at]) * part - winkel[state]);
+          end.sub(vec(punkt)).applyAxisAngle(vec(achse), turn).add(vec(punkt));
+        }
+        stretch(rest, end, wire[0]);
+      }
       for (const [coil, from, count] of coils) {
         const done = clamp(state - from, 0, count);
         coil.mesh.visible = done > 0;
@@ -305,8 +312,8 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     }
     c.moving = new Set(c.motion.flatMap((m) => m.tracks.flatMap((track) => track.n)));
     if (s.fuehrung) {
-      c.hand = work(s.fuehrung, t, s.durchsichtig);
-      t = c.hand.end;
+      c.hand = work(s.fuehrung, s.fuehrung.mit && c.motion.length ? c.motion[0].start : t, s.durchsichtig);
+      t = Math.max(t, c.hand.end);
     }
     for (const p of c.pulses) t = Math.max(t, p.end);
     c.duration = t + (parts.length ? Math.max(TAIL, PULSE) : TAIL);
@@ -639,6 +646,10 @@ export async function createStage({ canvas, glb, names, steps, reduced, inset, o
     },
     visibleNodes: () => bodies.filter((b) => b.mesh.visible && b.mesh.material.opacity > .2).map((b) => b.name),
     camera: () => [...camera.position.toArray(), ...controls.target.toArray()],
+    reach: () => Math.max(...bodies.filter((b) => b.mesh.visible).flatMap((b) => b.ends.flatMap((c) => {
+      const p = b.mesh.localToWorld(c.clone()).project(camera);
+      return [Math.abs(p.x), Math.abs(p.y)];
+    }))),
     endsOf: (name) => {
       const { mesh } = bodies.find((x) => x.name === name);
       return mesh.visible ? [new THREE.Vector3(), new THREE.Vector3(0, mesh.scale.y / 1000, 0).applyQuaternion(mesh.quaternion)]

@@ -1,0 +1,17 @@
+.brand, .footer-brand { --mark: 28px; }
+.footer-brand { --mark: 24px; }
+@media (max-width: 560px) { .brand { --mark: 24px; } }
+
+.site-header .brand-mark, footer .footer-brand .brand-mark { flex: none; width: var(--mark); height: var(--mark); }
+
+@media (max-width: 30em) { .site-header .header-inner .brand { column-gap: calc(var(--mark) / 4); } }
+
+.brand-mark .mark-on-light { display: var(--mark-on-light, block); }
+.brand-mark .mark-on-dark { display: var(--mark-on-dark, none); }
+footer, [data-dusk] .site-header { --mark-on-light: none; --mark-on-dark: block; }
+@media (prefers-color-scheme: dark) { .site-header { --mark-on-light: none; --mark-on-dark: block; } }
+
+@media (forced-colors: active) {
+  .brand-mark [data-part="ink"] { fill: CanvasText !important; }
+  .brand-mark [data-part="lane"] { display: none; }
+}
